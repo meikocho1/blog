@@ -28,5 +28,8 @@
   "評価": { "en": "evaluation", "zh": "评估" },
   "開発プロセス": { "en": "dev-process", "zh": "开发流程" },
   "開発生産性": { "en": "developer-productivity", "zh": "开发效率" },
-  "security": { "en": "security", "zh": "安全" }
+  "security": { "en": "security", "zh": "安全" },
+  "データ分析": { "en": "data-analysis", "zh": "数据分析" },
+  "電気自動車": { "en": "electric-vehicles", "zh": "电动汽车" },
+  "経営": { "en": "management", "zh": "经营" }
 }

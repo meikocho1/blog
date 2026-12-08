@@ -3,6 +3,7 @@ title: "Where does an AI-native company start? Reading NIO IN 2026 from a single
 description: "How did NIO rebuild its company around AI? Wang Ziru's breakdown of NIO IN 2026, organized around three points (the unit of management, reassigning responsibility, writing results back), with cases on batteries, stations and charging plans and a guide to the 50-minute video."
 emoji: "🏢"
 topics: ["ai", "データ分析", "電気自動車", "経営"]
+published_at: "2026-12-08"
 ---
 
 Does adding AI tools department by department make a company AI-native? NIO's answer is no. What was presented at NIO IN, the technology event held on November 25, 2026, was a change to how the company itself is put together, with AI as the premise. **Decide what to run the business by as a single unit, stack an organization on top that holds data, models, agents and accountability for each unit, and write decisions and results back to that same unit.** In this article, a company that has all three in place is what I call an AI-native company.
@@ -29,6 +30,8 @@ Wang calls individual work a "point," a chain of steps a "line," and the whole o
 
 Note that the "15%" and "over $1.2 trillion" William Li cites at the start are an estimate for the whole auto industry if AI adds value. NIO's own operating results only appear from around minute 17. [NIO's announcement](https://www.nio.com/news/20261125001)
 
+![Sumi turns a hand crank so that only his own conveyor belt runs fast. The boxes pile up where the belts cross, with a black cat sitting on top. Beyond the pile, the worker on the next belt sits drinking tea and waits. "Faster" in blue, "Waiting" in red, and "Hand-off" on an orange arrow](/images/nio-in-2026-ai-native-company/en/09-point-and-plane.webp)
+
 ## The first decision: what to run the business by as a single unit (06:00–17:00)
 
 Think of a single food delivery. If all you record is "delivery took 40 minutes," you cannot tell what to fix. Link the time the food was ready, the time the rider picked it up and the time it reached the customer to the same order, and you can separate waiting at the restaurant from time on the road. Representing real things and their relationships as data: that mapping is why Wang brings up the word "ontology."
@@ -42,6 +45,8 @@ NIO's **CBU (Cell Business Unit)** is something managed individually: one batter
 The order has a reason. A general model can explain what "inventory turnover" means, but it does not know when NIO records raw material arrival and line input, or which waits incur cost. Write every circumstance into the prompt each time and the prompt bloats. Fix everything as procedures and you rewrite them for every exception. So, in Wang's reading, NIO teaches models the meaning of its own data and makes individual decision criteria reusable.
 
 According to the announcement, NIO has been reorganizing since 2023 around 12 types of CBU, including users, vehicles and batteries. **Because it had already decided "what to manage as one unit,"** it could later define concretely what work to hand to agents. [NIO's announcement](https://www.nio.com/news/20261125001)
+
+![A long row of identical batteries. Sumi walks along it with a huge label gun, fixing a small notebook to each battery one at a time. The battery in front of him has a red tag "0036". At the end of the row are an empty chair and desk, with "Who decides" in red. "One by one" in orange and "History" in blue next to a notebook](/images/nio-in-2026-ai-native-company/en/10-one-battery-one-notebook.webp)
 
 ## Harder than 7,500 agents: rearranging responsibility and budget (17:00–25:00)
 
@@ -117,6 +122,8 @@ Wang ends with three questions. Does the person at the top understand what is ch
 ![Wang Ziru's three questions for executives: does the top understand the change, is there talent to carry it, is there a data foundation that tracks results](/images/nio-in-2026-ai-native-company/en/08-questions.webp)
 
 The third question gets concrete if you go back to battery 0036. Say your team finds one anomaly. **Who checks the physical item, how does the next step handle it, and where is the result written back?** If you can follow one case that far, the work you want to give agents, and how to measure whether it worked, come into view. The same logic holds at Sayram Lake. Whether the model's "2.30" is worth anything can only be confirmed once the station opens and people actually drive that road. An AI-native company is less one where AI produces the decisions than one that can check the results of each decision, unit by unit, and feed them back into the next decision.
+
+![Sumi stands on a stepladder and slips a note into one of many small drawers. An orange dotted line runs from the drawer to a swap station on a distant hill (a flag reading "2.30", with "Decision" in blue) and back to the drawer. On the way back, a black cat carries an envelope marked "Result". "Write it back" in orange along the dotted line](/images/nio-in-2026-ai-native-company/en/11-write-it-back.webp)
 
 ## My view
 
