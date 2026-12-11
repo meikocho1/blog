@@ -19,6 +19,12 @@ A disclosure. I read the body as text through the fxtwitter API. There is one im
 
 ---
 
+## In plain words
+
+A colleague asks what you checked before accepting a fix. You remember looking at the AI's work and thinking it looked fine. By the next day, can you still name the behavior you saw?
+
+Before handing over the task, write a sentence about what you expect to happen. Compare it with the actual result, then add one thing you haven't checked. Tomorrow your colleague can use those two lines to repeat the check.
+
 ## A slope with three levels
 
 The skeleton of the piece is a split of how we hand work to agents into three levels.
@@ -94,9 +100,9 @@ In the same piece, he writes this about tests.
 
 > When a check goes green, ask what it proved. Then ask what it didn't.
 
-I think the same should be turned on "Did I miss anything?" This question returns something on any day, so the fact that it returned something proves nothing by itself. To check it, you'd sort the returned items one by one by "did this really need fixing?" and count what fraction were hits. I haven't counted yet, but I think continuing to "always ask" without counting is itself an entrance to the surrender the piece describes.
+I think the same should be turned on "Did I miss anything?" When the agent returns a suggestion, you still need to find out whether it caught a real oversight. To check it, you'd sort the returned items one by one by "did this really need fixing?" and count what fraction were hits. I haven't counted yet, but I think continuing to "always ask" without counting is itself an entrance to the surrender the piece describes.
 
-![A pure white background. A capsule vending machine with a button labeled in blue "Anything missed?". Three capsules have dropped into the tray, labeled in orange "Always comes out", and older capsules lie on the floor. Sumi opens one capsule while sorting them into two boxes on a stool beside him, labeled in red "Real" and "Not real". A tally counter hangs from his bag, labeled in orange "Count". The black cat looks down from the top of the machine](/images/osmani-critical-thinking-practices-sorted/en/03-capsules-always-come-out.webp)
+![A pure white background. A capsule vending machine with a button labeled in blue "Anything missed?". Three capsules have dropped into the tray, labeled in orange "2–3?", and older capsules lie on the floor. Sumi opens one capsule while sorting them into two boxes on a stool beside him, labeled in red "Real" and "Not real". A tally counter hangs from his bag, labeled in orange "Count". The black cat looks down from the top of the machine](/images/osmani-critical-thinking-practices-sorted/en/03-capsule-suggestions.webp)
 
 ## If you take away one thing
 

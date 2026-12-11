@@ -1,40 +1,76 @@
 ---
-title: "How Many Months Can You Afford to Say No? An Annual Money Note"
+title: "Reading Noah’s Annual Money Note, Deposit by Deposit"
 emoji: "🗓️"
 topics: ["キャリア", "家計", "意思決定"]
 published_at: "2026-12-11"
 ---
 
+After deposit five, Alex’s savings are still $200 short of the goal.
+
+<blockquote>
+<p>Noah already says to keep saving “until it gets there.” Preserve that balance condition in the annual note instead of turning “about five months” into a calendar deadline.</p>
+</blockquote>
+
+---
+
 ## In plain words
 
-When someone offers you work you do not want, you may wonder, “If I say no, how many months can I live without that income?” Noah begins his discussion of money with this situation. At the end, he provides a one-page note to write once a year after reviewing your accounts and spending. You cannot fill in its “number of months” field just by looking at the value of your investment account. [How to master the game of money (@antibearthesis, December 8, 2026, UTC)](https://x.com/antibearthesis/status/2130369758831034744)
+Noah proposes spending one day each year putting your accounts, debts, spending and investing rules onto one page. Alex, the example in the article, has a net worth of $56,300 but only $9,000 in cash available now. At monthly spending of $3,000, that cash covers three months.
 
-## A net worth of $56,300 can still mean only three months of cash
+Paying off $3,200 of credit card debt at 24% interest reduces the cash balance to $5,800. Even after saving $1,200 five times, the balance is $11,800, still $200 short of the $12,000 goal. Noah’s instruction is already to keep saving until the balance reaches the goal. This article checks that condition deposit by deposit.
 
-Alex, the fictional person in the original article, takes home $4,200 a month, spends an average of $3,000, and has $9,000 in savings. Add a retirement account and the expected value of the car, then subtract loans and other debts, and Alex’s net worth is $56,300.
+## About the source
 
-Suppose the paychecks stop tomorrow. How long can Alex live without selling the car or investments? Noah calls this number the *runway*. Divide cash available within one week by ordinary monthly spending. For Alex, $9,000 ÷ $3,000 is exactly three months. This simple calculation does not yet make assumptions about what happens later, such as a broken refrigerator or a longer-than-expected job search.
+The source is Noah’s December 8, 2026 article, [How to master the game of money](https://x.com/antibearthesis/status/2130369758831034744). It is a long piece covering market forecasts, checks against ruin, investor types and a letter for a crash. I am following only the cash-management thread through Alex, whom the source explicitly identifies as a hypothetical example.
 
-There is a reason to count cash separately. A job loss or urgent repair will not necessarily arrive on a good day to sell assets. The U.S. Consumer Financial Protection Bureau also explains that money set aside for unexpected expenses can sometimes keep people from relying on loans. The right amount depends on each household’s circumstances. [Consumer Financial Protection Bureau guide to emergency funds](https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/)
+> sends the $1,200 of monthly savings to cash until it gets there, which takes about five months.
 
-## Turn “about five months” into account balances
+— Noah, [How to master the game of money](https://x.com/i/article/2130338032037294080)
 
-Alex has $3,200 in credit card debt at 24% annual interest. In the original example, Alex pays it off with cash, then rebuilds the remaining $5,800 to a four-month living-expense goal of $12,000. At the moment of repayment, savings and debt fall by the same amount. Net worth does not change, but the time that available cash can cover shrinks to about 1.9 months. The annual note should show both numbers so that this change is not missed.
+## Net worth does not tell you how long you can say no
 
-If the entire $1,200 monthly surplus goes into savings, when will Alex reach the goal? The original article says “about five months.” If we assume one deposit at the end of each month and ignore interest and unexpected expenses, the count looks like this:
+Alex takes home $4,200 a month and spends an average of $3,000. Alex has $9,000 in cash, $42,000 in a retirement account, $6,500 in a brokerage account and a car with an assumed resale value of $13,000. Against those assets sit $3,200 of credit card debt and an $11,000 car loan. Net worth is $56,300.
 
-| Point in time | Cash balance | Distance from $12,000 |
+But $56,300 is not the number used to answer, “How many months could I live if my pay stopped tomorrow?” The source calls that period the *runway*: cash reachable within a week divided by actual monthly spending. $9,000 ÷ $3,000 is three months. The calculation does not assume that Alex first sells the car, taps the retirement account or sells stocks on a bad market day.
+
+![Sumi measures three month tiles from available cash while keeping the locked net-worth cabinet separate](/images/noah-wealth-day-cash-runway/en/01-cash-is-three-months.webp)
+
+The U.S. Consumer Financial Protection Bureau likewise explains that money reserved for unexpected expenses can sometimes prevent people from relying on credit or loans. The right amount differs by household. [Guide to building an emergency fund](https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/)
+
+I put more weight on the months of cash here than on net worth. Net worth tells Alex what is owned. It does not tell Alex whether next month’s rent can be paid after turning down unwanted work. $56,300 and three months are two different answers about the same household.
+
+## “About five months” summarizes a condition
+
+In the source, Alex first pays the $3,200 card balance from cash. Cash falls from $9,000 to $5,800, while the card debt falls from $3,200 to zero. The same amount disappears from both sides, so net worth is unchanged. Cash runway, however, shrinks from three months to about 1.9 months.
+
+The next goal is $12,000, equal to four months of spending. Alex directs the full $1,200 monthly surplus to cash “until it gets there.” The source states the balance condition first, then describes the expected duration as “about five months.”
+
+If one deposit arrives at the end of each month, with no interest or unexpected spending, the balances are:
+
+| Point in time | Cash balance | Difference from $12,000 |
 | --- | ---: | ---: |
 | Just after paying off the card | $5,800 | $6,200 short |
-| After the fifth deposit | $11,800 | $200 short |
-| After the sixth deposit | $13,000 | $1,000 over |
+| After deposit 5 | $11,800 | $200 short |
+| After deposit 6 | $13,000 | $1,000 over |
 
-![Cash balances after debt repayment and the fifth and sixth deposits, compared with a $12,000 goal line](/images/noah-wealth-day-cash-runway/en/01-cash-balance-to-goal.webp)
+![Sumi lifts the sixth $1,200 block into a savings machine, about to move the balance from $11,800 across the $12,000 line](/images/noah-wealth-day-cash-runway/en/02-balance-not-calendar.webp)
 
-“About five months” is a perfectly useful forecast. But Alex plans to redirect the monthly savings once the goal is reached. If the note says “switch after five months,” Alex will switch while still $200 short. If it says “switch when the balance reaches $12,000,” the decision can use the actual balance even if a repair bill arrives in the meantime.
+“About five months” is fine as a forecast. As Noah writes, the instruction is the balance condition. If someone rewrote it as “switch after five months,” Alex would be $200 short. Deposit the sixth full amount and Alex overshoots by $1,000. A repair bill would move the date again.
 
-## One line to read when the market falls
+That is my main takeaway. A date is a forecast; a balance is a state. Preserve the source’s condition in the annual note: “When cash reaches $12,000, redirect the next $1,200 deposit.” Lining up the source’s numbers month by month makes the reason visible as $200.
 
-Noah also prepares a letter to open when investments fall sharply. In Alex’s example, the letter is opened after a 30% decline and says to call a trusted person before selling. It also lists conditions that allow immediate action, such as an urgent need for cash. The 30% threshold and the waiting period are settings Alex chose in advance.
+## The crash letter also opens on a condition, not a date
 
-That letter and the $200 gap above have something in common: on a calm day, they turn a decision that may later feel difficult into a specific condition. To apply the idea to your own finances, the first line can be as simple as, “I have ___ in cash available now. At my average monthly spending through last month, that covers ___ months.” The next time you are unsure whether to turn down a job, you can start by completing that line.
+The source also has Alex prepare a letter to open when the portfolio reaches a chosen decline. Its example is 30%. The calm version of Alex records why each investment is owned, whom to call before selling and how many days to wait. Seven days is the example, with exceptions written in advance for evidence of fraud, an urgent need for cash or a material change that breaks the investment case.
+
+![Sumi stores a letter for a 30% decline with a telephone and a seven-day timer in an emergency drawer](/images/noah-wealth-day-cash-runway/en/03-crash-letter.webp)
+
+The letter and the $200 gap have the same shape. They replace vague futures such as “after five months” or “in the next crash” with observable conditions: a $12,000 balance or a 30% decline. When the condition arrives, the later version of you reads the procedure written by the calmer version.
+
+## If you keep only one line
+
+Put this at the top of the annual money note:
+
+**Cash I can use within one week: ___. At recent actual spending, that covers ___ months. When it reaches ___, redirect the next deposit.**
+
+Net worth can go underneath. When you are deciding whether to refuse a job, the first useful answer is not how much you own. It is how many months you can keep making your own decisions.
