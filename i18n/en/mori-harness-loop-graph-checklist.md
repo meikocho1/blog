@@ -111,6 +111,12 @@ The graph layer roughly follows Mori's "gates are priced by undo." The automated
 
 A fix looks like a one-line change: write the success stamp only when `articles/` contains one new article file with `draft: true`, not just when the exit code is 0. Whether to add the source-check script to the allowlist means deciding whether an unattended run should get `node`, so I'll treat that separately.
 
+## Update (2026-12-17): fixing the success check
+
+On the day this was published, I made the one-line fix described above. The script now records the list of article files in `articles/` before the run and, afterward, counts new files that contain `draft: true`. The day is marked done only when the exit code is 0 and that count is at least 1. If either is missing, no stamp is written and the job retries at the next launch (the cap of three attempts per day is unchanged). The count is logged as `new_drafts=`.
+
+What I verified: I extracted the check and ran three cases (no new file, a new file without `draft`, a new file with `draft: true`), which returned 0, 0 and 1. I haven't yet run it end to end in an unattended job. The missing `node` and `Agent` in the allowlist are unchanged.
+
 ## Sources
 
 - Mori, [Harness, Loop and Graph: How to Build AI Agents That Actually Finish the Job](https://x.com/0xjmori/status/2131733742292963674), X Article, December 12, 2026 (UTC)

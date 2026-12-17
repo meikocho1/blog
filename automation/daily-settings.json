@@ -1,0 +1,53 @@
+{
+  "enabledPlugins": {
+    "claude-bughunter@elementalsouls": false,
+    "railway@claude-plugins-official": false,
+    "swift-lsp@claude-plugins-official": false,
+    "human-resources@synced": false,
+    "design@synced": false,
+    "cowork-plugin-management@synced": false
+  },
+  "deniedMcpServers": [
+    { "serverName": "tokensave" },
+    { "serverName": "chrome-devtools" },
+    { "serverName": "Playwright" },
+    { "serverName": "railway" }
+  ],
+  "disableClaudeAiConnectors": true,
+  "syncClaudeAiSkills": false,
+  "skillOverrides": {
+    "remotion-best-practices": "off",
+    "remotion-captions": "off",
+    "remotion-create": "off",
+    "remotion-docs": "off",
+    "remotion-interactivity": "off",
+    "remotion-maps": "off",
+    "remotion-markup": "off",
+    "remotion-multimedia": "off",
+    "remotion-render": "off",
+    "remotion-saas": "off",
+    "remotion-studio": "off",
+    "remotion-upgrade": "off",
+    "agents-sdk": "off",
+    "basin": "off",
+    "cloudflare": "off",
+    "cloudflare-email-service": "off",
+    "cloudflare-one": "off",
+    "cloudflare-one-migrations": "off",
+    "durable-objects": "off",
+    "k2": "off",
+    "nextjs-on-cloudflare": "off",
+    "sandbox-migrate-to-next": "off",
+    "sandbox-next": "off",
+    "sandbox-stable": "off",
+    "turnstile-spin": "off",
+    "web-perf": "off",
+    "workers-best-practices": "off",
+    "wrangler": "off",
+    "animate": "off",
+    "find-animation-opportunities": "off",
+    "mobile-native": "off",
+    "write-swift": "off",
+    "use-railway": "off"
+  }
+}

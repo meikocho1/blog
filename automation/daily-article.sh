@@ -33,6 +33,9 @@ command -v codex  >/dev/null || { echo "codex not found"  >> "$LOG_DIR/$TODAY.lo
 
 cd "$REPO" || exit 1
 
+# 成功判定に使う。実行前からある記事は「今日できた下書き」に数えない
+ARTICLES_BEFORE=$(ls articles/*.md 2>/dev/null | sort)
+
 # 無人実行 + Web由来のテキストを読む構成なので、Bash はプロンプトインジェクション経路になる。
 # ブラックリストは `git -C ... push` / `sh -c ...` / curl 外部送信などで簡単に回り込めるため、
 # 挿絵生成に実際に必要なコマンドだけのホワイトリストにする。
@@ -44,10 +47,14 @@ cd "$REPO" || exit 1
 # 権限の外で実行されてしまう。Edit(...) のパス規則は Write にも効く（Write(...) は参照されない）。
 # --setting-sources user: .claude/settings.local.json の対話用の許可（python3 * や rtk git * など）が
 # ここに合流すると、上のホワイトリストが意味をなさなくなるため読ませない。
+# --settings: 上の理由で settings.local.json を読ませないので、記事作業に使わないプラグイン・MCP・
+# コネクタ・スキルの無効化だけを別ファイルで渡し、毎回読み込まれる固定コンテキストを減らす。
+# このファイルには無効化だけを書く（permissions は書かない）。
 # --add-dir: 作業ディレクトリ外の generated_images からの cp は、これがないと拒否される。
 # rtk の PreToolUse フックが ls / find を `rtk ls` / `rtk find` に書き換えるので、両方の形を許可する。
 caffeinate -is claude -p "$(cat "$REPO/automation/daily-article-prompt.md")" \
   --setting-sources user \
+  --settings "$REPO/automation/daily-settings.json" \
   --add-dir /Users/akimitu/.codex/generated_images \
   --allowedTools \
     "WebSearch" "WebFetch" "Read" "Glob" "Grep" "Skill" \
@@ -69,7 +76,15 @@ caffeinate -is claude -p "$(cat "$REPO/automation/daily-article-prompt.md")" \
 RC=$?
 echo "exit=$RC attempt=$((N + 1)) finished=$(date +%H:%M:%S)" >> "$LOG_DIR/$TODAY.log"
 
-# 成功したときだけ「今日はもう実行済み」を記録する
-if [ "$RC" -eq 0 ]; then
+# 成功の判定は終了コードだけに任せない。モデルが「書けなかった」と報告して正常終了しても 0 になるため、
+# 実行前に無かった記事ファイルのうち `draft: true` を持つものが1本以上できたときだけ成功とする。
+NEW_DRAFTS=0
+for f in $(comm -13 <(echo "$ARTICLES_BEFORE") <(ls articles/*.md 2>/dev/null | sort)); do
+  grep -q '^draft: true$' "$f" && NEW_DRAFTS=$((NEW_DRAFTS + 1))
+done
+echo "new_drafts=$NEW_DRAFTS" >> "$LOG_DIR/$TODAY.log"
+
+# 成功したときだけ「今日はもう実行済み」を記録する。失敗なら次の起動で再試行される（1日3回まで）
+if [ "$RC" -eq 0 ] && [ "$NEW_DRAFTS" -ge 1 ]; then
   echo "$TODAY" > "$STAMP"
 fi
