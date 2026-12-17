@@ -2,6 +2,7 @@
 title: "Netflix 的智能体沙箱"
 emoji: "🧱"
 topics: ["ai", "エージェント", "セキュリティ", "考察"]
+published_at: "2026-12-17"
 ---
 
 先把结论写在前面。

@@ -3,8 +3,8 @@ title: "Netflix のエージェント用サンドボックス"
 emoji: "🧱"
 type: "idea"
 topics: ["ai", "エージェント", "セキュリティ", "考察"]
-published: false
-draft: true
+published: true
+published_at: "2026-12-17"
 source: tech-blog
 audience: engineer
 ---

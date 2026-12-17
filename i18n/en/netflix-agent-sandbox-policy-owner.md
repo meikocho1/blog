@@ -2,6 +2,7 @@
 title: "Netflix's sandbox for agents"
 emoji: "🧱"
 topics: ["ai", "エージェント", "セキュリティ", "考察"]
+published_at: "2026-12-17"
 ---
 
 Here is the conclusion up front.
