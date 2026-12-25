@@ -1,5 +1,5 @@
 ---
-title: "Enterprise Frontier Safeguards のドキュメントを読む"
+title: "EFS のゼロデータ保持を文書で確かめる"
 emoji: "🪣"
 type: "idea"
 topics: ["ai", "claude", "セキュリティ", "考察"]

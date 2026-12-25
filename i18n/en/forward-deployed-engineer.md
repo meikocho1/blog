@@ -1,5 +1,5 @@
 ---
-title: "Why Forward Deployed Engineer Became the \"Hottest Job\" of 2026 — and Where I'm Skeptical of the Hype"
+title: "Thinking About the Forward Deployed Engineer Role"
 emoji: "🎒"
 topics: ["キャリア", "ai", "llm", "エンジニア", "組織"]
 published_at: "2026-08-02"

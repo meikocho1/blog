@@ -186,7 +186,7 @@ Figure 5 把这种模式并排列了出来："任务构成要求 OCR → 加上 
 
 - Lance Martin，["Automating eval design and hillclimbing with Claude"](https://claude.dev/blog/automating-eval-design-and-hillclimbing/)，claude.dev Blog，2026 年 9 月 28 日
 - anthropics/skills 的 [claude-api 技能](https://github.com/anthropics/skills/tree/main/skills/claude-api)。`shared/evals/` 下的 `build-eval.md`、`eval-hillclimb.md`、`cost-hillclimb.md`、`eval-audit.md`。通过 GitHub API 获取，对应 2026 年 9 月 29 日的提交"Update claude-api skill: Claude Opus 5.5 default, Claude Sonnet 5.5, build-eval and hillclimb guides (#1930)"
-- 我之前写过的相关文章：[Claude 官方的降本技巧](/articles/claude-official-cost-down)（读的是博客所链接的那篇成本削减文章）
+- 我之前写过的相关文章：[读 Claude 官方的降本文章](/articles/claude-official-cost-down)（读的是博客所链接的那篇成本削减文章）
 
 比例的倒推，是对 30 条和 14 条两种情况分别穷举每个跑 1 到 6 次，检验博客里的比例（小数点后一位）能否由整数次数得出。只有每个跑 3 次和 6 次时全部对得上。误差的经验式原样使用了 `eval-hillclimb.md` 和 `eval-audit.md` 里的 `1/sqrt(n·reps)`。`eval-audit.md` 的第 5 节也把它用作差值置信区间的估计。每张工单的结果没有公开，所以我没有做精确的成对检验。
 

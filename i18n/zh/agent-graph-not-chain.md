@@ -1,5 +1,5 @@
 ---
-title: "别再把 AI Agent 做成“排队”：把它设计成图，而不是链"
+title: "对照官方文档读 Graph Engineering"
 emoji: "🕸️"
 topics: ["claudecode", "ai", "claude", "llm", "設計"]
 published_at: "2026-08-01"

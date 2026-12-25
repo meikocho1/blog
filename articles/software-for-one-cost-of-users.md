@@ -1,5 +1,5 @@
 ---
-title: "安くなったのはコードではない、他人への義務だ — 「Software for One」が壊している前提"
+title: "Waxman の Software for One を考える"
 emoji: "🍲"
 type: "idea"
 topics: ["ai", "claudecode", "llm", "個人開発", "設計"]
@@ -121,7 +121,7 @@ Waxman 氏の睡眠アプリの寿命は4か月でした。しかもそれは失
 
 ここで矛盾に見えるものを並べます。
 
-Waxman 氏は「保守が驚くほど簡単」と書いています。一方で、私が別の記事（「AIコーディング論争は、事実では揉めていない」）で扱った AI コーディング論争のデータでは、プロの現場の数字は逆を向いています。METR の2025年の統制実験では、経験豊富な開発者は AI 利用時に **19%遅く**なっていたのに本人たちは速くなったと信じていた。DORA / Faros AI のデータでは、マージされる PR が98%増えた一方でレビュー時間は91%膨らんでいた。
+Waxman 氏は「保守が驚くほど簡単」と書いています。一方で、私が別の記事（「Okrona が読み比べたAIコーディング論争」）で扱った AI コーディング論争のデータでは、プロの現場の数字は逆を向いています。METR の2025年の統制実験では、経験豊富な開発者は AI 利用時に **19%遅く**なっていたのに本人たちは速くなったと信じていた。DORA / Faros AI のデータでは、マージされる PR が98%増えた一方でレビュー時間は91%膨らんでいた。
 
 同じ AI コーディングで、正反対の結果。どちらかが嘘をついているのでしょうか。
 
@@ -216,4 +216,4 @@ Sloan 氏は2020年に「モダンで柔軟な iOS 版 HyperCard」を願いま�
 - Robin Sloan「[An app can be a home-cooked meal](https://www.robinsloan.com/notes/home-cooked-app/)」2020年2月
 - Maggie Appleton「[Home-Cooked Software and Barefoot Developers](https://maggieappleton.com/home-cooked-software)」2024年5月（Local-first Conference での講演。本記事では直接引用していませんが、この系譜の重要な一本です）
 - Lee Robinson「[Personal software](https://leerob.com/personal-software)」（Waxman 氏の記事内で言及。私は原文を確認していません）
-- 第2部で参照した AI コーディングの生産性データ（METR の統制実験、DORA / Faros AI）は、本ブログの別記事「AIコーディング論争は、事実では揉めていない」で扱ったものと同じ出典です。2026年に流通している「開発者は20%速いと感じて19%遅い」系の数字には出典が入り混じっているものがあり、私はここでは METR の統制実験と DORA / Faros AI のレポートに限って参照しています
+- 第2部で参照した AI コーディングの生産性データ（METR の統制実験、DORA / Faros AI）は、本ブログの別記事「Okrona が読み比べたAIコーディング論争」で扱ったものと同じ出典です。2026年に流通している「開発者は20%速いと感じて19%遅い」系の数字には出典が入り混じっているものがあり、私はここでは METR の統制実験と DORA / Faros AI のレポートに限って参照しています

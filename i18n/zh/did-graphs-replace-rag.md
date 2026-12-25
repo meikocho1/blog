@@ -1,5 +1,5 @@
 ---
-title: "“RAG 已被图取代”是真的吗？微软、斯坦福、Anthropic 选的是三条不同的路"
+title: "追查“RAG 已被图取代”的出处"
 emoji: "🔍"
 topics: ["rag", "ai", "llm", "claudecode", "検索"]
 published_at: "2026-08-02"

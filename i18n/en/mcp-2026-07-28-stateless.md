@@ -1,5 +1,5 @@
 ---
-title: "MCP Went from a Standard for Connecting to Plumbing You Can Leave Running: What It Meant, and What Changes on 2026-07-28"
+title: "What Changes in the MCP 2026-07-28 Specification"
 emoji: "🔌"
 topics: ["mcp", "claude", "ai", "llm", "設計"]
 published_at: "2026-07-30"

@@ -1,5 +1,5 @@
 ---
-title: "Of the Five Rules, Only One Is a Constraint: How to Read Anthropic's Guide for Startups"
+title: "The Five Rules in Anthropic's Guide for Startups"
 emoji: "🧭"
 topics: ["ai", "claudecode", "エージェント", "スタートアップ", "開発プロセス"]
 published_at: "2026-08-25"

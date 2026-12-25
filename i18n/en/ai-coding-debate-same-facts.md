@@ -1,5 +1,5 @@
 ---
-title: "The AI Coding Debate Isn't About the Facts: Why Six Essays, For and Against, Draw Different Conclusions from the Same Numbers"
+title: "Okrona's Reading of Six Essays on AI Coding"
 emoji: "⚖️"
 topics: ["ai", "llm", "エージェント", "開発生産性", "エンジニアリング"]
 published_at: "2026-08-16"

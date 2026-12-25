@@ -1,5 +1,5 @@
 ---
-title: "AIが「実行していいですか？」と聞いてきたとき、Yesを押せますか — 非エンジニアが最初に詰まる用語10個"
+title: "Claude Code の画面に出る用語10個"
 emoji: "🔰"
 type: "idea"
 topics: ["claude", "claudecode", "ai", "cli", "初心者"]

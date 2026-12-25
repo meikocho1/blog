@@ -1,5 +1,5 @@
 ---
-title: "トークンを41%減らして請求が2倍になった — /compact が最適化ではなかった話"
+title: "/compact とプロンプトキャッシュの料金"
 emoji: "🗜️"
 type: "idea"
 topics: ["ai", "llm", "claudecode", "エージェント", "コンテキストエンジニアリング"]

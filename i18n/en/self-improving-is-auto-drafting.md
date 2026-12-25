@@ -1,5 +1,5 @@
 ---
-title: "\"Self-Improving\" Meant Auto-Drafting: What Grows in Warp's Skill-Improvement Loop"
+title: "Inside Warp's Self-Improving Skill Loop"
 emoji: "🔁"
 topics: ["ai", "claudecode", "エージェント", "スキル", "開発プロセス"]
 published_at: "2026-08-28"

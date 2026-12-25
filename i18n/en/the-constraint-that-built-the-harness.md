@@ -1,5 +1,5 @@
 ---
-title: "The One Constraint Behind the Seven To-Dos: What Gets Lost in Harness Engineering Summaries"
+title: "Reading OpenAI's Harness Engineering Post in the Original"
 emoji: "🔧"
 topics: ["ai", "llm", "エージェント", "claudecode", "開発プロセス"]
 published_at: "2026-08-31"

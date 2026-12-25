@@ -1,5 +1,5 @@
 ---
-title: "Claude Code はシステムプロンプトを8割捨てた — Claude 5 世代のコンテキストエンジニアリング新ルール"
+title: "Claude 5 世代のコンテキスト設計ルール"
 emoji: "✂️"
 type: "idea"
 topics: ["claudecode", "claude", "ai", "llm", "プロンプトエンジニアリング"]

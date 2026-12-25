@@ -1,5 +1,5 @@
 ---
-title: "Commits Went Up When I Cut Subagents: What 2GB of Session Logs Measured as the Price of Isolation"
+title: "momo5502's Measurements of Duplicate Subagent Reads"
 emoji: "🧾"
 topics: ["ai", "llm", "claudecode", "エージェント", "コンテキストエンジニアリング"]
 published_at: "2026-08-24"

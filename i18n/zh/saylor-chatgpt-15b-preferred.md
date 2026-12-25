@@ -1,5 +1,5 @@
 ---
-title: "“别比机器人干得更久”：塞勒用 ChatGPT 筹集 150 亿美元的访谈里，他到底说了什么"
+title: "用字幕核对塞勒关于 ChatGPT 的发言"
 emoji: "💸"
 topics: ["ai", "chatgpt", "bitcoin", "ファイナンス", "llm"]
 published_at: "2026-08-16"

@@ -190,7 +190,7 @@ Figure 5 はこの形を並べた図で、「タスクの構成が OCR を要求
 
 - Lance Martin, ["Automating eval design and hillclimbing with Claude"](https://claude.dev/blog/automating-eval-design-and-hillclimbing/), claude.dev Blog, 2026年9月28日
 - anthropics/skills の [claude-api スキル](https://github.com/anthropics/skills/tree/main/skills/claude-api)。`shared/evals/` の `build-eval.md`、`eval-hillclimb.md`、`cost-hillclimb.md`、`eval-audit.md`。2026年9月29日のコミット「Update claude-api skill: Claude Opus 5.5 default, Claude Sonnet 5.5, build-eval and hillclimb guides (#1930)」の時点で GitHub API から取得
-- 関連して以前書いたもの：[Claude公式のコストダウン術](/articles/claude-official-cost-down)（ブログがリンクしているコスト削減の記事を読んだもの）
+- 関連して以前書いたもの：[Claude 公式のコスト削減記事を読んだ](/articles/claude-official-cost-down)（ブログがリンクしているコスト削減の記事を読んだもの）
 
 割合の逆算は、30件と14件のそれぞれについて1〜6回ずつの場合を総当たりし、ブログの割合（小数第1位）が整数の回数から出るかを確かめました。3回と6回ずつのときだけ全部が合います。誤差の目安は `eval-hillclimb.md` と `eval-audit.md` にある `1/sqrt(n·reps)` をそのまま使いました。`eval-audit.md` の5節はこれを差の信頼区間の目安としても使っています。チケットごとの結果は公開されていないので、正確な対応ありの検定はしていません。
 

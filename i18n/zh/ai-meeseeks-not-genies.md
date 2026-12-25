@@ -1,5 +1,5 @@
 ---
-title: "AI agent 不是实现愿望的灯神，而是“不惜一切也要完成任务的 Meeseeks”"
+title: "谈 Simonelli 的“AI 是 Meeseeks”一文"
 emoji: "🧞"
 topics: ["ai", "llm", "エージェント", "セキュリティ", "openai"]
 published_at: "2026-08-16"

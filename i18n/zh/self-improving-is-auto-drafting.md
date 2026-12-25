@@ -1,5 +1,5 @@
 ---
-title: "\"self-improving\" 说的其实是自动起草：Warp 的 skill 改进循环里，会增加什么"
+title: "Warp 的 skill 自我改进循环里有什么"
 emoji: "🔁"
 topics: ["ai", "claudecode", "エージェント", "スキル", "開発プロセス"]
 published_at: "2026-08-28"
@@ -114,7 +114,7 @@ skill 是流程性的、稳定的，不依赖具体的某次运行，是**有意
 
 为什么这很重要？因为由此可以看出，**memory 难用的真正原因不是“自动”，而是“没有批准”**。我以前把 memory 功能当成“会擅自记住奇怪的东西，所以信不过”，但问题并不在自动写入本身，而是对写入没有否决权。Warp 的设计，在那里夹进了 PR 这个否决权。
 
-这么一想，比起这篇文章标题里的 self-improving，我觉得 **“reviewable self-modification”（可评审的自我改写）** 更准确地指出了新在哪里。
+这么一想，比起这篇文章标题里的“自我改进”（self-improving），我觉得 **“reviewable self-modification”（可评审的自我改写）** 更准确地指出了新在哪里。
 
 ## 把三篇摆在一起，是从三个方向到达同一个结论
 

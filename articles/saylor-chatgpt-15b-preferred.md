@@ -1,5 +1,5 @@
 ---
-title: "「ロボットより長く働くな」— セイラーがChatGPTで150億ドルを調達したインタビューで、実際に語っていたこと"
+title: "セイラーの ChatGPT 発言を字幕で確かめる"
 emoji: "💸"
 type: "idea"
 topics: ["ai", "chatgpt", "bitcoin", "ファイナンス", "llm"]

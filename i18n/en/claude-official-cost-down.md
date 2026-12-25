@@ -1,5 +1,5 @@
 ---
-title: "Cost-Cutting the Official Claude Way: Three Levers That Made Things 14.6% Cheaper and 5.3% More Accurate"
+title: "Reading Claude's Official Post on Cutting Costs"
 emoji: "🧾"
 topics: ["ai", "llm", "claudecode", "anthropic", "コンテキストエンジニアリング"]
 published_at: "2026-09-09"

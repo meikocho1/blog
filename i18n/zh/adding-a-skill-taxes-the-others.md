@@ -1,5 +1,5 @@
 ---
-title: "多加一个 skill，已有的所有 skill 都更难被选中：我自己的日志里早就有这条警告"
+title: "Codex 提示 skill 描述被缩短的警告"
 emoji: "🧹"
 topics: ["ai", "llm", "claudecode", "エージェント", "コンテキストエンジニアリング"]
 published_at: "2026-09-06"

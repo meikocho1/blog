@@ -1,5 +1,5 @@
 ---
-title: "Claude Code Threw Out 80% of Its System Prompt: The New Rules of Context Engineering for the Claude 5 Generation"
+title: "Context Engineering Rules for the Claude 5 Generation"
 emoji: "✂️"
 topics: ["claudecode", "claude", "ai", "llm", "プロンプトエンジニアリング"]
 published_at: "2026-08-04"

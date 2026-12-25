@@ -1,5 +1,5 @@
 ---
-title: "The Approve Button Was Never a Control — Humans Caught 13.6%, and the Day Claude Code Flipped Its Default on August 14"
+title: "On Auto Mode Becoming the Default in Claude Code"
 emoji: "🔘"
 topics: ["claudecode", "ai", "セキュリティ", "llm", "エージェント"]
 published_at: "2026-08-21"

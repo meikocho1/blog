@@ -1,5 +1,5 @@
 ---
-title: "比七件待办事项更重要的，是催生它们的那一条约束：harness engineering 的摘要漏掉了什么"
+title: "读 OpenAI harness engineering 的原文"
 emoji: "🔧"
 topics: ["ai", "llm", "エージェント", "claudecode", "開発プロセス"]
 published_at: "2026-08-31"

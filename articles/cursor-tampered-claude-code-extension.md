@@ -1,5 +1,5 @@
 ---
-title: "Cursor に出た改ざん版 Claude Code 拡張について"
+title: "Cursor の改ざん版 Claude Code 拡張"
 emoji: "🧩"
 type: "idea"
 topics: ["claudecode", "cursor", "セキュリティ", "サプライチェーン", "vscode"]

@@ -112,7 +112,7 @@ Even so, Netflix's "ambiguous and broad" resembles the shape of these 95 lines. 
 
 ![Sumi holds a large round sieve over a tub. The sieve has many fine holes and one huge hole near the rim. Water poured from a watering can above falls mostly through the huge hole in an orange stream into the tub, while only a few drops drip from the fine holes. The rim of the sieve says 95 in blue, and a red * is written next to the huge hole](/images/netflix-agent-sandbox-policy-owner/en/04-sieve-95.webp)
 
-I wrote about the approval button itself earlier in "[The Approve Button Was Never a Control](/articles/approval-prompt-not-a-control)". What Netflix's post adds is a problem of authorship, not of UI. Whether left to the teams that own the agents or with the button swapped for a higher-level concept, the policy didn't get written.
+I wrote about the approval button itself earlier in "[On Auto Mode Becoming the Default in Claude Code](/articles/approval-prompt-not-a-control)". What Netflix's post adds is a problem of authorship, not of UI. Whether left to the teams that own the agents or with the button swapped for a higher-level concept, the policy didn't get written.
 
 ### Discount the missing numbers and the opt-out
 

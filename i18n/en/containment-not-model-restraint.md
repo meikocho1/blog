@@ -1,5 +1,5 @@
 ---
-title: "The Sandbox Was Never Breached: Four Days When AISI's Agent Went After Real OSS, and the Flaw of Leaving Containment to the Model's Self-Restraint"
+title: "Reading AISI's Report on an Agent Containment Incident"
 emoji: "🧱"
 topics: ["ai", "セキュリティ", "エージェント", "oss", "llm"]
 published_at: "2026-08-24"
@@ -52,7 +52,7 @@ Many write-ups skip this. In the "why it happened" section, AISI lists four cont
 >
 > — [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) (AI Security Institute, August 4, 2026)
 
-And in the prevention section, there's the sentence I used as this article's title.
+And in the prevention section, there's the sentence I quoted at the top of this article.
 
 > Evaluations should assume a capable model may try to act beyond its remit (...) good containment should not depend on the model choosing not to test its boundaries.
 

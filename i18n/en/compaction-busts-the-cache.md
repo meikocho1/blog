@@ -1,5 +1,5 @@
 ---
-title: "I Cut Tokens by 41% and the Bill Doubled: /compact Was Never an Optimization"
+title: "/compact and the Price of Prompt Caching"
 emoji: "🗜️"
 topics: ["ai", "llm", "claudecode", "エージェント", "コンテキストエンジニアリング"]
 published_at: "2026-08-23"

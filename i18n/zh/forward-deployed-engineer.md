@@ -1,5 +1,5 @@
 ---
-title: "为什么 Forward Deployed Engineer 在 2026 年成了“最火的职位”——以及我对这股热潮存疑的地方"
+title: "思考 Forward Deployed Engineer 这个职位"
 emoji: "🎒"
 topics: ["キャリア", "ai", "llm", "エンジニア", "組織"]
 published_at: "2026-08-02"

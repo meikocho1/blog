@@ -1,5 +1,5 @@
 ---
-title: "Pushing 1,000 MCP Tools Out of the Context Window: How Uber Cut Unit Cost While Usage Grew 7x"
+title: "How Uber Trimmed Its MCP Tool Definitions"
 emoji: "🏭"
 topics: ["ai", "llm", "mcp", "エージェント", "コンテキストエンジニアリング"]
 published_at: "2026-08-31"

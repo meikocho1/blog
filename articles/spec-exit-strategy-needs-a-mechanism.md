@@ -1,5 +1,5 @@
 ---
-title: "AIに書かせた仕様書は、リリース時に捨てられない — 「出口戦略」を方針で書いた時点で負けている"
+title: "Markus Eisele の仕様書の出口戦略論"
 emoji: "🚪"
 type: "idea"
 topics: ["ai", "claudecode", "設計", "ドキュメント", "llm"]

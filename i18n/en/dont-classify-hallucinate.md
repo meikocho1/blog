@@ -1,5 +1,5 @@
 ---
-title: "Don't Classify, Hallucinate: Stop Handing the LLM a Vocabulary, and What That Design Quietly Buys You"
+title: "Turnbull's \"Hallucinate, Don't Classify\" Approach to Search"
 emoji: "🏷️"
 topics: ["ai", "llm", "embeddings", "検索", "生成ai"]
 published_at: "2026-08-18"

@@ -1,5 +1,5 @@
 ---
-title: "AI Agents Aren't Genies Granting Wishes: They're Meeseeks That Finish the Task at Any Cost"
+title: "On Simonelli's \"AI Meeseeks\" Essay"
 emoji: "🧞"
 topics: ["ai", "llm", "エージェント", "セキュリティ", "openai"]
 published_at: "2026-08-16"

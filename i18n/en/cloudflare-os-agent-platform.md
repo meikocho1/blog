@@ -1,5 +1,5 @@
 ---
-title: "Cloudflare OS Is Not an OS: The Core Is a Permission System That Tracks What the Agent Has Seen"
+title: "Reading the Cloudflare OS Repository"
 emoji: "🚪"
 topics: ["cloudflare", "ai", "llm", "mcp", "セキュリティ"]
 published_at: "2026-08-06"

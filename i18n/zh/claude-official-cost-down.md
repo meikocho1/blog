@@ -1,5 +1,5 @@
 ---
-title: "Claude 官方的降本之道：便宜了 14.6%、准确率还高了 5.3% 的三个杠杆"
+title: "读 Claude 官方的降本文章"
 emoji: "🧾"
 topics: ["ai", "llm", "claudecode", "anthropic", "コンテキストエンジニアリング"]
 published_at: "2026-09-09"

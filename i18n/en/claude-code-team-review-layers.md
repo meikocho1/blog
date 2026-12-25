@@ -180,4 +180,4 @@ And a way to measure review's second job exists neither in this article nor in m
 ## Sources
 
 - Addy Osmani, Morgan Westlee Lunt, Qing Wang, "How the Claude Code team does code review," claude.dev Blog, October 15, 2026. https://claude.dev/blog/solving-code-review-at-anthropic/
-- My earlier post, "Review isn't clogged, the instrument is broken: AI code burned out the 'sloppiness' warning light," August 25, 2026
+- My earlier post, "Four Sets of 2026 Code Review Statistics, Side by Side," August 25, 2026

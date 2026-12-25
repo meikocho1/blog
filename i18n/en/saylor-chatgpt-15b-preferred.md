@@ -1,5 +1,5 @@
 ---
-title: "\"Don't Work Longer Than the Robot\": What Saylor Actually Said in the Interview About Raising $15 Billion with ChatGPT"
+title: "Checking Saylor's ChatGPT Remarks Against the Captions"
 emoji: "💸"
 topics: ["ai", "chatgpt", "bitcoin", "ファイナンス", "llm"]
 published_at: "2026-08-16"

@@ -1,5 +1,5 @@
 ---
-title: "Claude Code 砍掉了 80% 的系统提示词：Claude 5 世代上下文工程的新规则"
+title: "Claude 5 世代的上下文设计规则"
 emoji: "✂️"
 topics: ["claudecode", "claude", "ai", "llm", "プロンプトエンジニアリング"]
 published_at: "2026-08-04"

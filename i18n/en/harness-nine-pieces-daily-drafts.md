@@ -1,5 +1,5 @@
 ---
-title: "The Nine Pieces of Harness Engineering, and My Automatic Morning Drafts"
+title: "Checking My Automatic Drafts Against santi's Nine Pieces"
 emoji: "🪢"
 topics: ["ai", "llm", "claudecode", "エージェント", "harness"]
 published_at: "2026-10-06"

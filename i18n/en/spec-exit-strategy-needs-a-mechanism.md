@@ -1,5 +1,5 @@
 ---
-title: "Specs Written by AI Don't Get Thrown Away at Release: Writing an \"Exit Strategy\" as Policy Is Already a Loss"
+title: "On Markus Eisele's Exit Strategy for Specs"
 emoji: "🚪"
 topics: ["ai", "claudecode", "設計", "ドキュメント", "llm"]
 published_at: "2026-08-25"

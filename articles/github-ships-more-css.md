@@ -1,5 +1,5 @@
 ---
-title: "GitHub の「CSS を増やして速くした」を npm の配布物で数えた"
+title: "GitHub Primer の CSS を npm で数えた"
 emoji: "🧵"
 type: "idea"
 topics: ["css", "react", "performance", "github", "frontend"]

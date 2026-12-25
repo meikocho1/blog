@@ -1,5 +1,5 @@
 ---
-title: "What AI-Written Documents Break Isn't Quality, It's a Function: \"Proof of Thought\""
+title: "On Sophie Alpert's Policy for AI-Written Documents"
 emoji: "📄"
 topics: ["ai", "llm", "ドキュメント", "設計", "チーム開発"]
 published_at: "2026-08-22"
@@ -50,7 +50,7 @@ This is where it gets long. You can get an introduction to the principles by rea
 
 ### "Proof of thought" is a measuring instrument, and AI burns it out
 
-I see this as the same shape I wrote about in another article ("Review isn't clogged, the instruments are broken"). That one was about how the "messiness" of code had worked as a warning light for the implementer's level of understanding, but once AI could produce code that isn't messy without any understanding, the warning light burned out.
+I see this as the same shape I wrote about in another article ("Four Sets of 2026 Code Review Statistics, Side by Side"). That one was about how the "messiness" of code had worked as a warning light for the implementer's level of understanding, but once AI could produce code that isn't messy without any understanding, the warning light burned out.
 
 What's happening with documents is the same failure in a different domain.
 
@@ -82,7 +82,7 @@ Of course `a` and `r` are my gut feel; I haven't measured them. So don't believe
 
 This is where I push back on the original.
 
-"Take responsibility for every sentence" can't be verified. A rule with no way to judge from outside whether it was followed has the same problem as what I wrote about Claude Code's permission settings ("The approval button wasn't governance"). An intent written down in prose is not governance. It's just a statement.
+"Take responsibility for every sentence" can't be verified. A rule with no way to judge from outside whether it was followed has the same problem as what I wrote about Claude Code's permission settings ("On Auto Mode Becoming the Default in Claude Code"). An intent written down in prose is not governance. It's just a statement.
 
 So what does work? In fact, something that looks like an answer is tucked into the original.
 

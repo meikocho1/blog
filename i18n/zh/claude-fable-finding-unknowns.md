@@ -1,5 +1,5 @@
 ---
-title: "AI 编程的质量，取决于“你不知道的事”：Claude Fable 5 实战指南解读"
+title: "整理 Claude Fable 5 的官方指南"
 emoji: "🗺️"
 topics: ["claudecode", "ai", "llm", "claude", "生成ai"]
 published_at: "2026-07-25"

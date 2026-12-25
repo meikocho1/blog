@@ -1,5 +1,5 @@
 ---
-title: "AI Coding Quality Is Set by What You Don't Know: A Walkthrough of the Claude Fable 5 Field Guide"
+title: "Notes on the Official Claude Fable 5 Field Guide"
 emoji: "🗺️"
 topics: ["claudecode", "ai", "llm", "claude", "生成ai"]
 published_at: "2026-07-25"

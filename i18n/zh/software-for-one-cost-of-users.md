@@ -1,5 +1,5 @@
 ---
-title: "变便宜的不是代码，而是对他人的义务：「Software for One」打破的那个前提"
+title: "思考 Waxman 的 Software for One"
 emoji: "🍲"
 topics: ["ai", "claudecode", "llm", "個人開発", "設計"]
 published_at: "2026-08-17"
@@ -117,7 +117,7 @@ Waxman 的睡眠应用，寿命是四个月。而且这不是失败，而是**�
 
 这里把看似矛盾的东西摆出来。
 
-Waxman 写道，维护"出乎意料地简单"。而在我另一篇文章（《AI 编程之争，争的并不是事实》）里讨论过的 AI 编程争论的数据中，专业团队的数字却朝着相反方向。在 METR 2025 年的对照实验里，经验丰富的开发者使用 AI 时反而**慢了 19%**，本人却认为自己变快了。在 DORA / Faros AI 的数据里，合并的 PR 增加了 98%，而评审时间膨胀了 91%。
+Waxman 写道，维护"出乎意料地简单"。而在我另一篇文章（《Okrona 对读的六篇 AI 编程论争文章》）里讨论过的 AI 编程争论的数据中，专业团队的数字却朝着相反方向。在 METR 2025 年的对照实验里，经验丰富的开发者使用 AI 时反而**慢了 19%**，本人却认为自己变快了。在 DORA / Faros AI 的数据里，合并的 PR 增加了 98%，而评审时间膨胀了 91%。
 
 同样是 AI 编程，截然相反的结果。是其中一方在撒谎吗？
 
@@ -212,4 +212,4 @@ Sloan 在 2020 年期望的是"某种现代的、灵活的 iOS 版 HyperCard"。
 - Robin Sloan《[An app can be a home-cooked meal](https://www.robinsloan.com/notes/home-cooked-app/)》，2020 年 2 月
 - Maggie Appleton《[Home-Cooked Software and Barefoot Developers](https://maggieappleton.com/home-cooked-software)》，2024 年 5 月（Local-first Conference 上的演讲。本文没有直接引用，但它是这一脉络里重要的一篇）
 - Lee Robinson《[Personal software](https://leerob.com/personal-software)》（Waxman 的文章中提到。我没有核对原文）
-- 第 2 部分参考的 AI 编程生产力数据（METR 的对照实验、DORA / Faros AI），与本博客另一篇文章《AI 编程之争，争的并不是事实》所用的出处相同。2026 年流传的"开发者觉得快了 20%、实际慢了 19%"这类数字中，有些出处是混杂的，所以我在这里只引用 METR 的对照实验和 DORA / Faros AI 的报告
+- 第 2 部分参考的 AI 编程生产力数据（METR 的对照实验、DORA / Faros AI），与本博客另一篇文章《Okrona 对读的六篇 AI 编程论争文章》所用的出处相同。2026 年流传的"开发者觉得快了 20%、实际慢了 19%"这类数字中，有些出处是混杂的，所以我在这里只引用 METR 的对照实验和 DORA / Faros AI 的报告

@@ -1,5 +1,5 @@
 ---
-title: "Token 少了 41%，账单却翻了一倍：/compact 根本不是优化"
+title: "/compact 与提示词缓存的费用"
 emoji: "🗜️"
 topics: ["ai", "llm", "claudecode", "エージェント", "コンテキストエンジニアリング"]
 published_at: "2026-08-23"

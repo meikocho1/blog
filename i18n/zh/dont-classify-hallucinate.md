@@ -1,5 +1,5 @@
 ---
-title: "别让它分类，让它幻觉：不再把词表交给 LLM 的设计，以及它悄悄换来的东西"
+title: "Turnbull 的“不分类，让它幻觉”搜索做法"
 emoji: "🏷️"
 topics: ["ai", "llm", "embeddings", "検索", "生成ai"]
 published_at: "2026-08-18"

@@ -1,5 +1,5 @@
 ---
-title: "Forward Deployed Engineer が2026年に「最も熱い職種」になった理由 — と、私がこの流行を疑っている点"
+title: "Forward Deployed Engineer を考える"
 emoji: "🎒"
 type: "idea"
 topics: ["キャリア", "ai", "llm", "エンジニア", "組織"]

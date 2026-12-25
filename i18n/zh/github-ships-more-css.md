@@ -1,5 +1,5 @@
 ---
-title: "GitHub 说“多发 CSS 反而更快”，我去 npm 的发布包里数了一遍"
+title: "在 npm 上清点 GitHub Primer 的 CSS"
 emoji: "🧵"
 topics: ["css", "react", "performance", "github", "frontend"]
 published_at: "2026-09-28"

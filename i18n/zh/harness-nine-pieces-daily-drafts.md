@@ -1,5 +1,5 @@
 ---
-title: "Harness Engineering 的九个部件，和每天早上的自动草稿"
+title: "用 santi 的九个部件检查我的自动草稿"
 emoji: "🪢"
 topics: ["ai", "llm", "claudecode", "エージェント", "harness"]
 published_at: "2026-10-06"

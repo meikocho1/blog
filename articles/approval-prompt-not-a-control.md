@@ -1,5 +1,5 @@
 ---
-title: "承認ボタンは統制ではなかった — 人間の検出率13.6%、Claude Code が8月14日に既定を裏返した日"
+title: "auto mode が既定になった件について"
 emoji: "🔘"
 type: "idea"
 topics: ["claudecode", "ai", "セキュリティ", "llm", "エージェント"]

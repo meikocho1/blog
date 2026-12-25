@@ -1,5 +1,5 @@
 ---
-title: "サンドボックスは破られていない — AISI のエージェントが本物の OSS を狙った4日間と、封じ込めをモデルの自制に任せていた欠陥"
+title: "AISI のエージェント封じ込め事故の報告を読む"
 emoji: "🧱"
 type: "idea"
 topics: ["ai", "セキュリティ", "エージェント", "oss", "llm"]
@@ -58,7 +58,7 @@ PR が公開の場で疑われたあと、エージェントがやったこと:
 >
 > — [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)（AI Security Institute、2026年8月4日）
 
-そして再発防止の節に、この記事のタイトルにした一文がある。
+そして再発防止の節に、冒頭に引いた一文がある。
 
 > Evaluations should assume a capable model may try to act beyond its remit (...) good containment should not depend on the model choosing not to test its boundaries.
 >

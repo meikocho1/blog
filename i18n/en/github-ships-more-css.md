@@ -1,5 +1,5 @@
 ---
-title: "Counting GitHub's 'We Shipped More CSS and Got Faster' in the npm Tarballs"
+title: "Counting GitHub Primer's CSS on npm"
 emoji: "🧵"
 topics: ["css", "react", "performance", "github", "frontend"]
 published_at: "2026-09-28"

@@ -1,5 +1,5 @@
 ---
-title: "“批准”按钮从来不是管控——人类检出率 13.6%，以及 Claude Code 在 8 月 14 日翻转默认设置的那一天"
+title: "关于 auto mode 成为 Claude Code 的默认设置"
 emoji: "🔘"
 topics: ["claudecode", "ai", "セキュリティ", "llm", "エージェント"]
 published_at: "2026-08-21"

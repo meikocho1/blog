@@ -1,5 +1,5 @@
 ---
-title: "5つのルールのうち、制約は1つしかない — Anthropic のスタートアップ向けガイドの読み方"
+title: "Anthropic のスタートアップ向けガイドの5ルール"
 emoji: "🧭"
 type: "idea"
 topics: ["ai", "claudecode", "エージェント", "スタートアップ", "開発プロセス"]

@@ -1,5 +1,5 @@
 ---
-title: "Stop Building AI Agents as a Queue: Design Them as Graphs, Not Chains"
+title: "Checking \"Graph Engineering\" Against Anthropic's Documentation"
 emoji: "🕸️"
 topics: ["claudecode", "ai", "claude", "llm", "設計"]
 published_at: "2026-08-01"

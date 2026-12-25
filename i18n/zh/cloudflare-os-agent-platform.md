@@ -1,5 +1,5 @@
 ---
-title: "Cloudflare OS 不是操作系统：它的核心是一套追踪“智能体看过什么”的权限系统"
+title: "读 Cloudflare OS 的代码仓库"
 emoji: "🚪"
 topics: ["cloudflare", "ai", "llm", "mcp", "セキュリティ"]
 published_at: "2026-08-06"

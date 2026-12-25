@@ -1,5 +1,5 @@
 ---
-title: "「RAGはグラフに置き換わった」は本当か — Microsoft・Stanford・Anthropic が選んだのは3つの別の道だった"
+title: "「RAGはグラフに置き換わった」の出典を辿る"
 emoji: "🔍"
 type: "idea"
 topics: ["rag", "ai", "llm", "claudecode", "検索"]

@@ -1,5 +1,5 @@
 ---
-title: "You Can't Keep a “Safe Pattern” Alive Through Review: Copilot and GHAS Let the Injection Through, and zizmor Found It in One Command"
+title: "An Injection Case in Snowflake's CI"
 emoji: "🔓"
 topics: ["security", "githubactions", "ci", "ai", "devsecops"]
 published_at: "2026-08-20"
@@ -137,7 +137,7 @@ Where they ended up was "convention." A convention survives in inverse proportio
 
 So the problem is not that AI doesn't understand safety. **AI raised the rewrite rate in areas not protected by tests.** Those were places protected only by human memory to begin with.
 
-In an earlier article, "Review isn't clogged; the instrument is broken," I wrote about how AI code burned out "ugliness" as a signal for judging. This one isn't a sequel to that; it's a different failure. That was a story about a judging signal that broke. This is a story about **an area where the judging signal never existed in the first place**. CI YAML never had a warning light for "ugliness."
+In an earlier article, "Four Sets of 2026 Code Review Statistics, Side by Side," I wrote about how AI code burned out "ugliness" as a signal for judging. This one isn't a sequel to that; it's a different failure. That was a story about a judging signal that broke. This is a story about **an area where the judging signal never existed in the first place**. CI YAML never had a warning light for "ugliness."
 
 ### The visual size of a diff and its semantic danger are uncorrelated
 

@@ -194,4 +194,4 @@ published_at: "2026-10-17"
 ## 出处
 
 - Addy Osmani, Morgan Westlee Lunt, Qing Wang《How the Claude Code team does code review》claude.dev Blog，2026 年 10 月 15 日 https://claude.dev/blog/solving-code-review-at-anthropic/
-- 拙作《评审没有堵住，是仪表坏了：AI 代码烧掉了“粗糙”这盏警示灯》2026 年 8 月 25 日
+- 拙作《把 2026 年的四份代码评审统计放在一起看》2026 年 8 月 25 日

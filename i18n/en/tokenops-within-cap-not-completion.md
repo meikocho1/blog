@@ -1,5 +1,5 @@
 ---
-title: "\"Completion Rate 67% → 96%\" Probably Isn't the Experiment You Think It Is — I Checked TokenOps' Numbers Against the Primary Source"
+title: "Checking TokenOps' \"67% → 96%\" Against the Primary Source"
 emoji: "🧮"
 topics: ["ai", "llm", "エージェント", "finops", "コンテキストエンジニアリング"]
 published_at: "2026-08-24"

@@ -1,5 +1,5 @@
 ---
-title: "7つのやることより、それを生んだ1つの制約 — harness engineering の要約で落ちるもの"
+title: "OpenAI のハーネス論を原典で読む"
 emoji: "🔧"
 type: "idea"
 topics: ["ai", "llm", "エージェント", "claudecode", "開発プロセス"]

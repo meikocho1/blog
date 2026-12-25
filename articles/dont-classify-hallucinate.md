@@ -1,5 +1,5 @@
 ---
-title: "分類させるな、幻覚させろ — LLMに語彙を渡すのをやめる設計と、それが静かに買っているもの"
+title: "Turnbull の「分類させず幻覚させる」検索"
 emoji: "🏷️"
 type: "idea"
 topics: ["ai", "llm", "embeddings", "検索", "生成ai"]

@@ -1,5 +1,5 @@
 ---
-title: "Claude公式のコストダウン術 — 14.6%安く、5.3%正しくなった3つのレバー"
+title: "Claude 公式のコスト削減記事を読んだ"
 emoji: "🧾"
 type: "idea"
 topics: ["ai", "llm", "claudecode", "anthropic", "コンテキストエンジニアリング"]

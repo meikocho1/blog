@@ -1,5 +1,5 @@
 ---
-title: "When the AI Asks \"Do You Want to Proceed?\", Can You Press Yes? 10 Terms Non-Engineers Get Stuck On First"
+title: "10 Terms You'll See on the Claude Code Screen"
 emoji: "🔰"
 topics: ["claude", "claudecode", "ai", "cli", "初心者"]
 published_at: "2026-07-25"

@@ -176,7 +176,7 @@ When `/claude-api hillclimb` adds a tool or a branch, line up how many times it 
 
 - Lance Martin, ["Automating eval design and hillclimbing with Claude"](https://claude.dev/blog/automating-eval-design-and-hillclimbing/), claude.dev Blog, September 28, 2026
 - The [claude-api skill](https://github.com/anthropics/skills/tree/main/skills/claude-api) in anthropics/skills: `build-eval.md`, `eval-hillclimb.md`, `cost-hillclimb.md` and `eval-audit.md` under `shared/evals/`. Fetched through the GitHub API as of the September 29, 2026 commit "Update claude-api skill: Claude Opus 5.5 default, Claude Sonnet 5.5, build-eval and hillclimb guides (#1930)"
-- Something I wrote earlier on a related topic: [Claude's official cost-cutting tips](/articles/claude-official-cost-down) (my read of the cost-reduction post that the blog links to)
+- Something I wrote earlier on a related topic: [Reading Claude's Official Post on Cutting Costs](/articles/claude-official-cost-down) (my read of the cost-reduction post that the blog links to)
 
 For the back-calculation of the percentages, I brute-forced 1 to 6 runs each for the 30-case and 14-case sets and checked whether the post's percentages (to one decimal place) could come from whole-number counts. Only 3 and 6 runs each make everything fit. For the noise rule of thumb I used `1/sqrt(n·reps)` from `eval-hillclimb.md` and `eval-audit.md` as is. Section 5 of `eval-audit.md` also uses it as a rough confidence interval for a difference. Per-ticket results aren't published, so I did not run an exact paired test.
 

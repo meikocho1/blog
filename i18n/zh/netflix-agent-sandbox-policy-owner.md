@@ -124,7 +124,7 @@ Anthropic 的文章里也有和 Netflix 相同的思路。文中写道，Claude 
 
 ![小黑把一个大圆筛子端在木桶上方。筛子上有很多细孔，靠近边缘处只有一个巨大的洞。从上方喷壶浇下的水，大部分从巨大的洞里化作橙色的水流落进桶里，细孔里只滴下几滴。筛子边上用蓝色写着 95，巨大的洞旁边用红色写着 *](/images/netflix-agent-sandbox-policy-owner/zh/04-sieve-95.webp)
 
-关于批准按钮本身，我之前在《["批准"按钮从来不是管控](/articles/approval-prompt-not-a-control)》里写过。Netflix 这篇文章补上的，不是 UI 的问题，而是由谁来写的问题。交给拥有智能体的团队也好，把按钮换成更高层的概念也好，策略都没能写出来。
+关于批准按钮本身，我之前在《[关于 auto mode 成为 Claude Code 的默认设置](/articles/approval-prompt-not-a-control)》里写过。Netflix 这篇文章补上的，不是 UI 的问题，而是由谁来写的问题。交给拥有智能体的团队也好，把按钮换成更高层的概念也好，策略都没能写出来。
 
 ### 没有数字和可以拆掉这两点，要打折扣来读
 

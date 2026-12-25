@@ -1,5 +1,5 @@
 ---
-title: "DeepSeek Harness の Super-agent 設計を読んだ"
+title: "DeepSeek の Super-agent 設計を読んだ"
 emoji: "🛰️"
 type: "idea"
 topics: ["ai", "エージェント", "llm", "アーキテクチャ", "セキュリティ"]

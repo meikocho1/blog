@@ -1,5 +1,5 @@
 ---
-title: "Did Graphs Really Replace RAG? Microsoft, Stanford, and Anthropic Went Three Different Ways"
+title: "Tracing the Source of \"Graphs Replaced RAG\""
 emoji: "🔍"
 topics: ["rag", "ai", "llm", "claudecode", "検索"]
 published_at: "2026-08-02"

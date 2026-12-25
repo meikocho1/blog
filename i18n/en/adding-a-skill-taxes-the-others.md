@@ -1,5 +1,5 @@
 ---
-title: "Adding One Skill Makes Every Existing Skill Less Likely to Be Picked: A Warning That Was Already in My Own Logs"
+title: "The Codex Warning About Shortened Skill Descriptions"
 emoji: "🧹"
 topics: ["ai", "llm", "claudecode", "エージェント", "コンテキストエンジニアリング"]
 published_at: "2026-09-06"

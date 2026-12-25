@@ -1,5 +1,5 @@
 ---
-title: "把1,000个 MCP 工具赶出上下文：Uber 如何在使用量涨到7倍的同时压低单价"
+title: "Uber 如何精简 MCP 工具定义"
 emoji: "🏭"
 topics: ["ai", "llm", "mcp", "エージェント", "コンテキストエンジニアリング"]
 published_at: "2026-08-31"

@@ -1,5 +1,5 @@
 ---
-title: "Harness Engineering の9部品と、毎朝の自動下書き"
+title: "santi の9部品で自動下書きを点検する"
 emoji: "🪢"
 type: "idea"
 topics: ["ai", "llm", "claudecode", "エージェント", "harness"]

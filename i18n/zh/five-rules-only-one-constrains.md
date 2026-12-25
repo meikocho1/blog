@@ -1,5 +1,5 @@
 ---
-title: "五条规则里，约束只有一条：Anthropic 创业公司指南的读法"
+title: "Anthropic 创业公司指南里的五条规则"
 emoji: "🧭"
 topics: ["ai", "claudecode", "エージェント", "スタートアップ", "開発プロセス"]
 published_at: "2026-08-25"

@@ -1,5 +1,5 @@
 ---
-title: "Review Isn't Jammed, the Instrument Is Broken: AI Code Burned Out the Warning Light Called 'Messy'"
+title: "Four Sets of 2026 Code Review Statistics, Side by Side"
 emoji: "🧭"
 topics: ["ai", "llm", "コードレビュー", "claudecode", "開発生産性"]
 published_at: "2026-08-25"
@@ -24,7 +24,7 @@ The article has two parts.
 
 The second half is longer. You can get the number-crunching from the original posts.
 
-In an earlier article, "The AI Coding Debate Isn't About the Facts," I wrote about why the same data produces opposite conclusions. That was about how interpretations split. This time it's a different story: where the review process itself is breaking.
+In an earlier article, "Okrona's Reading of Six Essays on AI Coding," I wrote about why the same data produces opposite conclusions. That was about how interpretations split. This time it's a different story: where the review process itself is breaking.
 
 A disclosure up front. What I was able to read in full was the GitHub Blog post, David R. Longnecker's blog, and the public summaries of each report. For the two arXiv papers ("More Code, Less Reuse," 2601.21276, and Cotroneo et al., 2508.21634), I only got as far as the abstracts and secondhand mentions. I haven't read the papers themselves. Part 2 is an interpretation that came from lining up existing numbers. It is not something I measured.
 

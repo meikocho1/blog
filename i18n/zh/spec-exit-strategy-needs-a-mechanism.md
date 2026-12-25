@@ -1,5 +1,5 @@
 ---
-title: "AI 写的规格书，发布时不会被扔掉：把“退出策略”写成方针，就已经输了"
+title: "谈 Markus Eisele 的规格书退出策略"
 emoji: "🚪"
 topics: ["ai", "claudecode", "設計", "ドキュメント", "llm"]
 published_at: "2026-08-25"

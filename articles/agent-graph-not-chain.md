@@ -1,5 +1,5 @@
 ---
-title: "AIエージェントを「行列」で作るのをやめる — チェーンではなくグラフとして設計する"
+title: "Graph Engineering を公式文書と照らす"
 emoji: "🕸️"
 type: "idea"
 topics: ["claudecode", "ai", "claude", "llm", "設計"]

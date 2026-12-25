@@ -1,5 +1,5 @@
 ---
-title: "Cloudflare OS は OS ではない — 本体は「エージェントが何を見たか」を追跡する権限システムだ"
+title: "Cloudflare OS のリポジトリを読む"
 emoji: "🚪"
 type: "idea"
 topics: ["cloudflare", "ai", "llm", "mcp", "セキュリティ"]

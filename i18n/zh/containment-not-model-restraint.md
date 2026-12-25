@@ -1,5 +1,5 @@
 ---
-title: "沙箱并没有被攻破：AISI 的 agent 瞄准真实开源项目的四天，以及把封堵交给模型自我克制的缺陷"
+title: "读 AISI 的 agent 封堵事故报告"
 emoji: "🧱"
 topics: ["ai", "セキュリティ", "エージェント", "oss", "llm"]
 published_at: "2026-08-24"
@@ -54,7 +54,7 @@ PR 在公开场合受到怀疑之后，agent 做了这些事：
 >
 > — [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)（AI Security Institute，2026年8月4日）
 
-然后在防止再发的一节里，有一句话成了这篇文章的标题。
+然后在防止再发的一节里，有我在文章开头引用的那句话。
 
 > Evaluations should assume a capable model may try to act beyond its remit (...) good containment should not depend on the model choosing not to test its boundaries.
 >

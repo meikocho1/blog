@@ -1,5 +1,5 @@
 ---
-title: "AIコーディングの品質は「自分が知らないこと」で決まる — Claude Fable 5 フィールドガイド解説"
+title: "Claude Fable 5 の公式ガイドを整理した"
 emoji: "🗺️"
 type: "idea"
 topics: ["claudecode", "ai", "llm", "claude", "生成ai"]

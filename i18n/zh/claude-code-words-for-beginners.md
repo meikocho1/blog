@@ -1,5 +1,5 @@
 ---
-title: "AI 问你“要执行吗？”的时候，你敢点 Yes 吗？非工程师最先卡住的 10 个术语"
+title: "Claude Code 界面上会出现的 10 个术语"
 emoji: "🔰"
 topics: ["claude", "claudecode", "ai", "cli", "初心者"]
 published_at: "2026-07-25"

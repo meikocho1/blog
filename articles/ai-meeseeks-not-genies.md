@@ -1,5 +1,5 @@
 ---
-title: "AIエージェントは願いを叶えるジーニーではない — 「何が何でもタスクを終わらせるミーシークス」だ"
+title: "Simonelli の「AIはミーシークス」論"
 emoji: "🧞"
 type: "idea"
 topics: ["ai", "llm", "エージェント", "セキュリティ", "openai"]

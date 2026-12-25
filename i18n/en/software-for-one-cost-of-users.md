@@ -1,5 +1,5 @@
 ---
-title: "What Got Cheaper Wasn't the Code, It Was Our Obligations to Other People: The Assumption \"Software for One\" Breaks"
+title: "Thinking About Waxman's \"Software for One\""
 emoji: "🍲"
 topics: ["ai", "claudecode", "llm", "個人開発", "設計"]
 published_at: "2026-08-17"
@@ -117,7 +117,7 @@ What I find interesting is that this idea can be carried outside personal apps. 
 
 Here I'll line up what looks like a contradiction.
 
-Waxman writes that maintenance is "surprisingly easy." Meanwhile, in the data from the AI-coding debate that I covered in another article ("The AI coding debate isn't a fight over facts"), the numbers from professional settings point the other way. In METR's 2025 controlled experiment, experienced developers were **19% slower** when using AI, yet believed they had gotten faster. In the DORA / Faros AI data, merged PRs rose 98% while review time swelled 91%.
+Waxman writes that maintenance is "surprisingly easy." Meanwhile, in the data from the AI-coding debate that I covered in another article ("Okrona's Reading of Six Essays on AI Coding"), the numbers from professional settings point the other way. In METR's 2025 controlled experiment, experienced developers were **19% slower** when using AI, yet believed they had gotten faster. In the DORA / Faros AI data, merged PRs rose 98% while review time swelled 91%.
 
 Both are AI coding, with opposite results. Is one of them lying?
 
@@ -212,4 +212,4 @@ I think only half of it has arrived. The building side really has changed. The d
 - Robin Sloan, "[An app can be a home-cooked meal](https://www.robinsloan.com/notes/home-cooked-app/)," February 2020
 - Maggie Appleton, "[Home-Cooked Software and Barefoot Developers](https://maggieappleton.com/home-cooked-software)," May 2024 (a talk at the Local-first Conference. I don't quote it directly in this article, but it is an important piece in this lineage)
 - Lee Robinson, "[Personal software](https://leerob.com/personal-software)" (mentioned in Waxman's article. I have not checked the original)
-- The AI-coding productivity data I referred to in Part 2 (METR's controlled experiment, DORA / Faros AI) comes from the same sources as in another article on this blog, "The AI coding debate isn't a fight over facts." Some of the "developers feel 20% faster but are 19% slower" numbers circulating in 2026 have mixed-up sources, so here I refer only to METR's controlled experiment and the DORA / Faros AI report
+- The AI-coding productivity data I referred to in Part 2 (METR's controlled experiment, DORA / Faros AI) comes from the same sources as in another article on this blog, "Okrona's Reading of Six Essays on AI Coding." Some of the "developers feel 20% faster but are 19% slower" numbers circulating in 2026 have mixed-up sources, so here I refer only to METR's controlled experiment and the DORA / Faros AI report
