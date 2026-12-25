@@ -11,6 +11,14 @@ published_at: "2026-09-10"
 
 **更正（2026年12月25日）：** 本文发布时写的是"92 行的场景被算进了 90% 的平均值"。这是错的。我漏看了 README 里的实测表格，把用于复现的 `benchmarks.json` 误当成了 90% 的出处。相关小节已经重写。
 
+## 用大白话说
+
+帮人写程序的人工智能（AI）Claude Code，读大文件时按 AI 处理文字量的单位（token）算，用量会大得多。Spotify 的技术博客登了一位产品经理的文章，说装上一个插件（附加功能），让另一个更便宜的 AI 去读、只交回摘要，这个用量减少了约90%。
+
+公开说明里的表格显示，90%是三次超过一千行的读取所节省比例的平均值。而公开出来供人自己试验的那一套是另一回事，规模小得多，其中一个只有92行。这个插件默认要到文件超过350行才会拦下读取、代为处理，所以跑那一套并不能证实90%。我没有运行这个插件，读的是公开的文章和文件。
+
+看到节省的百分比时，查一下它是读了什么、多少行得出的，就不容易把两种测量混为一谈。
+
 ## 关于这篇文章
 
 原文是 Spotify Engineering 的 [Portal by Spotify cut my Claude Code token usage by 90%](https://engineering.atspotify.com/2026/9/portal-by-spotify-cut-my-claude-code-token-usage-by-90)（2026 年 9 月 3 日）。在 [Hacker News 上拿到 277 分、176 条评论](https://news.ycombinator.com/item?id=49571465)。

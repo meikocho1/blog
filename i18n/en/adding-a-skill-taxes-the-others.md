@@ -9,6 +9,14 @@ Here's the conclusion first.
 
 > Adding a skill is **not addition. It's a tax on every skill that already exists.** There's a ceiling on the context budget for descriptions, and when you exceed it, **descriptions get shortened, including those of skills you already had.** That very warning was showing up in my own environment, and I didn't understand what it meant until I read this article. And it's part of a bigger problem: "skills pile up and nobody deletes them." A model update may be **the one pretext from outside** to take that inventory.
 
+## In plain words
+
+Tools that put an AI to work let you keep adding task-by-task manuals, called skills. The AI reads the description of each one to decide which to use. According to an article by eric provencher, there is a ceiling on the room for those descriptions, and when skills pile up, Codex (OpenAI's coding tool) shortens descriptions to fit, which makes choosing harder for the AI.
+
+A warning that descriptions had been shortened was sitting in my own logs too. I use two tools, and the warning had come not from the one with 118 skills but from Codex, which has only 8. As far as my one machine shows, what was eating the space was the length of each description more than the number of skills.
+
+Since the room for descriptions is fixed, my reading is that each skill you add takes a little from the share of the ones already there. provencher also says that instructions once written to cover an AI's weak spots are now holding the AI back. Old instructions are hard to delete on your own, so my view is that a switch to a new AI may be the only outside prompt to go back over them.
+
 ## About this article
 
 - Original: [Rethinking skills and prompts for GPT-6 Astra](https://x.com/i/article/2095989703967125509), by eric provencher ([@pvncher](https://x.com/pvncher/status/2095991462416490862)), September 4, 2026

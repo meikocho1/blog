@@ -5,6 +5,14 @@ topics: ["キャリア", "ai", "llm", "エンジニア", "組織"]
 published_at: "2026-08-02"
 ---
 
+## In plain words
+
+A Forward Deployed Engineer (FDE) is an engineer who goes inside a customer's organization and builds a setup around that one customer's problems. At the software company Palantir, which says it pioneered the role, it sits in Business Development and is judged by how much it moves the customer's goals.
+
+This article explains the renewed attention this way: the practical work of putting AI to use has not caught up with what AI can do. A smarter model does not tidy up the real shape of a customer's data or the way their work flows. So companies send engineers.
+
+I don't take the trend at face value. I could not read the body of the article by Rahul that prompted this, so what follows is my own view of the job. As ways of connecting AI to tools become standardized, there will be less need for it. So it seems better to treat it not as a lifelong title but as the fastest way to learn what should be built, and to check that, at the company you would join, lessons from the field actually feed back into the product.
+
 ## About this article
 
 Prompted by the article **"Forward Deployed Engineer: A No-BS Guide to Tech's Hottest Job"**, published on August 1, 2026 by Rahul ([@sairahul1](https://x.com/sairahul1)), I'm going to sort out the role of **Forward Deployed Engineer (FDE)**.

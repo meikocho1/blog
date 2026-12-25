@@ -9,6 +9,14 @@ Here is the conclusion first.
 
 > What Warp's "self-improving agent" automates is **everything up to bundling feedback into a proposed diff to a skill**. After that it's an ordinary PR: review, approve, merge. That's not a weakness. It's the right design. But once you understand it that way, one line item gets added to the cost. **What you review grows beyond code to include "skill PRs."** And the heaviest sentence in the original wasn't in the body. It was in the FAQ table at the end: "assume the feedback is wrong." The hard part isn't the loop. It's the entrance.
 
+## In plain words
+
+Give an AI a written procedure for its work, then revise that procedure based on what people point out. A case study on Anthropic's blog about Warp, a company that makes software for developers, calls this a self-improving AI. I read the article to find out how much of it is actually automatic (I have not used Warp).
+
+The automatic part goes as far as reading the collected comments and writing a proposed revision to the procedure. Whether to adopt it is decided by a person who reads and approves it. I think keeping a person at the end is the right design, but it adds a job: on top of reviewing program changes, someone now reviews changes to the procedure. It is hard to tell whether a rule drawn from one comment will also be right for other cases later. My worry is that a small team may not keep up with these reviews.
+
+The Q&A at the end of the article also says to assume feedback will be wrong and to limit whose voice gets through. You can copy the plumbing that collects comments and passes them along, but you have to build this filter yourself.
+
 ## About This Article
 
 - Original: [How Warp builds self-improving agents on Claude](https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude) by Michael Segner, August 26, 2026 (claude.com)

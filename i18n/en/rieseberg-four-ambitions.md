@@ -17,6 +17,14 @@ Here is the conclusion up front.
 
 ---
 
+## In plain words
+
+What does it take to hand an AI bigger jobs? Felix Rieseberg, an engineering manager at Anthropic, wrote out the steps in a blog post: ask for an outcome instead of a task, have the AI work the way top people in the field do, and bring in views from other fields.
+
+When I applied this to the setup that drafts posts for my blog, what looked like the foundation to me was a judge that checks "is it really done?" That means not letting the AI grade itself, and having an outside tool or a separate reader decide. If you raise the goal without that, a person ends up rechecking the AI's "done."
+
+So I built a program that compares quotes against the original text, and a separate AI, without my writing notes, that rereads the article. On one already published post, the separate AI found a miscount and a translation that overstated the original. I have only tried this once, though, and have not yet measured how strict this judge is.
+
 ## Only one item spells out how to judge the end
 
 Here is how Rieseberg divides it.
@@ -37,7 +45,7 @@ But what I noticed as I read is that every one of them says "what to have the mo
 
 > Use an outside judge: Do not ask the model to judge itself. I assume that this will eventually be solved with increasing model intelligence, but in October 2026, I implore you to insist on outside validation. Ideally that's a tool the model can run to get feedback immediately.
 
-![](/images/rieseberg-four-ambitions/en/01-only-one-is-a-procedure.webp)
+![Models of speed, altitude, breadth and depth, with only depth linked to external judgment](/images/rieseberg-four-ambitions/en/01-only-one-is-a-procedure.webp)
 
 ## The "altitude" example was about building a judge
 
@@ -55,7 +63,7 @@ The high goal of "keep the app crash-free" becomes something you can ask for onl
 
 There's an example where, if you want to take a page that takes 10 seconds down to 5, you should ask for 200 milliseconds. If you have measurement tools, that's good advice. If you don't, the model might just write "it's 200 milliseconds now" and stop. I read these two pieces of advice as holding only as a pair. Rieseberg writes them as separate items, but without a judge, an unreasonable goal is just a request to "say you did it."
 
-![](/images/rieseberg-four-ambitions/en/02-crash-free-needs-three-witnesses.webp)
+![Crash-free supported by crash records, version-to-commit mapping and reproduction on three operating systems](/images/rieseberg-four-ambitions/en/02-crash-free-needs-three-witnesses.webp)
 
 ## Applied to my harness, the only thing I could pick was the judge
 
@@ -93,7 +101,7 @@ All small. But every one of them had passed the writer's own check. The memory o
 
 As I write this, the eight haven't been reflected in the published article yet.
 
-![](/images/rieseberg-four-ambitions/en/03-reviewer-reads-the-source-itself.webp)
+![A reviewer compares a draft with the source and finds a paragraph-count and wording mismatch](/images/rieseberg-four-ambitions/en/03-reviewer-reads-the-source-itself.webp)
 
 ---
 
@@ -125,7 +133,7 @@ Rieseberg's four axes are laid out side by side, but to me they look stacked. Th
 
 So I think what to do next is not to think up an altitude goal but to record the reason each stalled draft stalled, one by one. Once that accumulates, I can build a judge for "publishable."
 
-![](/images/rieseberg-four-ambitions/en/04-altitude-stacked-on-judges.webp)
+![Citation checks, a separate reviewer and source agreement stacked toward the goal of publishable work](/images/rieseberg-four-ambitions/en/04-altitude-stacked-on-judges.webp)
 
 ### If I'm wrong
 

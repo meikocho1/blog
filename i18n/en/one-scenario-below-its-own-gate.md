@@ -11,6 +11,14 @@ Here's the conclusion first.
 
 **Correction (December 25, 2026):** This article originally said the 92-line scenario was included in the 90% average. That was wrong. I missed the table of measured results in the README and mistook the reproduction file `benchmarks.json` for the source of the 90%. I have rewritten the sections affected.
 
+## In plain words
+
+Claude Code, an AI that helps with programming, uses much more of the unit that measures the text an AI handles (tokens) when it reads large files. Spotify's engineering blog ran a product manager's post saying that an add-on (plugin), which has a cheaper AI do the reading and hand back only a summary, cut this amount by about 90%.
+
+In the table in the published description, the 90% was the average saving across three reads of more than a thousand lines each. The set released for trying it yourself is different and much smaller, and one of its cases is 92 lines. The add-on only blocks a read and steps in for files over 350 lines by default, so running that set doesn't confirm the 90%. I didn't run the add-on; I read the published post and files.
+
+When you see a percentage saved, checking what was read, and how many lines of it, keeps you from mixing up different measurements.
+
 ## About this article
 
 The original is Spotify Engineering's [Portal by Spotify cut my Claude Code token usage by 90%](https://engineering.atspotify.com/2026/9/portal-by-spotify-cut-my-claude-code-token-usage-by-90) (September 3, 2026). It got [277 points and 176 comments on Hacker News](https://news.ycombinator.com/item?id=49571465).

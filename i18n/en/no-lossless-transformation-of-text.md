@@ -16,6 +16,14 @@ The source is an internal policy that Sophie Alpert (formerly of the React core 
 
 The original is truly short. It follows its own policy.
 
+## In plain words
+
+What gets lost when you have AI write design documents or reviews written after an outage? In an in-house policy, Sophie Alpert says that in many cases such documents also serve as proof that the writer thought things through. AI, however, can produce a polished document even when the writer hasn't thought at all.
+
+I think that before the quality of the writing suffers, what breaks is the ability to confirm from a document that "this person understands it." You can tell thin writing by reading it, but you can't spot a flawlessly finished write-up produced without understanding.
+
+My proposal is that when others check what you wrote (a review), the reader always picks one spot and asks aloud, "What did you mean by this line?" Whether the writer can answer is plain to see.
+
 ## What the original says
 
 This is the sentence that gives it its title.

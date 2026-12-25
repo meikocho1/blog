@@ -5,6 +5,14 @@ topics: ["security", "githubactions", "ci", "ai", "devsecops"]
 published_at: "2026-08-20"
 ---
 
+## In plain words
+
+Snowflake, a company, has a public repository of program code, and it had a hole: anyone could file a single request post there and get commands of their choosing run behind the scenes. The post's title was pasted straight into the commands of an automated job. According to the security company Wiz, its automated investigation program used the hole and got far enough to read Snowflake's internal issue tracker. The hole was open for five days.
+
+The code had once been written in a safe form, but the reason for that form was written down nowhere and nothing enforced the form, so a rewrite removed it. Wiz writes that neither a security scanning product for companies nor an AI reviewer flagged the problem. When I ran zizmor, a free tool that checks how such automated jobs are written, on the vulnerable version, a one-line command pointed at the very line that was exploited. This was with the latest version as of August 2026, so I cannot say it would have prevented the incident back then.
+
+My conclusion: a rule you want kept should be put in a form a machine can judge, rather than left to people paying attention.
+
 ## About this article
 
 This article covers the GitHub Actions script injection case in Snowflake's public repository, published by Wiz Research on August 17, 2026. The author is Gal Nagli.

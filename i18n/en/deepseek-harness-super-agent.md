@@ -15,6 +15,14 @@ A disclosure. All I read was the body text of the English translation. I couldn'
 
 ---
 
+## In plain words
+
+When many jobs run in parallel, the limit that bites is human attention rather than the AI, says a design memo from the DeepSeek Harness team. The memo proposes splitting a front-desk AI, which only talks with people and hands out jobs, from worker AIs that each handle one job. The front desk does no work itself.
+
+In the team's comparison, a single AI that could call a helper AI did not call it in any of five runs under neutral instructions. Even when told to prefer delegating, in one of five runs it judged the work small and did it itself. The team says splitting the roles eases this "should I do it myself?" problem through structure. The work in the experiment, however, was a stand-in that merely took time, so output quality was not measured. The split setup had the AI read about two to four times as much text as the single-AI setup.
+
+The showpiece feature reads group chats and proposes fixes without being asked. Yet the team itself lists as unsolved that if the central AI is hijacked, for instance by text disguised as instructions, every connected device could be taken over. I think that defense should come first. I have not run the prototype.
+
 ## The bottleneck is human attention
 
 The problem statement fits in one paragraph.

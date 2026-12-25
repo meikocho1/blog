@@ -11,6 +11,14 @@ Conclusion first.
 
 **Correction (December 25, 2026):** This article originally said the FastContext paper was "updated September 22" and that there was no way to check 56.2% and 46.5%. Both were wrong. The paper was withdrawn on June 30, and both numbers are in the body of the version before the withdrawal. I also fixed the date I checked prices and the number of reference projects. The recalculated results are unchanged.
 
+## In plain words
+
+Does it save money when a high-performance AI (Opus) hands part of a job to a cheaper AI (Sonnet) and takes back the result? A calculation in a document published by Diogo Almeida said the opposite. The cheaper one has to read in the background from scratch, so doing it all with the expensive AI costs about two thirds as much.
+
+When I checked it, the formula was right. My reading, though, is that the cheaper AI's price was one generation old. With Sonnet 5's price, the gap goes from 33% to 12% (the expensive side being Opus 5). Adding, on my own assumption, the charge for the expensive AI to reread the text it has stored, the gap is 5%. On top of that, the split of the workload was a rough proportion the author had ChatGPT (another AI) produce, and a small shift would change which is cheaper.
+
+All one can say is not "handing off is pointless" but "at these prices, the calculation alone can't decide." When you look at someone's cost math, it helps to check first how old the prices are.
+
 ## About this article
 
 What I read was not [@CompleteSkeptic's post](https://x.com/CompleteSkeptic/status/2101894250401271876) (September 21, 2026, 513,493 views) but the [Google Doc](https://docs.google.com/document/d/1G61uUB0FifUnmmrPzFQojZ3KpczYKmXGpgEXDJ2l_Zg/edit) linked from it. The post itself is three lines, and all the substance is in the document.

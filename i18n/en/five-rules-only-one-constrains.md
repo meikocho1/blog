@@ -9,6 +9,14 @@ Here is the conclusion up front.
 
 > Of this guide's five rules, **four say "do more," and only one is a constraint**. And accidents always happen on the latter side. A vendor's guide, by structure, is thick on the permission side. So the right way to read it is to read only the constraints chapter (Rule 3) twice. And I think the most practical sentence in the whole text isn't a heading but something buried in the middle: Cainex's **"fix the principle, not the example."**
 
+## In plain words
+
+Anthropic summed up how startups use its coding AI, Claude Code, in a guide with five rules. By my count, four are permissions, saying you may do more, and only one is a constraint: you can't automate a task unless you have a reliable way to monitor and check the result.
+
+Every failure story in the guide happened on the side of that constraint. These are problems that came after teams could ship fast, such as code that looked right while drifting away from the design. In my view, a company writing about its own product leans toward permission because of how such guides are made, not out of bad intent. So I think readers should restore the balance by reading the chapter on the constraint twice.
+
+If you take one thing from the content, take the rule of Cainex, one of the companies in the guide: fix the principle, not the example. I think it can serve as a cue to stop adding one more warning line to the instruction file each time the AI makes a mistake, and to correct the underlying idea instead.
+
 ## About this article
 
 - Original: [The Claude Code guide for startups](https://claude.com/blog/claude-code-guide-for-startups), Michael Segner, August 20, 2026 (claude.com)

@@ -5,6 +5,14 @@ topics: ["cloudflare", "ai", "llm", "mcp", "セキュリティ"]
 published_at: "2026-08-06"
 ---
 
+## In plain words
+
+An artificial intelligence (AI) that has read company data may pass the contents on to people who must not see them. "Cloudflare OS," released by Cloudflare, is built to tackle this. It calls itself an OS (operating system), but it doesn't run your computer; it is a foundation for putting AI to work. I only read the published material and have not run it.
+
+An AI on this foundation starts out able to see nothing and uses only what a person permits. What it reads is recorded, and the record stays attached to what the AI makes. If someone else tries to open a summary screen built from a confidential table, the system checks that they may see that table. Writing or sending data outside after reading it can also be blocked, depending on policy.
+
+The point is that controlling which tools can be called does not control where the data the AI has seen can go. But the steps for running it on your own servers are still "coming soon," and I expect moving away later to be very costly.
+
 ## About this article
 
 On August 5, 2026, Cloudflare released "**Cloudflare OS**" as open source. The primary sources are the [official blog announcement](https://blog.cloudflare.com/cloudflare-os/) and the [GitHub repository](https://github.com/cloudflare/cloudflare-os).

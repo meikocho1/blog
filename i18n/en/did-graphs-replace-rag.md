@@ -5,6 +5,14 @@ topics: ["rag", "ai", "llm", "claudecode", "検索"]
 published_at: "2026-08-02"
 ---
 
+## In plain words
+
+RAG (retrieval-augmented generation) means searching for relevant material and handing it to an AI before it answers. A post on X with a title claiming that at Microsoft, Stanford, and Anthropic it had been replaced by "graphs" (diagrams linking pieces of knowledge as dots and lines) was viewed 1.2 million times. When I checked, the three were doing different things. I could not read the post's body, so what I examined is the claim in its title and cover image.
+
+According to Cherny, who leads the development of Claude Code, Anthropic's AI for software development, it builds no index or graph in advance; it searches files for text on the spot and reads them. Anthropic has also published a way to improve RAG. Microsoft's GraphRAG is real, but it is a kind of RAG, meant for questions such as what the main themes of a whole body of material are. Stanford's work was a test showing that searching material that mixes text with relationships between items is still hard, and research that extends RAG with graphs.
+
+So the shape of the question decides which tool fits. If the answer sits in one place, searching is enough. If you are asking about the big picture, paying to build a graph beforehand starts to be worth it.
+
 ## About this article
 
 On July 19, 2026, an article with this title was posted on X.

@@ -5,6 +5,14 @@ topics: ["ai", "llm", "embeddings", "検索", "生成ai"]
 published_at: "2026-08-18"
 ---
 
+## In plain words
+
+Say you want to sort the words typed into an online store's search box into one of its product categories. The straightforward way is to hand the AI the whole category list and have it pick one. But OpenAI's documentation (checked August 18, 2026) caps how large such a list can be, and by my calculation, with long category names of about 78 characters, you hit a dead end at 250 entries.
+
+Turnbull, a search engineer, proposes not handing over the list at all and instead having a cheap AI make up a plausible category name. It is fine if the name does not exist. A method that compares how close two texts are in meaning as numbers (embeddings) then swaps it for the closest real category.
+
+This helps with lists too large to hand over. The price is that, by default, words with no fitting category still land somewhere, and the mistake never shows up as an error. The original article also gives no accuracy comparison. I have not run it, but I think an exit that sends poor matches to "none of these" is essential.
+
 ## About this article
 
 On August 10, 2026, search engineer Doug Turnbull published a short post on his blog titled "[Don't classify. Hallucinate!](https://softwaredoug.com/blog/2026/08/10/hypothetical-classifications)". I found out about it because Simon Willison introduced it on August 14 as a [link post](https://simonwillison.net/2026/Aug/14/dont-classify-hallucinate/). I read it on August 18, 2026.

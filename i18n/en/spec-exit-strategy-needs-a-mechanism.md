@@ -5,6 +5,14 @@ topics: ["ai", "claudecode", "設計", "ドキュメント", "llm"]
 published_at: "2026-08-25"
 ---
 
+## In plain words
+
+According to Markus Eisele, in projects where development is left to artificial intelligence (AI), documents saying what to build and how can pile up beside the program and stay out of date. Eisele therefore proposes using prose to describe the change you are about to make, moving facts that must survive the release to the places that already suit them, such as tests or database limits, and throwing the temporary reasoning away.
+
+I read the summaries (abstracts) of the three research papers Eisele cites. For example, "about 31% better" at writing correct programs is not wrong, but it was measured only on the problems whose descriptions a tool in that study, SpecFix, had rewritten. Across all the test problems the gain was 4.09 points.
+
+In my view, just deciding to "throw it away at release" will hardly make a document disappear, because nobody gains from doing the deleting. So I suggest not making the short description of a change into a file, but writing it in the body of the change request (pull request). Once the request is merged it becomes a past record, and nobody has to decide to delete it. This is still an idea, not the result of long use.
+
 ## About This Article
 
 This article deals with Markus Eisele's piece "When AI Writes the Code, Specifications Need an Exit Strategy," published by O'Reilly Radar on August 17, 2026. The body states explicitly that the original is an expanded and rewritten version of an article from his newsletter, The Main Thread.

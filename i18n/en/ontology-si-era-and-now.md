@@ -17,6 +17,14 @@ Here is the conclusion up front.
 
 ---
 
+## In plain words
+
+An "ontology" is a written account of what exists in a line of work and how those things relate, so that people and machines read it the same way. For a neighborhood bicycle repair shop, it would even record that an "estimate" comes before things are settled and an "invoice" after. The idea was popular once before, and at many workplaces it ended up built but unused.
+
+Today AI can produce a draft right away. But what comes out is a general description of an "estimate", not that company's. As I see it, the writing got faster, while agreeing on meanings with the people who do the work got no easier. If AI acts on definitions nobody agreed to, an estimate could even be finalized on the basis of a wrong definition.
+
+So I suggest keeping only the definitions needed for the judgments you hand to AI, recording who agreed to each, and first building tests of correct judgment together with the people on the ground.
+
 ## What is an ontology
 
 The frequently cited definition is from Tom Gruber's 1993 paper.
@@ -29,7 +37,7 @@ For example, take a neighborhood bicycle repair shop. It has things like "custom
 
 What differs from an ER diagram is that it carries meaning as well. A "person who brought it in" is a kind of "customer," but isn't necessarily "the bicycle's owner." An "estimate" and an "invoice" are similar but different: an estimate is before confirmation, an invoice is after. You write these distinctions in the language of the business, not to suit table design. A close way to split it: the database handles "what to store," and the ontology handles "what that means."
 
-![](/images/ontology-si-era-and-now/en/01-tags-on-drawers.webp)
+![Estimate and invoice drawers labeled with their meanings: before and after confirmation](/images/ontology-si-era-and-now/en/01-tags-on-drawers.webp)
 
 ## The steps in the SI days
 
@@ -45,7 +53,7 @@ Of these, steps 1 and 3 ate up most of the effort. Wiping out terminology incons
 
 And step 5 was where things tended to fail. Once the ontology becomes a "deliverable," nobody updates it even when the business changes. An ontology that isn't updated drifts from reality within six months, and what has drifted stops being used. Since it isn't being used, nobody is bothered that it has drifted. I suspect many projects ended quietly in this cycle.
 
-![](/images/ontology-si-era-and-now/en/02-delivered-and-left-behind.webp)
+![A delivered definition drifts from reality after six months and sits unused without troubling anyone](/images/ontology-si-era-and-now/en/02-delivered-and-left-behind.webp)
 
 One more thing: back then, expectations leaned too heavily on "machines doing the inferencing." If you wrote it rigorously in OWL, the inference engine would derive new knowledge for you. But what the actual business wanted, more than inference, was "a state where everyone has the same answer to what this word refers to," and that didn't need an inference engine.
 
@@ -82,7 +90,7 @@ In the SI days, writing was slow, so while you were writing, you inevitably had 
 
 That's why I think the danger in ontology building today isn't "being unable to build" but "being able to build things nobody agreed on." And this time agents read it and actually act, so it can't end with "going unused" as in the SI days. With a wrong definition in place, the action to confirm an estimate gets called.
 
-![](/images/ontology-si-era-and-now/en/03-drafts-fly-past-agreement.webp)
+![An LLM produces drafts in bulk while definitions that bypass human agreement fly away](/images/ontology-si-era-and-now/en/03-drafts-fly-past-agreement.webp)
 
 ## What to do now
 
@@ -94,6 +102,6 @@ From this view, what to do narrows to three things.
 
 **Build the evaluation first.** Create cases of the form "for this input, judge like this" together with the business side, and run them every time you change the ontology. Drop the SI days' "done once delivered," and make "evaluations keep passing" the condition of completion. This lets you detect definition drift when the business changes.
 
-![](/images/ontology-si-era-and-now/en/04-few-definitions-on-a-loop.webp)
+![A few definitions with named approvers run through an evaluation loop that detects drift](/images/ontology-si-era-and-now/en/04-few-definitions-on-a-loop.webp)
 
 If you take away just one thing: don't let a draft the LLM produced stand in for agreement. Ontology, then and now, is first of all "the work of aligning words," before it is technology. AI made that work faster, but it doesn't take it over for you.

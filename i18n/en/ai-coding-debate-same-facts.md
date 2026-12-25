@@ -5,6 +5,14 @@ topics: ["ai", "llm", "エージェント", "開発生産性", "エンジニア�
 published_at: "2026-08-16"
 ---
 
+## In plain words
+
+Csaba Okrona has sorted out the argument over whether it pays to have AI write programs, by comparing six essays from people whose positions range from deep doubt to full adoption. I haven't read all six; I'm relying on that summary.
+
+According to Okrona, supporters and skeptics cite nearly the same survey figures. They even agree on what is happening: the work did not disappear but moved, from writing code to checking the result, settling what should be built, and confirming that it is correct. Where they split is on what to make of that.
+
+As I see it, the gap is not one of philosophy. It comes from how much effort each had already put into something that catches mistakes, such as automated tests. So asking "who is paying for the checking?" gets further than asking "for or against?". And if you plan to run many AIs at once, the thing to do first is to build that safety net, before adding more of them.
+
 ## About this article
 
 Csaba Okrona, a manager in an engineering organization, has published an essay on his blog Leadership Garden called "[The Work Moved: What the AI Coding Debate Actually Agrees On](https://leadership.garden/ai-the-work-moved/)". It's a roundup from reading six essays side by side, from writers deeply skeptical of AI coding, like Cory Doctorow, Armin Ronacher, and Addy Osmani, to practitioners who have committed fully.

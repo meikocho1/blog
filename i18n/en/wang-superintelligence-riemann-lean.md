@@ -17,6 +17,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+In November 2026, Levent Alpöge, a mathematician at Anthropic, announced that they had proved a famous hard problem, the Riemann hypothesis, together with Claude, an artificial intelligence (AI). According to news reports, the next day people behind the tool that checks proofs by machine (Lean) confirmed that it had passed, while at that point people did not understand why it is true.
+
+Alexandr Wang of Meta cited this in an article about the arrival of intelligence far beyond human (superintelligence), arguing that what AI still lacks to greatly surpass humans in every field is no longer intelligence but things like know-how in each field and experiments. Wang also warned that most fields could move faster than people can understand or oversee.
+
+I am not a mathematician, but my reading is that correctness could be settled the next day because there was a machine checker. In fields such as biology or economics, where checking can take months or years, I do not expect the same speed. Wang also names experiments and the like as challenges, so where I differ is in how much weight they carry.
+
 ## About this post
 
 What I read is the body of Wang's article on X. For the course of the proof, I checked articles from Al Jazeera and techno-science.net. I have not read the four-page explanation that Alpöge himself posted on his site, nor the joint statement of Lean and Mathlib itself. I have not looked at the Lean code of the proof either.

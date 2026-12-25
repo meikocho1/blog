@@ -5,6 +5,14 @@ topics: ["ai", "chatgpt", "bitcoin", "ファイナンス", "llm"]
 published_at: "2026-08-16"
 ---
 
+## In plain words
+
+Many headlines seized on the story that someone "made $15 billion with ChatGPT." The person in question, Michael Saylor, told it on a podcast. Saylor is executive chairman of Strategy, a company that holds a large amount of bitcoin. Reading the show's auto-generated captions, I found that "made" was inaccurate. The money was actually raised by selling investors a special kind of share that gets dividends first, called preferred stock. Because it is stock, there is no duty to pay it back, but trust in it collapses unless the monthly dividends keep coming, which makes it close to debt.
+
+As Saylor tells it, the usual ways of raising money had run out, and when Saylor asked ChatGPT about a form of stock that experts said had no precedent, the answer was that it could be done. The second half of the show, meanwhile, was mostly defense, including why bitcoin was sold to fund dividends during a price drop.
+
+I think the experts and the AI answered differently because of their positions more than their abilities. When something goes wrong, the experts carry the responsibility and the AI does not. Drop the split where the AI proposes and people check and answer for it, and what is left is plain recklessness.
+
 ## About This Article
 
 On August 6, 2026, Michael Saylor, executive chairman of Strategy (formerly MicroStrategy), appeared on the podcast "The Diary of a CEO" (host: Steven Bartlett). Many headlines focused on "ChatGPT made a billionaire $15 billion," but the full episode runs about two hours, and the AI discussion is only part of it.

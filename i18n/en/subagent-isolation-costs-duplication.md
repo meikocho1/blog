@@ -9,6 +9,14 @@ Here's the conclusion up front.
 
 > A subagent's "context isolation" and "duplicate loading" aren't implementation flaws. They're two sides of the same coin. Buy isolation and you buy duplication. In the measurements, **54.7% of the data that 47 subagent runs read from large files was pure duplication**. On top of that, the median gap between duplicate reads was **35 minutes**. Had the parent agent done the reading itself, most of that would still have been sitting in its own context.
 
+## In plain words
+
+When you give artificial intelligence (AI) a big job, the research is sometimes split off to helper AIs. A helper works with a separate memory, so the lead AI's memory stays uncluttered. The price is that knowledge is not shared, and the same material gets read again and again.
+
+Maurice Heumann examined the records of their own project, in which AI agents rebuild the original form of a game's program. Across 47 helper runs, 54.7% of what was read from large files was duplicate, and the median gap before a duplicate read was 35 minutes. Heumann's view is that the lead AI would still have remembered most of it had it done the reading itself. After the helpers were turned off, saved changes (commits) per day rose from 243.9 to 311.1, though Heumann too notes that the count does not necessarily reflect productivity. The helpers' effect itself could not be measured; the reason for cutting them was that they could drive up usage uncontrollably.
+
+I have not reproduced this study. What I take from it is that a rule you want the AI to keep belongs not in a written request but in a setting where the machine blocks it. Heumann, too, restricted by mechanism the test runs that the AI kept doing despite being told not to.
+
 ## About This Article
 
 I read the second post in Maurice Heumann's (momo5502) experiment, in which he has a fleet of AI agents decompile Call of Duty: Modern Warfare 2 (2009) around the clock.

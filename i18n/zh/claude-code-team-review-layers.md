@@ -19,6 +19,14 @@ published_at: "2026-10-17"
 
 ---
 
+## 用大白话说
+
+程序的改动在合并进去之前，要检查有没有错（评审）。开发 Anthropic 的人工智能（AI）编程工具 Claude Code 的团队称，他们大约九成的代码是由 AI Claude 写的，并发表文章，公开了检查这么多改动的做法，一共分成六层。
+
+我最留意的是，他们每天用一批过去确实造成过故障的改动，给担任评审的 AI 打分。我以前写过：让 AI 来评审，它也会和人一样，被“看着干净”的外表骗到。现在我承认，这个团队的做法不在此列。另一方面，也出现过写代码的 AI 和评审的 AI 一晚上来回指出、修改 50 多次的事，团队为此加了对策，比如到第三轮就要求重新考虑做法。
+
+担心仍然存在。同一篇文章说，没有人需要把整个代码装在脑子里。但在我看来，留给人的那些判断，比如这东西到底该不该做，需要对整体有所了解。团队是否理解自己的程序，怎么衡量，那篇文章里没有，我这里也还没有。
+
 ## 不再问“人看过没有”，那他们在量什么
 
 先看前提数字。在 Anthropic 的单体仓库里，每天进来的变更从 5 月的约 2,500 个，到 9 月超过了 3 万个。Claude Code 本身在另一个仓库，但承受着同样的压力。
@@ -81,7 +89,7 @@ published_at: "2026-10-17"
 
 为了查原因，他们用了 git blame。评审员反复指出的位置里，约 59% 在评审员第一次看到时就已经是现成的代码了。它并不是在发现新 bug，只是在发现本来就有的旧 bug，每转一圈多发现一点点。
 
-![](/images/claude-code-team-review-layers/zh/01-fifty-rounds-overnight.webp)
+![审查在指出问题与修正之间循环到第51轮，而作者在第3轮停下的图](/images/claude-code-team-review-layers/zh/01-fifty-rounds-overnight.webp)
 
 而且他们写道，把情况搞糟的正是自己。因为每一圈都会发现点新东西，转好几圈就成了习惯。
 
@@ -123,7 +131,7 @@ published_at: "2026-10-17"
 
 写到这里，你也许会想，进评估集的不就只有“已经发生的事故”吗。确实如此，还没发生过的那类事故是没法打分的。不过人类评审员也一样。人的直觉，也只会在见过的事故范围内长出来。
 
-![](/images/claude-code-team-review-layers/zh/02-gauge-calibrated-by-incidents.webp)
+![用过往事故每日评分的生产故障仪表，与只衡量外观的仪表形成对比的图](/images/claude-code-team-review-layers/zh/02-gauge-calibrated-by-incidents.webp)
 
 ### “降低 40%”的分母
 
@@ -159,7 +167,7 @@ published_at: "2026-10-17"
 
 8 月我说的“坏掉的仪表”，就第一项工作而言，在这个团队已经不成立了。我现在在意的是，第二项工作上，仪表还一块都没有。
 
-![](/images/claude-code-team-review-layers/zh/03-slice-explainer-vs-whole-map.webp)
+![作者只讲解地图的一小块，而完整地图暴露未知区域和漏检处的图](/images/claude-code-team-review-layers/zh/03-slice-explainer-vs-whole-map.webp)
 
 ### 如果我错了
 
@@ -169,7 +177,7 @@ published_at: "2026-10-17"
 
 我在这里写的，是基于文章内部一致性做的推论，我并没有看到 Claude Code 团队内部实际发生了什么。
 
-![](/images/claude-code-team-review-layers/zh/04-who-asks-why-in-channel.webp)
+![纸船沿审查传送带前进，一人追问“为什么”和下一位接手者是谁的图](/images/claude-code-team-review-layers/zh/04-who-asks-why-in-channel.webp)
 
 ---
 

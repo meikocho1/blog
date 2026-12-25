@@ -9,6 +9,14 @@ Here's the conclusion up front.
 
 > This post is circulating as "at Uber, 70% of PRs come from agents," but that's not what it's really about. **It's a story about driving the unit cost down while usage grew 7x, not about cutting the total**, and one of the big levers was **pushing MCP tool definitions out of the context window**. With 100 tools, 50K to 70K tokens of schema were being resent every turn. They eliminated that with CLI resolution and tool search, then cut further with code-mode: more than 50% in an internal test of five identical SQL queries, and more than 90% when the calls were batched.
 
+## In plain words
+
+When AI is connected to tools through a shared standard (MCP) in the usual way, descriptions of even the tools it never calls are loaded and sent again on every turn. An article by Uber's engineers says that in an example with more than 100 tools, this comes to about 50K to 70K of the units that measure the text an AI handles (tokens).
+
+So Uber changed things so the AI calls the tools it needs through commands typed to the computer. They also let it search for a tool before loading it, and pack many round trips into one small program. According to the company, cutting this kind of waste lowered unit costs while usage grew sevenfold.
+
+I read the full text posted on X, but not the figures in the original. Still, the step I'd take away is to count how much gets loaded before you even type an instruction.
+
 ## About this article
 
 - Original: [Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/), Uber Engineering, August 27, 2026

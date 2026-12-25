@@ -5,6 +5,14 @@ topics: ["claudecode", "ai", "claude", "llm", "設計"]
 published_at: "2026-08-01"
 ---
 
+## In plain words
+
+When you ask an AI to do a somewhat complex job, it tends to become a single line of steps, such as "read → summarize → compare → write a report." MIKE's article argues for rebuilding this into a shape that branches and merges (a graph), using a feature of Claude Code, Anthropic's AI coding tool, as the example. I read it while checking the facts against Anthropic's official information.
+
+According to Anthropic, when one AI keeps working for a long time within a single working memory, it may quit partway and say "done," go easy when grading its own results, or drift from the original request. Adding more steps to the single line does not fix this. So the article advises cutting the job into pieces and handing each to a fresh AI, running unrelated pieces at the same time, and having a separate AI try to disprove each finding before accepting it.
+
+The article's argument is that how the work is connected affects speed, cost, and reliability more than how smart the AI is. For short jobs, though, a single line is enough. Anthropic also says that this mechanism, which runs several AIs according to a plan, can use much more AI capacity and suits complex, high-value work.
+
 ## About this article
 
 This is a close reading of the long-form post **"Graph Engineering: How to Stop Building AI Agents That Wait in Line"**, published on July 27, 2026 by MIKE ([@mikenevermiss](https://x.com/mikenevermiss)).

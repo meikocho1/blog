@@ -17,6 +17,14 @@ I have not reproduced this experiment. The post does not give the number of task
 
 ---
 
+## In plain words
+
+The AI called Claude has a setting (effort) for how hard it thinks. A post by Addy Osmani reports that on part of a set of test problems, solving everything at the low setting first and redoing only the failures at the high one passed about 97% for about $0.17 each, while running everything high passed 95.3% for $0.29.
+
+I didn't reproduce it, but working backward from the post's rounded numbers under some assumptions, each redo seems to cost nearly twice the average at the high setting. It is still cheap because few problems need redoing. The score gap is small, and the post gives too little to say the score went up. My reading is that quality didn't drop and cost fell by about 40%.
+
+This approach needs something that spots failures automatically. In back-and-forth use, where a person reads and judges, it looks to me like it doesn't pay off.
+
 ## The order the post recommends
 
 When a model's performance is not enough, the post gives this order of things to try.

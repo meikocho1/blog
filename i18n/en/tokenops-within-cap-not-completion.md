@@ -9,6 +9,14 @@ Here's the conclusion up front.
 
 > Read the primary source behind the story going around as "they cut token costs by 78% and completion rate went up from 67% to 96%," and **the control group is not "hard limits (throttling)" but "no governance,"** and the metric is not "task completion rate" but **"the share of runs that finished within the budget cap"** (within-cap success). N=27, from $0.068 to $0.014 per run. The system they built is interesting and the numbers are measured, but the most-quoted sentence is probably describing an experiment nobody ran.
 
+## In plain words
+
+I came across a description of a system for holding down the cost of using artificial intelligence (AI): "it cut costs by 78% while the share of jobs completed rose from 67% to 96%". When I read the article by the makers, Tisha Chawla and Susheem Koul of Microsoft, the story was a little different.
+
+What it was compared against was having no limits at all, not stopping work when it hits a cap. And the 96% is not a success rate for the jobs but the share of attempts that finished inside the set budget. There were 27 attempts, and those that did so went from 18 to 26. The two authors themselves state that the system manages only cost and cannot judge whether the answer is correct.
+
+There is still something to learn. In the makers' own test setup, there was a bug in which two AIs counted spending separately, so a $2 cap was in effect $4. A budget has to be counted together in one place. And when passing a number on, I would want to say not only the name of the measure but what was counted and how much.
+
 ## About this article
 
 This is about **TokenOps**, built by Microsoft's Tisha Chawla and Susheem Koul, a system that controls token spend at runtime, per agent run.

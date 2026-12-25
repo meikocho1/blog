@@ -5,6 +5,14 @@ topics: ["mcp", "claude", "ai", "llm", "設計"]
 published_at: "2026-07-30"
 ---
 
+## In plain words
+
+There is a shared rule for the socket through which AI uses outside tools and data. It is called MCP (Model Context Protocol), and the revision of July 28, 2026 changed its foundations.
+
+Until now it worked like a phone call: first you opened a line and introduced yourselves, and the other side remembered who it was talking to. From now on it works like a letter: every single request states the version in use and what the sender can do. The receiving side (the server) no longer has to remember earlier exchanges, so you can line up many of them and any one can take the request. It can also be placed in environments that run only when called.
+
+I read this as MCP going from a standard for connecting things to plumbing you can leave running in your production setup. If you only use it, there is nothing to do right now, and support in Claude products is rolling out in stages. Deprecated features do not stop working right away, but people who build servers would do well to add the newly required reply that tells clients which versions and features the server supports, and to check whether they use any deprecated features.
+
 ## About this article
 
 On July 28, 2026, the fifth revision of the Model Context Protocol (MCP), **MCP 2026-07-28**, was published. Based on Anthropic's announcement, [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude), and the [spec's changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), I'll walk through:

@@ -15,6 +15,14 @@ A disclosure. I read the text of the article, including the tables and config sa
 
 ---
 
+## In plain words
+
+Every time a program is changed, automatic checks run, and the change is taken in after a green mark shows they passed. Waiting on this system (CI) is a common complaint in development. According to an article by Owen Gretzinger, head of engineering at Boardy, the company cut that wait from as long as 40 minutes to 2.
+
+What helped most was renting the computers that run the checks from a different provider, which cut the time spent waiting in line. But as I read it, shortcuts such as skipping the checks for parts that did not change carry a risk of passing something nobody looked at. The company deliberately hid a server-side change from the tool that decides which checks to skip, saw that all six batches of checks were skipped and reported a pass, and then made that case fail instead.
+
+That experiment is what I think is most worth copying. If an AI trusts the green mark and moves on to its next task, I believe a false pass costs more than a slow check. When you add a speed-up, I think it is worth breaking something on purpose to see that a failure really shows up. I have not tried the article's methods on my own setup.
+
 ## The time was outside the tests
 
 Here's the paragraph that motivates the article.

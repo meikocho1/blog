@@ -9,6 +9,14 @@ Here is the conclusion up front.
 
 > Every number I could check **held up**. 25M × 25GB does come to "over 600 PB," the 12 speedup ratios check out, and the back-calculated machine hours check out. But the body text's "in September we merged over 30,000 changes per day" is, **in the chart on the same page, a single day**. That day (September 9, 30,401 changes) is named "peak" by the chart's own callout, and the 7-day average line ends **around 18,000**. Compared average to average, it's **8.1x** over May; using the peak, it's 13.6x. **The most-quoted number was the only one that was a maximum rather than an average.**
 
+## In plain words
+
+Anthropic announced that it built its own in-house tool for tracking the history of code changes and moved everything over to it. The article says that changes merged per day averaged around 2,500 in May and passed 30,000 in September. I recalculated the article's figures and turned the heights of the bars in its chart back into numbers.
+
+The speedup ratios and other figures that could be checked held up. But in the chart on the same page, from September 1 to 9 only one day, the 9th, went over 30,000, and the 7-day average is around 18,000. Against May's average as I counted it from the chart, comparing average with average gives 8.1 times, while using the highest day gives 13.6 times. A process the text calls two orders of magnitude (about 100 times) faster also shows only about 8 times in the matching rows of the figure.
+
+The chart does not hide that the big number is a peak. Still, the larger number is what tends to stay in a reader's memory. Note that I only checked whether the article agrees with itself; the company's internal measurements cannot be verified from outside.
+
 ## About this article
 
 What I read is [Anthropic Engineering's "Redesigning source control at Anthropic"](https://www.anthropic.com/engineering/redesigning-source-control) (published October 13, 2026, yesterday). It's the story of dropping git, building an internal version control system called Scion in five months, and migrating the entire monorepo.

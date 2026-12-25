@@ -5,6 +5,14 @@ topics: ["claudecode", "claude", "ai", "llm", "プロンプトエンジニアリ
 published_at: "2026-08-04"
 ---
 
+## In plain words
+
+An artificial intelligence (AI) has a base set of instructions that it reads before a user's request even arrives. Thariq of Anthropic announced that they cut about 80% of these instructions in Claude Code, the company's AI for programming, for the latest models. According to the announcement, internal coding tests showed no measurable drop in scores.
+
+Behind the cut were instructions colliding with each other. When "leave explanations" and "don't write comments (notes inside a program)" arrive together, the AI spends extra effort sorting out the contradiction. So Anthropic dropped the blanket ban in favor of a basis for judgment: match the way the surrounding program is written.
+
+I think rules like "don't write comments" are a kind of debt that assumes how capable the AI was when they were written, and should be reviewed when you switch to a new AI. Still, where a team wants less variation in the output, keeping explicit rules is reasonable too.
+
 ## About This Article
 
 On July 24, 2026, Thariq of the Claude Code team ([@trq212](https://x.com/trq212/status/2080710971228918066)) announced that **they had deleted roughly 80% of Claude Code's system prompt for the latest generation of models**. And coding eval scores showed **no measurable drop**. The same content also appears on the [official Claude blog](https://claude.com/blog) as "The new rules of context engineering for Claude 5 generation models."

@@ -9,6 +9,14 @@ Conclusion first.
 
 > The most interesting thing in this article is not the 14.6% savings. It's that **accuracy went up 5.3% on the same operations.** And all three reasons it went up come down to "the instructions were breaking the processing." What I cut in the name of cost optimization was already a bug before I cut it.
 
+## In plain words
+
+Cleaning up the instructions not only cut costs but also produced more correct answers. In an official article, Anthropic described such an experiment, using the instructions for an AI that sorts customer support requests. Checking the instructions while switching to a newer artificial intelligence (AI) model lowered cost by 14.6% and raised the share of correct answers by 5.3%, the article says.
+
+Accuracy rose because the cleanup fixed processing that the instructions and settings had broken. A retired setting got every sorting request rejected, contradictory rules held back four refunds that were owed, and an instruction to "write out your thinking before acting" led the AI, on three requests, to merely write its tool operations inside its thinking without running them. However, the experimenters planted these flaws on purpose, one at a time, so we can't say everyday instructions would give the same numbers.
+
+Still, I think checking instructions should be treated as a quality inspection, not a savings measure. A savings proposal is easily put off, but a quality concern such as "refunds may have been stuck" is much less likely to be.
+
 ## About this article
 
 This is my record of reading "Reducing cost and improving performance with Claude Platform," an [X Article published by @claudedevs on September 8, 2026](https://x.com/claudedevs/status/2097369738968195513). The authors are Lance Martin, Brad Abrams, Isabella He, and Ben Lehrburger. It introduces three levers (prompt caching, instructions, and effort) and three slash commands: `/claude-api prompt-audit`, `cost-optimize`, and `hillclimb`.

@@ -9,6 +9,14 @@ Here's the conclusion first.
 
 > I read an explainer on "harness engineering," then went back to the primary sources it cited. **What the summary dropped wasn't an item. It was a constraint.** What OpenAI did was an experiment in which they **deliberately imposed** "zero lines of hand-written code," and the seven to-dos are conclusions that fell out of that constraint, worked backward. If you copy the items without the constraint, you probably can't tell the order or the priorities. And the practice of keeping merge gates to a minimum comes with a condition: the original says, in its own words, "this would be irresponsible in a low-throughput environment."
 
+## In plain words
+
+I read an article explaining "seven jobs" for setting up surroundings in which artificial intelligence (AI) can work well, then went back to the OpenAI post it cites. There OpenAI had deliberately tied its own hands: zero lines of code written by people. When the AI got stuck, no person would write the code instead, so the only way forward was to work out what was missing and fix the surroundings.
+
+That constraint does not appear in the seven items. OpenAI also keeps the checkpoints before accepting a change to a minimum, but says itself that doing so where little work is flowing would be irresponsible. Take only the items, and you lose both why it is those seven and when it is safe to copy them.
+
+When I lined up measurements and examples I had read elsewhere against the items, only the first, "turn the request into an agreement with clear limits", had no backing that I could find. That may be down to how I searched. I did not read the image parts of the explainer or the Anthropic material it cites, so please take this as limited to what I did read.
+
 ## About this article
 
 What got me started was an article that drifted across my X feed.

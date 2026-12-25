@@ -17,6 +17,14 @@ The handling of thinking blocks is about the Claude API and Google Cloud (Google
 
 ---
 
+## In plain words
+
+Anthropic's AI comes in Opus, which I use day to day, and Fable, the tier above it. Consider handing only the hard part to Fable and then switching back. Connecting two parts of an explainer by Addy Osmani, my reading is that going up and coming back down do not work the same way.
+
+The explainer is about the developer interface (the Claude API) and Google-operated Google Cloud. There, if you move up from Opus to Fable within the same conversation, the record of Opus's reasoning so far goes along to Fable. If you move back down, the record of Fable's reasoning is dropped. No error appears, so it is hard to notice, and if Fable's reasons for its choices exist only in that record, Opus will presumably carry on without knowing them. I have not checked whether switching in the coding tool Claude Code behaves the same way.
+
+I have not yet deliberately tried this, but my fix is to have Fable write what was decided and which options were rejected into the conversation itself or into a file before switching back. Even if the reasoning record is dropped, the decisions stay in writing.
+
 ## Scores are close, and the cost differs
 
 The post has two direct Fable-versus-Opus comparisons. The first is Terminal-Bench 3.0.

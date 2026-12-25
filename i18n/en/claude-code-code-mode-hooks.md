@@ -17,6 +17,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+An experimental way of working (Code Mode) has arrived in Claude Code, Anthropic's AI coding tool. Instead of the AI ordering file searches and edits one at a time, it writes a small program that bundles several operations and runs it. I did not turn it on; I read the official description side by side with my own settings.
+
+According to that description, the automatic guard that judges whether an action is dangerous (the auto mode classifier) checks the program as a whole before it runs, so it cannot see things such as which file will be edited when that is only settled by a search. The rules you write yourself to forbid or confirm actions, and the checks that run automatically before an action (hooks), still apply each time. Also, once a program has run, an action is refused if such a check does not finish within its time limit.
+
+My settings had not a single rule to forbid or to confirm. I had left nearly all the stopping to the guard. If I try this mode, I plan to move actions such as deleting files or sending data outside under rules or checks first.
+
 ## About this post
 
 What I read is the body of the document "Run tool calls from code with Code Mode". I have not read the permissions, permission modes, and hooks pages that it links to.

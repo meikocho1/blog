@@ -5,6 +5,14 @@ topics: ["ai", "claudecode", "llm", "個人開発", "設計"]
 published_at: "2026-08-17"
 ---
 
+## In plain words
+
+An app used only by yourself and a few people close to you can now, with help from artificial intelligence (AI), be built in a short time. Adam Waxman writes that in half a year they made several, including one that organizes a child's sleep schedule and one that sets the size of a smoothie from the distance run that morning. Waxman says the sleep app took a week of evenings.
+
+I have not used those apps, and from here on this is my own reading. What makes software expensive is less the typing of the program than the obligations that come from other people using it: getting someone to approve your work, deciding who fixes it, telling users about changes. If only you and the people close to you use it, almost none of that is needed. I think AI made it practical to build something usable under that condition.
+
+So when building a tool inside a company, I think it is better to ask "how few users can we narrow this to?" before "can AI build it?" Hand it to more than the few people close by, and the vanished chores come back one by one. At least for now, what has really changed is the building side; getting software to others is as it was.
+
 ## About this article
 
 This piece is about **"Software for One,"** an essay Adam Waxman ([@ajwaxman](https://www.ajwaxman.com/)) published on July 28, 2026. It drew 266 points and 279 comments on Hacker News.

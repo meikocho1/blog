@@ -15,6 +15,14 @@ I'll keep the recap of facts short, since you can read the numbers elsewhere. Th
 
 ---
 
+## In plain words
+
+Claude Code, Anthropic's AI coding tool, has been asking a person "do you allow this?" before running a command on the computer. From August 14, 2026, on some paid plans, the default became a mode (auto mode) in which a separate AI judges whether an action is dangerous.
+
+In Anthropic's experiment, one dangerous command was slipped in once partway through the work. Of 1,053 people, 13.6% noticed and refused it, while auto mode detected 89%. I don't think people were simply careless. The permission screen shows only the text of the command, not what it will actually do or what it is for. Anthropic's usage records also show that Claude Code users reject 39% of the work plans they are shown, but only 3% of individual permission requests.
+
+Still, in my view, handing the judging from a person to an AI does not build a wall that cannot be crossed. It missed 11% in the experiment, and the responsibility stays with the user. For actions that must never happen, I recommend writing them in advance into the deny list (permissions.deny) of the settings that an organization's administrator distributes.
+
 ## What happened
 
 Anthropic announced on August 7, 2026 that it would **switch Claude Code's default permission mode to auto mode starting August 14**. It applies to Pro, Max, and Team plans. Enterprise, API, Bedrock, Vertex, and Foundry stay opt-in for now, with a rollout announced for "within the next month."

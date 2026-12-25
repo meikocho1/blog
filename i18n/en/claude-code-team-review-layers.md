@@ -19,6 +19,14 @@ I read the original article in full. I did not read the linked posts on redesign
 
 ---
 
+## In plain words
+
+Before a change to a program is taken in, someone checks it for mistakes (review). The team that builds Claude Code, Anthropic's AI coding tool, says that Claude, the AI, writes about 90% of its code, and it has published a post describing how it checks that volume of changes in six layers.
+
+What caught my eye is that the reviewing AI is scored every day against a collection of past changes that actually caused breakdowns. I had written before that an AI reviewer would be fooled by the same clean appearance that fools people. I admit that does not apply to the way this team works. There was also a case where the writing AI and the reviewing AI traded comments and fixes more than fifty times overnight, and the team added measures such as having the approach rethought after three rounds.
+
+A worry remains. The same post says nobody needs to hold the whole codebase in their head. But I think the judgments left to people, such as whether something should be built at all, need an understanding of the whole. Neither the post nor I yet have a way to measure whether a team understands its own program.
+
 ## They dropped "did a human read it?" Here is what they measure instead
 
 First, the premise numbers. In Anthropic's monorepo, daily changes grew from about 2,500 in May to more than 30,000 in September. Claude Code itself lives in a separate repository, but it faces the same pressure.
@@ -71,7 +79,7 @@ The line placed just before it captures the heart of the problem. A human can wa
 
 To find the cause, they used git blame. About 59% of the spots the reviewer kept flagging were code that already existed when the reviewer first looked. It wasn't finding new bugs. It was finding old, pre-existing bugs, a few more with each round.
 
-![](/images/claude-code-team-review-layers/en/01-fifty-rounds-overnight.webp)
+![A review loops through findings and fixes for a 51st round, while the author stops after three](/images/claude-code-team-review-layers/en/01-fifty-rounds-overnight.webp)
 
 And they write that they made it worse themselves. Since each round turned up something new, running multiple rounds had become a habit.
 
@@ -113,7 +121,7 @@ In the August article I listed three signals that can't be faked: a test that fa
 
 You might object that the eval set contains only incidents that have happened. True, and kinds of incidents that haven't happened yet can't be scored. But the same goes for human reviewers. Human intuition only grows from the incidents it has seen.
 
-![](/images/claude-code-team-review-layers/en/02-gauge-calibrated-by-incidents.webp)
+![A production-failure gauge scored daily from past incidents, contrasted with a gauge of visual appeal](/images/claude-code-team-review-layers/en/02-gauge-calibrated-by-incidents.webp)
 
 ### The denominator behind "40% down"
 
@@ -145,7 +153,7 @@ My reading is that by replacing the second job with "pull up an explainer when y
 
 The "broken instrument" I described in August no longer applies to this team for the first job. What worries me now is that there is still no instrument at all for the second job.
 
-![](/images/claude-code-team-review-layers/en/03-slice-explainer-vs-whole-map.webp)
+![An author explains one cut-out piece of a map while the full map reveals unknown areas and missed checks](/images/claude-code-team-review-layers/en/03-slice-explainer-vs-whole-map.webp)
 
 ### If I'm wrong
 
@@ -155,7 +163,7 @@ There is also something they write in the section on "changing direction." Work 
 
 What I've written here is inference from the article's internal consistency. I haven't seen what happens inside the Claude Code team.
 
-![](/images/claude-code-team-review-layers/en/04-who-asks-why-in-channel.webp)
+![Paper boats move down a review conveyor as a person asks why and who comes next](/images/claude-code-team-review-layers/en/04-who-asks-why-in-channel.webp)
 
 ---
 

@@ -9,6 +9,14 @@ Here's the conclusion up front.
 
 > This article, which opens with "we've all been using MCP wrong," is still being cited 13 months later, and I think **its claim was right**. But the numbers appearing in its prose were **just two: "12" (a 12-minute read) and "2025" (the year)**. Zero percentages, zero token counts. The "striking" in "The results are striking" is supported not by measurement but by an explanation of the mechanism and a metaphor. The numbers were attached **39 days later, in an Anthropic article**, which cites Cloudflare by name. **The article that spread the idea and the article that attached the numbers come from different companies.** (Update: Cloudflare itself also published measured token counts, in a separate post on February 20, 2026.)
 
+## In plain words
+
+In September 2025, Cloudflare argued that an artificial intelligence (AI) uses outside tools better by writing a program that calls them than by calling them one by one, and introduced this as "Code Mode." I read the post 13 months later (I have not run the method).
+
+The prose of the original post had no figure measuring how well it works. The often-quoted "98.7% saving in time and cost" is an estimate for one hypothetical task, from a post Anthropic published 39 days later. Cloudflare too, in a separate post in February 2026, gave a figure it had counted: when handling all of its own functions, the amount the AI has to read is 99.9% smaller than with the ordinary approach. Neither one, though, measures how often the work succeeds.
+
+Even so, I think the claim was right. When you read an article saying something works, check whether the claim and the number come from the same source. That shows how much is actually known.
+
 ## About This Article
 
 What I read is [Cloudflare Blog's "Code Mode: the better way to use MCP"](https://blog.cloudflare.com/code-mode/) (Kenton Varda / Sunil Pai, September 26, 2025). It's about not showing MCP tools directly to the LLM, but instead **converting them into a TypeScript API and having the LLM write code that calls it**.

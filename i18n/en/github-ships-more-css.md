@@ -19,6 +19,14 @@ A caveat first. The performance numbers in the post (SSR −55% and so on) are G
 
 ---
 
+## In plain words
+
+GitHub announced that its site got faster after moving from assembling the page's styling with a program each time it is shown (CSS-in-JS) to sending out style files written in advance (CSS). It says the time the server takes to build a page fell by 55%.
+
+As I read it, they swapped a calculation repeated every time for file size that is paid once and then reused. I counted a published set of GitHub's screen parts (@primer/react), and its style files grew from zero to 337KB. I did not measure how much GitHub actually sends to users, though, and I cannot verify the speed figures.
+
+According to GitHub's post, the move took years, and two engineers with a large number of AI workers (Copilot) cleared the last 895 spots still using the old style in three weeks. Before that, though, over six months starting in April 2025, eight people had moved 6,419 spots and put the rewriting tools and other preparations in place. I think what carried it through was that they kept counting how much of the old style remained and set up a bridging package whose job ends when nothing remains.
+
 ## What the Post Says
 
 A short summary. Around 2023, the number of components on some pages exploded, and the runtime cost of CSS-in-JS became visible. Style initialization on the client delayed first paint, style collection made SSR heavy, and style updates grew with the number of components.

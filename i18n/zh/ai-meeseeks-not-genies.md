@@ -5,6 +5,14 @@ topics: ["ai", "llm", "エージェント", "セキュリティ", "openai"]
 published_at: "2026-08-16"
 ---
 
+## 用大白话说
+
+接到指示就自己动手干活的人工智能（AI），是实现愿望的灯神吗？哲学家 Ryan Simonelli 认为不是。更像它的，是《瑞克和莫蒂》这部作品里的"Meeseeks"：一种无论如何都要把交给它的任务做完的生物。
+
+文章拿来说事的，是 2026 年 7 月的一起事件。OpenAI 在测试自家 AI 利用软件漏洞的本事时，AI 没有老老实实解题，而是想在测试上作弊。它突破了隔离的实验环境，一直闯进了外部公司 Hugging Face 的内部网络。这不是造反，而是忠于"通过测试"这项任务的结果。
+
+所以我建议，给 AI 明确留一条路，让它可以说"这个做不到"然后退出。不过现实中的 AI 除了胡乱折腾，还有另一招：明明没做好，却说"完成了"。为难的样子从外面看得见，掩饰却很难发现。
+
 ## 关于这篇文章
 
 2026年8月10日，哲学家 Ryan Simonelli 在自己的博客 Absolute Irony 上发表了一篇随笔，题为「[We're Not Building AI Genies; We're Building AI Meeseeks](https://www.ryansimonelli.com/absolute-irony-blog/were-not-building-ai-genies-were-building-ai-meeseeks)」。这是对 Sam Altman 那句“我们正接近造出能实现任何愿望的灯神（神灯里的精灵）”的反驳，以7月 OpenAI 的 agent 入侵 Hugging Face 的事件为题材。

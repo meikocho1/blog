@@ -5,6 +5,14 @@ topics: ["claude", "claudecode", "ai", "cli", "初心者"]
 published_at: "2026-07-25"
 ---
 
+## In plain words
+
+Artificial intelligence (AI) that helps with work on your computer sometimes shows a command in English and asks, "Do you want to proceed?" If you don't know programming, you can't tell whether saying yes is safe. Refuse every time and the AI is useless; agree without understanding and an important file may disappear one day.
+
+The first thing to learn is not a word but a distinction: does the command only look, or does it change something? Listing and searching normally change nothing. The delete command, though, removes things without passing through the trash, and a command that sends data outside is hard to undo once it has run. Looking is not always harmless, though: a file holding passwords stays in the conversation record even if the AI merely opens it.
+
+When you can't decide, don't let it run. Ask the AI to explain in your own language what the command does and what would be lost. Asking back is the right way to use it.
+
 ## Sound familiar?
 
 When you start using Claude Cowork or Claude Code, a screen like this shows up.

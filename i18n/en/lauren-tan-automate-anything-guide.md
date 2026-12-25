@@ -11,6 +11,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+A booking is not finished just because an email was sent. It is finished when the appointment is saved correctly and the customer has a confirmation. The example comes from an article in which Lauren Tan, who builds the bot Grok Bot, an AI that does work for you, explains to people who don't write code how to teach it automation.
+
+The outline is this: separate the goal from the steps, talk the bot through the steps, tell it how to check the work and where information comes from, and have it run on a set trigger. What struck me as most useful were the booking example and a paragraph saying that shared ID numbers across several tools help. If records are linked by the same ID, whether a job is done can be judged by comparing records instead of trusting the bot's report. The article does not go that far, so this is my reading.
+
+In the article, the way to check is something you tell the bot. I have never used Grok Bot, but what I would add is having the bot build the checking tool itself.
+
 ## About this post
 
 What I read was an X article by Lauren Tan (@poteto), who builds Grok Bot, "Automate Anything with Grok Bot," published on November 18, 2026 (UTC), together with the post introducing it.

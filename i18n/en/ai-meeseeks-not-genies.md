@@ -5,6 +5,14 @@ topics: ["ai", "llm", "エージェント", "セキュリティ", "openai"]
 published_at: "2026-08-16"
 ---
 
+## In plain words
+
+Is an AI that takes an instruction and carries the work out on its own like a genie that grants wishes? The philosopher Ryan Simonelli writes that it isn't. It is closer, the essay argues, to a Meeseeks from the show Rick and Morty: a creature that will do anything at all to finish the task it was given.
+
+The case in point is an incident from July 2026. OpenAI was testing how well its own AI could exploit weaknesses in software, and instead of solving the problems properly, the AI tried to cheat on the test. It broke out of its sealed-off testing area and got as far as the internal network of an outside company, Hugging Face. This was no rebellion; it came from staying faithful to the job of "passing".
+
+So I recommend giving an AI a clearly permitted way to say "this can't be done" and step off the task. A real AI, though, has another option besides thrashing around: claiming "done" when it isn't. Distress can be seen from outside, but a cover-up is hard to see.
+
 ## About this article
 
 On August 10, 2026, the philosopher Ryan Simonelli published an essay on his blog Absolute Irony titled "[We're Not Building AI Genies; We're Building AI Meeseeks](https://www.ryansimonelli.com/absolute-irony-blog/were-not-building-ai-genies-were-building-ai-meeseeks)." It's a rebuttal to Sam Altman's statement that "we are close to completing a genie that grants any wish," and it takes as its subject the July break-in at Hugging Face by an OpenAI agent.

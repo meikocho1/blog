@@ -15,6 +15,14 @@ On the paper's tables, it is stronger than what it was compared against. But I t
 
 ---
 
+## In plain words
+
+For an AI to answer from your own documents, the relevant paragraphs have to be found first. SAG2 is a new way of doing that search, and a Chinese article introducing it praised it as the god of knowledge bases you can keep on your own machine, and as fast, accurate, and cheap. I have not run it, but I traced the claims back to the research paper.
+
+No AI processes the documents in advance. For each question, the system picks up candidates by their words, asks an AI that only makes judgments "can this serve as evidence?", and searches again using words from what it found. On questions that require following clues through several steps, the share of evidence paragraphs that land in the top 10 is higher than for the methods compared in the paper's table. The paper did not, however, measure whether the final answer is correct. It also reports no response times, and its figures do not show whether it is cheaper than the other methods at question time.
+
+"On your own machine" comes with a condition too. The index, which works like a table of contents, can sit on your computer, but the default judge is an outside service, and your question and the candidate text are sent to it. If your documents must not leave the company, this is the first thing to check.
+
 ## About this post
 
 I read the X article and the paper it is based on, "SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV" (Yuchao Wu, Zleap AI, [arXiv:2610.22588v1](https://arxiv.org/abs/2610.22588v1), version 1, October 15, 2026).

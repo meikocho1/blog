@@ -9,6 +9,14 @@ Here's the conclusion up front.
 
 > What showed up on X was **the final installment of a five-part series**, expanding just one of its four skills. And **the one-sentence premise that makes that skill necessary isn't in the X version.** "Agents can now build from a spec. So the work shifts toward deciding what goes in the spec." That's the original argument, while the X version argues that AI tools expanded what one developer can do and "these roles are blurring." The conclusion is the same, but the grounds have been swapped.
 
+## In plain words
+
+Andrew Ng sorted the abilities needed by engineers who build with AI into four and introduced them in a five-part series. What circulated on X was the last part, about deciding what to build, talking with others, and taking ownership. Read alone, it looks as if what you need are non-technical abilities. In fact, three of the four are technical.
+
+What is more, the first part explained why this ability matters: AI has become able to build from a clear spec (a description of what to make), so people's work shifts toward deciding what goes into it. Searching the newsletter text of the last part (nearly identical to the X version), I did not find that sentence. The explanation has changed to one about boundaries between job roles blurring.
+
+The original reason carries a condition: it does not hold if AI cannot do the building. I think the condition makes it a stronger claim. When one installment of a series reaches you, look for the first one; here, that is where the whole map and the research method are.
+
 ## About this article
 
 What I read was [@AndrewYNg's X Article](https://x.com/AndrewYNg/status/2098459474608672916), "AI Engineering Skills Map: Shaping the build" (September 11, 2026). 848,829 views, 7,402 bookmarks.

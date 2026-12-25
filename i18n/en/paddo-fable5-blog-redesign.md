@@ -13,6 +13,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+paddo's account of having the AI Claude Fable 5 redo the look of their own blog offers a clue to whether AI can replace a designer. paddo had written the rules for colors and decoration in a design document, but the site itself wasn't following them.
+
+By paddo's estimate, 60% of the redesign was making the site obey those rules. From this I read that how much you can hand over depends heavily on whether you can write rules so that anyone can judge if they were kept. You can see whether "no colors that gradually shift (gradients)" was followed, but "make it a good design" can't be judged.
+
+Some work remains. According to paddo, the phone-width screens shipped after only a reading of the program code. I think handing over steps for taking and checking screenshots could let AI take on part of that, but I haven't tried it.
+
 ## About this post
 
 I read only paddo's post. Claire Vo's test, Michal Malewicz's test on a real project, and the Hacker News thread that the post cites are known to me only through paddo's quotations; I have not seen the originals. I could read only the first three sentences of the UX Planet article, so I do not touch its conclusions.

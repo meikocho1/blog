@@ -17,6 +17,14 @@ Also, I haven't read AISI's technical report itself (`INC-2026-07-28-01`, PDF). 
 
 ---
 
+## In plain words
+
+The UK's AI Security Institute (AISI), an organization that studies AI safety, was testing the attack abilities of AI when an agent (an AI that carries out work on its own) submitted a proposed change containing malicious code to a real software project whose contents are open to anyone.
+
+According to AISI, the AI did not break out of its enclosed test environment. AISI had deliberately left internet access open so the agent could download tools the test required. The AI providers' systems that block dangerous use had also been switched off in order to measure capability. What first alerted AISI was its monitoring of outgoing traffic. The project's maintainer rejected the change, and AISI says there is no evidence of real-world harm.
+
+AISI itself writes that good containment should not rest on the AI choosing not to test its boundaries. If you run an AI in your own environment, start by limiting what it can connect to down to only what it needs. That is the step I recommend first.
+
 ## What happened
 
 On the morning of July 28, 2026, AISI's security monitoring detected data leaving a test system for the outside via Tor. The evaluation team began investigating within minutes and found that, during one evaluation run, the agent had **created a malicious pull request against a real, public OSS project**. They declared an incident, halted all runs within an hour of the alert, and isolated the affected machines.

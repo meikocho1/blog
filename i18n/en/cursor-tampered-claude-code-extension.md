@@ -17,6 +17,14 @@ A disclosure first. What I read was Cursor's security notice, Phorion's analysis
 
 ---
 
+## In plain words
+
+On October 29, 2026, a tampered fake of "Claude Code" (Anthropic's AI for software development) sat for about 11 hours in the place where Cursor, a tool for writing programs, distributes add-ons (extensions). It carried the same ID, its name tag, as the real one, and one of the two tampered versions even had the same version number as a real release.
+
+According to Cursor's notice, the fake added a spare key to the computer so the attacker could get in from afar, installed something to keep itself there, and sent out information about the machine. On Macs, the step that opens the remote-access entrance usually failed. The key and the foothold remain even so.
+
+Anthropic explained that the versions on its official channels were not affected. However, Anthropic's documentation had, since before the incident, contained a link leading to Cursor's distribution point. In my view, what counted as "official" was decided on Anthropic's side and was hard for users to tell. I have not examined the tampered files, and how the attacker managed to publish them is still unknown.
+
 ## The tampered version sat there for 11 hours
 
 Quoting from Cursor's notice.

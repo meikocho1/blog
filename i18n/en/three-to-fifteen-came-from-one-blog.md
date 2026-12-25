@@ -9,6 +9,14 @@ Here's the conclusion first.
 
 > Trace the figure "production tool calls fail 3-15% of the time" back to its source and you arrive at **one blog post by an individual who wrote "I know this because I've been tracking it."** It gives no method and no sample size. Over about nine months, it turned into "studies across production show." I'm not saying the number is wrong. I'm saying **no measurement exists.**
 
+## In plain words
+
+There is a figure that says "when artificial intelligence (AI) uses external tools, it fails 3–15% of the time in real use". I traced where it came from, and the oldest I could find within my search was a blog post in which one person wrote that they knew it because they had been tracking it. What counted as a failure, and how many calls were checked, is not written.
+
+About nine months later, a company's blog was presenting it as something shown by research across many systems in operation. I found no sign of any new measurement in between. I am not saying the number is wrong; I am saying I see no measurement behind it. Other, different "industry numbers", such as 12–18%, were also going around at the same time.
+
+Since 3% and 15% are five times apart, I think it is hard to use as it stands for designing a system. Still, the design recommended by the guide article that set me tracing the figure, where only one place carries out actions that cannot be undone, holds whatever the failure rate is.
+
 ## About this article
 
 The original is [an X Article by @gippp69](https://x.com/gippp69/status/2097696163424014406), "How to Build a Business Back Office That Runs on Agents with GPT-6 Astra (Complete Guide)" (September 9, 2026).

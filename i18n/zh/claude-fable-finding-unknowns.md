@@ -5,6 +5,14 @@ topics: ["claudecode", "ai", "llm", "claude", "生成ai"]
 published_at: "2026-07-25"
 ---
 
+## 用大白话说
+
+明明是按要求做的，成品却总觉得哪里不对。Anthropic 的 Thariq Shihipar 写道，对公司的人工智能（AI）"Claude Fable 5"，自己感到限制工作质量的，是能不能把自己"还不清楚的事（包括还没决定的事）"弄明白。
+
+指示是地图，实际干活的地方是现地。AI 碰到地图上没有的地方，只能猜你想要什么来做决定，交给它的活越大，猜的次数越多。所以动手之前，Shihipar 让 AI 一次问一个问题，或者让 AI 做出几种不同方案的样品，摆在一起，自己看了再给出反应；做完之后，据其所说，会让 AI 就改动内容出小测验，自己通过了才把改动合并进去。
+
+我读下来的意思是：与其打磨措辞，不如把自己还没决定的事挖出来。我认为，只要在让它动手之前加一句"针对接下来要做的东西，问问我还没决定的事"，体验就会不一样。
+
 ## 关于这篇文章
 
 我来读一读 Anthropic 的 Thariq Shihipar 写的 [A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns)（2026 年 7 月 6 日），并整理其中的观点：**“把工作交给 AI 智能体时，质量不取决于模型的性能，而取决于你自己的 unknowns（尚未弄清的事）有多少”**，以及落地的具体做法。

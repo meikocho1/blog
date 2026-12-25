@@ -17,6 +17,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+A company using AI may not want its internal text kept by the AI provider. Yet misuse split across many requests can only be spotted by looking at them together. Anthropic's Enterprise Frontier Safeguards (EFS), a misuse-monitoring arrangement for businesses, puts the records needed for that in storage on the customer's own cloud. The aim is to use the top models while the provider retains no data.
+
+According to the documentation, there is a sealed copy that the customer cannot read (kept up to 28 days) and a copy the customer's team can read (up to 30 days). On Anthropic's developer service, excluding the AWS version and the like, you can choose not to save the readable one. When monitoring flags a suspicious case, the customer's team, not Anthropic's staff, investigates it. Cases are expected to be rare, but the reply is due in seven days, and no notification arrives automatically.
+
+As I read it, the copies do not disappear; who owns them and who investigates moves to the customer. I have not tried it, but before adopting it you need to decide who may see the readable copy and who checks each business day for new cases.
+
 ## About this post
 
 What I read: the announcement (the English version; the body at the Japanese URL was also in English), and these pages of the developer documentation: the EFS overview, customer-owned storage, Safety Case review, the Safety Case file format, the FAQ, and the data retention page. I have not read the security whitepaper, the September threat intelligence report, or the Safety Cases API page.

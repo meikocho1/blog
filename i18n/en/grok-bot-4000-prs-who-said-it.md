@@ -13,6 +13,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+I saw a headline saying, in effect, that for a developer who handles 4,000 changes a month, the thing now holding work up is deciding what to build. I checked it against the captions of the show it came from.
+
+The figure of 4,000 was put to the developer, Lauren Tan, by the host, who asked whether it was now over that, and Tan answered "Yeah". The remark that deciding what to build is the bottleneck came from Roman Ugarte, who was also on the show. The captions do not label speakers, so I judged who said what from the surrounding talk.
+
+What the show described was a split into two kinds of work. Things like bugs, where what needs fixing is clear, are fixed and merged in automatically by AI. Changes to screens that users see every day ship only after heavy in-house use wins support for them. The hold-up is in that second kind and in new features. The line is not clean and no breakdown was given, so when you see such a count, it seems wise to check what kind of work it counts.
+
 ## About this post
 
 What I checked against is YouTube's auto-generated English captions. The captions don't label speakers, so I worked out who said what from context (for example, someone saying "Lauren and I"). The quotes below are from the captions, with the auto-caption mishearings (such as spellings of product names) corrected. I did not listen to all of the audio.

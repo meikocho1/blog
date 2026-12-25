@@ -19,6 +19,14 @@ I'm not involved in PHP development. I'm lining up primary sources from the outs
 
 ---
 
+## In plain words
+
+The programming language PHP had a flaw (PHP2Shell) that let an outsider take over a computer, and a fixed version has been released. The tech publication IEEE Spectrum covered it under a subtitle saying AI is forcing us to pay off 40 years of accumulated debt (technical debt).
+
+Set beside the report from the PHP Foundation, the group that supports PHP, the picture looks a bit different. A developer had spotted the first signs of the underlying problem in 2024 while fixing something else. No concrete way to attack it was known then, every proposed fix had a cost, and the team in charge couldn't choose. In August 2026, after a researcher at an organization called Calif used AI's help to show that a takeover was possible, the fix became top priority and shipped in October.
+
+I'm an outsider to PHP development, but I think what got cheaper is proving a danger, while deciding how to fix it is no easier. For bugs you have on hold, I'd want to write down "who decides, and by when."
+
 ## What the IEEE Spectrum piece says
 
 The piece makes three points.

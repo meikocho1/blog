@@ -5,6 +5,14 @@ topics: ["claudecode", "claude", "ai", "llm", "プロンプトエンジニアリ
 published_at: "2026-08-04"
 ---
 
+## 用大白话说
+
+人工智能（AI）有一份打底的指示书，在用户的请求送达之前就先读进去。Anthropic 的 Thariq 宣布，针对最新的模型，把编程 AI"Claude Code"的这份指示书删掉了约 80%。据称，公司内部的编程测试成绩没有出现可测量的下降。
+
+删减的背景是指示之间互相打架。"要留下说明"和"不要写注释（程序里的批注）"同时到达时，AI 要多花力气处理这个矛盾。于是 Anthropic 不再一刀切地禁止，而是改为给出判断标准："照着周围程序的写法来。"
+
+我认为，像“不要写注释”这样的规定就像一笔债务，它是以写下时 AI 的能力为前提的，换了 AI 就应该重新检查。不过，在团队希望压低输出波动的场合，保留明确的规定也是合理的。
+
 ## 关于这篇文章
 
 2026 年 7 月 24 日，Claude Code 团队的 Thariq（[@trq212](https://x.com/trq212/status/2080710971228918066)）宣布，**针对最新一代模型，他们删掉了 Claude Code 约 80% 的系统提示词**。而且编码评测的分数**没有可测量的下降**。同样的内容也以"The new rules of context engineering for Claude 5 generation models"为题，发布在 [Claude 官方博客](https://claude.com/blog)上。

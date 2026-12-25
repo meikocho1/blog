@@ -9,6 +9,14 @@ Here is the conclusion up front.
 
 > In an environment where prompt caching works, **the metric to cut was not "token count" but "prefix rewrites."** Compressing by summarization makes the context shorter but throws the cache away, so even if you send fewer tokens, the bill goes up. In measurements, a compaction setup that sent 41% fewer tokens paid about twice as much as the setup that did nothing.
 
+## In plain words
+
+To get each reply from a chat AI, the earlier conversation is sent to it again, so long conversations cost more. Summarizing the old parts looks like an easy fix, but there is a catch. If you resend an opening stretch that matches last time character for character, that part is discounted (this is called prompt caching). A summary rewrites the opening, so the discount stops applying.
+
+Bouchard's article compares conversations of 11 to 13 turns on a model called Gemini 3.5 Flash. A setup that shrank the history by summarizing and by clearing the output of tools used along the way sent about 41% less, yet cost about twice as much as doing nothing. It also recalled what it had been told only 38% of the time, against 92%. I did not reproduce this experiment.
+
+Whether keeping everything is cheaper depends, though, on the discounted price and on how long the conversation runs. The expensive frontier models sit right on the line between winning and losing. Before adding summarization, check the discounted price of the service you use.
+
 ## About this article
 
 I read an article by Louis-François Bouchard, based on a workshop that three people from Towards AI (Bouchard, Omar Solano, and Samridhi Vaid) gave at the AI Engineer World's Fair. Using a live, open-source AI tutor as the subject, they ran a few hundred dollars' worth of evals and found that their own production setup was worse than "doing nothing."

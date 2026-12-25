@@ -5,6 +5,14 @@ topics: ["claudecode", "ai", "llm", "claude", "生成ai"]
 published_at: "2026-07-25"
 ---
 
+## In plain words
+
+It was built as you asked, yet something is off. Thariq Shihipar of Anthropic writes that with Claude Fable 5, the company's artificial intelligence (AI), they feel the limit on the quality of the work is your ability to make clear what you don't yet know or haven't decided.
+
+Your instructions are the map, and the place where the work actually happens is the territory. When the AI hits a spot the map doesn't show, it can only guess what you want, and the bigger the job, the more guesses. So before building, Shihipar has the AI ask questions one at a time, or reacts to prototypes of different ideas laid side by side. Afterwards, they say they merge the change only after passing a quiz about it.
+
+I read this as saying that digging out what you haven't decided matters more than polishing your wording. I think just adding "Ask me about what I haven't decided for what we're about to build" before you ask for the work would change the experience.
+
 ## About this article
 
 I'm working through [A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns) (July 6, 2026) by Thariq Shihipar of Anthropic. The idea is that **"when you hand work to an AI agent, quality is determined not by the model's capability but by how many unknowns you have (things you haven't figured out yet)."** I'll lay out that idea and its concrete practices.

@@ -19,6 +19,14 @@ A caveat first. I did not run `/claude-api build-eval` or `hillclimb`. What I re
 
 ---
 
+## In plain words
+
+There is a kind of work where you fix the instructions and settings given to an AI bit by bit, measuring a test score as you go. Anthropic described a way to hand this work to its own AI, Claude. I read that post and the guide that goes with it (I did not actually run anything).
+
+In the post's customer-support example, Anthropic reports that on 14 tickets (support requests) never shown during the fixing, the share of correct answers was 78.6% with the original setup and 90.5% with the revised one. The gap is 11.9 points, or 5 out of 42 tries if each ticket was tried three times. That is smaller than the rough margin of error from the guide's formula (about 15 points for this many tries), so we can't say for sure it went up. What can safely be read is that the correct rate did not drop, at about one fifth of the cost.
+
+I also think that splitting the test cases into a practice set and a checking set won't expose changes that help only on the test when the whole test differs from production (real use). Suppose every test case needs a tool that reads text in images, but production rarely does: adding that tool raises both scores. When the AI adds a tool or a processing step, compare how often it runs in the test with how often it runs in your production logs.
+
 ## What the post says
 
 The first half covers eval design principles. It lists four conditions for a good eval.

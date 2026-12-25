@@ -13,6 +13,14 @@ When I finished reading, I copied just one line into my notes.
 
 ---
 
+## In plain words
+
+When artificial intelligence (AI) writes programs, the question is how to check that they are right. Addy Osmani described in an article how the team behind Claude Code, Anthropic's AI for programming, has the AI verify its own work and show evidence. I read only that article, not the material it links to.
+
+The idea I find weightiest is that a change must not be able to rewrite the check that decides whether it passes. In the team's review, the rules are read from a place the change cannot reach. But the same article recommends keeping the instructions for trying out the program in the same storage as the program, where a change can rewrite them. Other mechanisms in the article may make up for this.
+
+If you have rules you want an AI to follow, ask of each one: would it stop working if the AI rewrote it? The ones that would are rules you are only asking the AI to obey.
+
 ## About this post
 
 I read only the body of the article. I have not read "Solving code review at Anthropic," which the article links to, or the Code Review and hooks documentation.

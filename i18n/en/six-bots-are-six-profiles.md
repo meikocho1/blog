@@ -9,6 +9,14 @@ Conclusion first.
 
 > The product is real. Bot Mode was also released on August 16, as the article says. But the official documentation itself says "**there is no new primitive to learn; a Bot is a Hermes profile.**" The six role contracts and the handoff records that the article presents as its value are a design that **holds up even without Bot Mode.** That's what's portable.
 
+## In plain words
+
+Give six AIs roles such as research, writing, and editing, and run a media company by yourself: an explainer on X showed how to build that. It uses Hermes, a publicly available AI program. According to the official documentation (I have not installed or run it), a "bot" here is simply an existing feature that keeps memory and settings separate. What the August 16 update added is that these are now visible on screen, and that bots can talk to each other.
+
+The things the explainer says are needed (clear responsibility, shared information, handoffs in a set format, and feeding results back into the next round) were all designed by its author. That is why they can be carried over to other tools. The key is writing down, for each role, what it must not do and what counts as finished. Without that, every role works from the same vague instruction.
+
+What interested me most is that the editor role can approve or reject but cannot publish. The step that cannot be undone is not given to any of the six.
+
 ## About this article
 
 The original is [@VibeMarketer_'s X Article](https://x.com/vibemarketer_/status/2093330541177352217), "How to Build a One-Person Media Company With Hermes Bots" (August 28, 2026). It explains a setup for building a one-person media company out of six bots.

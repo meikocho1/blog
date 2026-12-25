@@ -5,6 +5,14 @@ topics: ["ai", "llm", "コードレビュー", "claudecode", "開発生産性"]
 published_at: "2026-08-25"
 ---
 
+## In plain words
+
+The step where another person reads a program change and approves it is under strain. In usage data from a company that sells developer tools, as artificial intelligence (AI) spread, time spent in review grew sharply, yet production failures per change rose too.
+
+My interpretation is that this is less a staff shortage than a broken warning sign. We used to guess where mistakes might be from sloppy traces such as inconsistent naming. What AI writes looks tidy even when the content is wrong, so those clues stop working. Having another AI check first catches things like type errors, but where it matters I think you just get a second checker fooled by the same appearance.
+
+So I suggest requiring a test that fails before the fix and passes after it, and measuring the share of changes rolled back after release. This is my reading, though, not something I measured. Also, changes made with AI help are about 2.5 times larger than those without, so it is still possible that reviews take longer simply because of size.
+
 ## About This Article
 
 This article deals with code-review data that came out in 2026. Four sources sit at the center: Faros AI's telemetry report "The Acceleration Whiplash" (22,000 developers, about 4,000 teams), CircleCI's 2026 State of Software Delivery (over 28 million CI workflow runs, over 22,000 organizations), LinearB's 2026 Software Engineering Benchmarks (8.1 million PRs), and a May 7, 2026 GitHub Blog post by Andrea Griffiths, "Agent pull requests are everywhere. Here's how to review them."

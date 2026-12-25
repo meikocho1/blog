@@ -5,6 +5,14 @@ topics: ["ai", "llm", "エージェント", "開発生産性", "エンジニア�
 published_at: "2026-08-16"
 ---
 
+## 用大白话说
+
+让人工智能（AI）写程序划不划算，这场争论由 Csaba Okrona 做了梳理：把立场从深度怀疑到全面投入的六篇文章放在一起比较。这六篇我没有全部读过，依据的是这份总结。
+
+据 Okrona 说，赞成派和反对派引用的，几乎是同一批调查数字。连现状的判断都一致：工作没有消失，而是从写代码移到了检查成果、商定要做什么、确认做得对不对。分歧在于怎么看待这件事。
+
+在我看来，这个差别不是理念之争，而是各人事先在接住错误的防护（比如自动测试）上下了多少功夫。所以，与其问"赞成还是反对"，不如问"检查的成本由谁来付"，这样才谈得到一起。如果要同时运行很多个 AI，应该在增加数量之前先把防护搭好。
+
 ## 关于这篇文章
 
 工程组织的经理 Csaba Okrona 在自己的博客 Leadership Garden 上发表了一篇题为《[The Work Moved: What the AI Coding Debate Actually Agrees On](https://leadership.garden/ai-the-work-moved/)》的文章。他对比阅读了六篇文章，作者从对 AI 编程深表怀疑的 Cory Doctorow、Armin Ronacher、Addy Osmani 等人，一直到全面投入的实践者，这篇是他的总括。
