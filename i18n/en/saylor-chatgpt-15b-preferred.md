@@ -7,7 +7,7 @@ published_at: "2026-08-16"
 
 ## About This Article
 
-On August 6, 2026, Michael Saylor, executive chairman of Strategy (formerly MicroStrategy), appeared on the podcast "The Diary of a CEO" (host: Steven Bartlett). Media outlets cut out just one point, "ChatGPT made a billionaire $15 billion," but the full episode runs about two hours, and the AI discussion is only part of it.
+On August 6, 2026, Michael Saylor, executive chairman of Strategy (formerly MicroStrategy), appeared on the podcast "The Diary of a CEO" (host: Steven Bartlett). Many headlines focused on "ChatGPT made a billionaire $15 billion," but the full episode runs about two hours, and the AI discussion is only part of it.
 
 This article is not a summary of the headlines. I pulled the full interview (YouTube's auto-generated subtitles, about 19,000 words), mechanically extracted the relevant passages, checked them against the news coverage, and then organized the piece around what he actually said. All quotations are drawn from the subtitles in my own wording, and I can't guarantee verbatim accuracy.
 
@@ -69,7 +69,7 @@ What tends to get overlooked is the caveat he himself attaches.
 
 ## Pillar 2: His Theory of AI, "Govern the Search Space"
 
-This is the part the media have barely picked up. The famous passage at the start went like this.
+The passage below, from the start, was also covered by Fortune and Cryptopolitan the same day.
 
 > Don't try to work longer than the robot. What you should do is have AI do "things no one has ever done."
 

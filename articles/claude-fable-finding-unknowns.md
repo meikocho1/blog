@@ -13,7 +13,7 @@ audience: engineer
 
 Anthropic の Thariq Shihipar 氏が書いた [A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns)（2026年7月6日）を読み解きながら、**「AIエージェントに仕事を任せるときの品質は、モデルの性能ではなく自分の unknowns（わかっていないこと）の量で決まる」** という考え方と、その具体的な実践方法を日本語で整理します。
 
-元記事は5分程度で読める短いエッセイですが、書かれている内容は「明日から使えるプロンプト集」としてかなり実用的です。この記事では、元記事の主張を噛み砕きつつ、実際のワークフローに落とし込める形にまとめました。
+元記事は2分ほどで読める（ページの表示による）短いエッセイですが、書かれている内容は「明日から使えるプロンプト集」としてかなり実用的です。この記事では、元記事の主張を噛み砕きつつ、実際のワークフローに落とし込める形にまとめました。
 
 ---
 
@@ -93,7 +93,7 @@ Anthropic の Thariq Shihipar 氏が書いた [A field guide to Claude Fable 5: 
 
 ## 3. 実装前（Pre-implementation）
 
-ここからが実践パートです。元記事では4つの手法が挙げられています。
+ここからが実践パートです。元記事では、実装前の手法として5つが挙げられています。最初の1つは Blind spot pass（自分が気づいていない点を Claude に洗い出させる）です。以下では残りの4つを順に見ます。
 
 ### 3-1. ブレインストーム & プロトタイプ
 
@@ -342,7 +342,7 @@ Slack に投げて賛同を得られる形にして。デモGIFを先頭に。
 ## 参考
 
 - 元記事: [A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns) — Thariq Shihipar (Anthropic), 2026年7月6日
-- 関連記事: [Building verification loops in Claude Code with skills](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) — 2026年7月21日
+- 関連記事: [Building verification loops in Claude Code with skills](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) — 2026年7月22日
 - [Claude Code ドキュメント](https://code.claude.com/docs/en/overview)
 
 ※ 本記事中のプロンプト例は元記事に掲載されている英語プロンプトを筆者が日本語訳したものです。ニュアンスを確認したい方は元記事をご参照ください。

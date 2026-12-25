@@ -21,7 +21,9 @@ X の記事「RAG这次真死了！SAG2才是本地知识库的神，又快又�
 
 ## この記事について
 
-読んだのは、X の記事と、その元になった論文「SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV」（Yuchao Wu、Zleap AI、[arXiv:2610.22588](https://arxiv.org/abs/2610.22588)、2026年10月15日）です。
+読んだのは、X の記事と、その元になった論文「SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV」（Yuchao Wu、Zleap AI、[arXiv:2610.22588v1](https://arxiv.org/abs/2610.22588v1)、2026年10月15日の第1版）です。
+
+**追記（2026年12月25日）:** 論文には2026年11月10日に第2版が出ていて、公開時のこの記事では触れていませんでした。この記事の引用と数字は第1版のものです。[第2版](https://arxiv.org/abs/2610.22588v2)では題名が「…with BM25 and Decision Models」に変わり、重みが公開されている判定モデル2つに替えても SAG 第1版を上回ると書かれています。下の「完全にオンプレミスに展開することはできない」という第1版の一文は、第2版にはありません。既定の判定モデルが、重みを公開していない外部サービスなのは第2版でも同じです。
 
 私の位置を書いておきます。私は SAG2 も、デスクトップ版の SAG Wiki も動かしていません。以下の数字は、7,000倍と4.57時間（X の記事の数字）を除いて論文の表と本文からで、差や1問あたりの値は私がそこから割り算したものです。私が測ったものはありません。論文中で比較元として引かれている SAG 第1版の論文（Wu et al., 2026）と EnterpriseRAG-Bench の論文（Sun et al., 2026）は読んでいません。
 
@@ -97,7 +99,7 @@ X の記事は熱量があって読みやすいのですが、論文と照らす
 >
 > （そのため、検索の索引はローカルであっても、現在のシステムは公開されたモデルだけで完全にオンプレミスに展開することはできない。）
 
-続けて、質問と候補の本文をそのサービスへ送る必要がある、と書いています。社外に出せない文書を扱うなら、ここが最初の確認点です。別の判定モデルに替えた場合の精度は、論文では評価されていません。
+続けて、質問と候補の本文をそのサービスへ送る必要がある、と書いています。社外に出せない文書を扱うなら、ここが最初の確認点です。別の判定モデルに替えた場合の精度は、第1版では評価されていません（第2版では評価されています。冒頭の追記を参照）。
 
 ![左の小さな家の受付窓から、すみが手紙（紙片入りの封筒）を外へ差し出している（家に青字「手元の索引」、壁の切れ目に赤字「外に出る」）。橙の矢印（橙字「質問と本文」）が右の大きな機械（青字「JEV」）へ伸びている](/images/sag2-paper-vs-x-claims/03-judge-is-outside.png)
 
@@ -146,4 +148,4 @@ SAG2 を使うか決めるときに見るべきなのは、再現率の表より
 
 SAG2 を試す前に、質問と文書の断片を外部の判定 API に送ってよいかを確かめる。それが駄目なら、再現率の表を読む意味はまだありません。
 
-出典: 袋鼠帝「[RAG这次真死了！SAG2才是本地知识库的神，又快又准又便宜～](https://x.com/aikangarooking/status/2119717912546304048)」（X、2026年11月9日）。Yuchao Wu「[SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV](https://arxiv.org/abs/2610.22588)」（arXiv:2610.22588、2026年10月15日）。ベンチマークの再現コードは [Zleap-AI/SAG-Benchmark](https://github.com/Zleap-AI/SAG-Benchmark) にあります。SAG 第1版の論文、EnterpriseRAG-Bench の論文、JEV の公式記事は読んでいません。SAG Wiki は動かしていません。
+出典: 袋鼠帝「[RAG这次真死了！SAG2才是本地知识库的神，又快又准又便宜～](https://x.com/aikangarooking/status/2119717912546304048)」（X、2026年11月9日）。Yuchao Wu「[SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV](https://arxiv.org/abs/2610.22588v1)」（arXiv:2610.22588v1、2026年10月15日）。ベンチマークの再現コードは [Zleap-AI/SAG-Benchmark](https://github.com/Zleap-AI/SAG-Benchmark) にあります。SAG 第1版の論文、EnterpriseRAG-Bench の論文、JEV の公式記事は読んでいません。SAG Wiki は動かしていません。

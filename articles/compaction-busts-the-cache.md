@@ -22,7 +22,7 @@ Towards AI の Louis-François Bouchard、Omar Solano、Samridhi Vaid の3人が
 - コード: [towardsai/ai-tutor-app](https://github.com/towardsai/ai-tutor-app)
 - 実験結果のデモ: [Hugging Face Space](https://huggingface.co/spaces/towardsai-tutors/context-engineering-experiments)
 
-正直に開示します。**私は自分でこの eval を再現していません**。数字は記事からの引用で、私の立場は検証者ではなく読者です。それでも書く価値があると判断したのは、私自身が Claude Code で `/compact` を「詰まってきたら押すもの」として反射で使っていた側で、その反射の根拠が崩れたからです。あと1点、記事の正確な公開日を確定できませんでした（URL にも本文にも日付表記が見つからず）。ワークショップ由来なので、2026年の記事であることまでは言えます。
+正直に開示します。**私は自分でこの eval を再現していません**。数字は記事からの引用で、私の立場は検証者ではなく読者です。それでも書く価値があると判断したのは、私自身が Claude Code で `/compact` を「詰まってきたら押すもの」として反射で使っていた側で、その反射の根拠が崩れたからです。なお、元の記事の公開日は2026年8月18日です。
 
 後半のほうが長いです。数字の整理は原記事を読めば済むので。
 
@@ -153,13 +153,13 @@ Bouchard 側のデータも同じ方向を裏づけています。ドキュメ�
 
 **確度が高い: ツール出力のキャップ。** コーディングエージェントは文脈のほとんどがツール出力です。ファイル読み、grep、テスト出力、ビルドログ。原記事の環境でも「会話は高い部分ではなかった、丸め誤差だった」「ターンは約200k入力トークンに着地していて、その大半は取得した素材」と書かれています。コーディングエージェントはこの偏りがもっと極端です。つまりモデルを呼ばずに決定的にキャップする38%の勝ち筋は、コーディングエージェントでこそ効くはず。`rtk` のような出力圧縮 CLI プロキシを噛ませる発想は、たぶんここに効いています（私は効果を計測していません）。
 
-**確度が中くらい: セッション途中で `CLAUDE.md` や MCP のツール定義を書き換えないこと。** これは接頭辞の先頭にあります。先頭を1バイト変えれば、その後ろのキャッシュは全部無効になる。理屈上、セッション中盤の CLAUDE.md 編集は `/compact` より広範囲にキャッシュを壊すはずです。原記事はこの検証をしていないので、私も断言はしません。ただ「設定ファイルを触るのは、セッションを切るタイミングと合わせる」という運用は、コストを1円も測らなくても安全側です。
+**確度が中くらい: セッション途中で MCP のツール定義を変えないこと。** これは接頭辞の先頭にあります。先頭を1バイト変えれば、その後ろのキャッシュは全部無効になる。原記事はこの検証をしていないので、私も断言はしません。`CLAUDE.md` は事情が違います。[公式ドキュメント](https://code.claude.com/docs/en/prompt-caching)によれば、途中で編集してもキャッシュは壊れません。セッションの開始時に読んだ内容を使い続けるからで、そのかわり、編集は `/clear`・`/compact`・再起動まで反映されません。（2026年12月25日訂正: 以前は CLAUDE.md の編集もキャッシュを壊すはずだと書いていました）ただ「設定ファイルを触るのは、セッションを切るタイミングと合わせる」という運用は、コストを1円も測らなくても安全側です。
 
 **確度が中くらい: `/compact` は制約に名前を付けてから押す。** 原記事の整理をそのまま借りると、制約は3つあって処方はそれぞれ違います。
 
 - ウィンドウに入らない → 取得（retrieve）に逃がす。要約ではない
 - 請求が伸びる → キャッシュ入力価格を $0.55/M と比べて、要約を書く前に安いキャッシュモデルへ寄せる
-- 品質が実際に劣化している → どこで劣化したかを測る。彼らの環境では 800k まで保った
+- 品質が実際に劣化している → どこで劣化したかを測る。彼らの環境では、固有の事実（コード名や日付）は 800k まで保ち、曖昧な事実は約半分に落ちた
 
 3つの制約、3つの処方、そのうち圧縮なのは1つだけ。私が反射で押していた `/compact` は、たいてい1つ目（ウィンドウ）と3つ目（なんとなく調子が悪い）の混線でした。混線しているなら、押す前にどっちなのかを言えるべきです。
 
@@ -177,7 +177,7 @@ Bouchard 側のデータも同じ方向を裏づけています。ドキュメ�
 
 ## 出典
 
-- Louis-François Bouchard, [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/), louisbouchard.ai（2026年。正確な公開日は本文から確定できず）。Omar Solano, Samridhi Vaid との AI Engineer World's Fair ワークショップに基づく
+- Louis-François Bouchard, [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/), louisbouchard.ai（2026年8月18日）。Omar Solano, Samridhi Vaid との AI Engineer World's Fair ワークショップに基づく
   - 動画: [Context Engineering in 2026 — Louis-François Bouchard, Omar Solano & Samridhi Vaid, Towards AI](https://www.youtube.com/watch?v=WP3hjUXd918)
   - コード: [github.com/towardsai/ai-tutor-app](https://github.com/towardsai/ai-tutor-app)
   - 実験結果デモ: [huggingface.co/spaces/towardsai-tutors/context-engineering-experiments](https://huggingface.co/spaces/towardsai-tutors/context-engineering-experiments)

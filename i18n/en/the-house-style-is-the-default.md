@@ -115,7 +115,7 @@ When a flag is raised, **you're moved to an older model and the work simply cont
 
 It also says the check covers the whole conversation: "The check covers everything in the conversation, including files and search results." The switch can be triggered not by your latest message but by a file you had it read earlier.
 
-You can't notice this if you don't know about it. You think you chose Opus 5.5 while an older model is answering, and you can't tell why output quality dropped. **The information in the guide that costs you most if you don't know it is placed after the prompt-writing advice.**
+You do get a notice when it switches. According to the guide, Claude apps show a notice that starts with "Switched to" and the name of an older model, and Claude Code shows one that names the older model. You can also change a setting so that it asks you before switching. But if you skim past the notice, you go on receiving an older model's answers while thinking you chose Opus 5.5. **The information in the guide I would have wanted first is placed after the prompt-writing advice.**
 
 ![Flip over the bottom half of the checklist and what's lined up there is not usage but detours](/images/the-house-style-is-the-default/en/03-the-lower-half-is-detours.webp)
 

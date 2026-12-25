@@ -66,7 +66,7 @@ Let me look at it in three parts.
 
 ![Looking at a thermometer with no scale. The needle is moving but there are no numbers anywhere](/images/the-star-count-was-right/en/02-a-gauge-with-no-scale.webp)
 
-While I'm at it, the number in the title also has no basis in the body. "人们对 ChatGPT Pro 的开发程度不足 10%" (people use less than 10% of ChatGPT Pro's potential). What counts as 100%? It isn't written anywhere. This doesn't affect the substance of the article, so I think it's the kind of number you can let pass as a headline figure.
+While I'm at it, the number in the opening line also has no basis in the rest of the article. "人们对 ChatGPT Pro 的开发程度不足 10%" (people use less than 10% of ChatGPT Pro's potential). What counts as 100%? It isn't written anywhere. This doesn't affect the substance of the article, so I think it's the kind of number you can let pass as a headline figure.
 
 ## Accuracy carries over to the parts that aren't accurate
 
@@ -86,7 +86,7 @@ I do the same thing on this blog myself. The section where I counted primary sou
 
 I think the most usable part of this article is actually neither the OSS nor the downgrade workaround, but **section 3**.
 
-> 在 Codex 里面，其实也能够进行 ChatGPT 类似于网页端的对话。但与直接在网页端对话不同的是，**Codex 里的对话具有当前项目的上下文**。
+> 在 Codex 里面，其实也能够进行 ChatGPT 类似于网页端的对话。但与直接在网页端对话不同的是，**Codex 里的对话具有当前项目的上下文**(...)。
 >
 > （Inside Codex, you can actually have a conversation with ChatGPT similar to the web version. But unlike chatting directly on the web, **the conversation in Codex has the context of the current project**.）
 

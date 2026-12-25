@@ -299,7 +299,7 @@ published_at: "2026-08-01"
 
 关于第 6 点，Anthropic 自己的指导意见相当直率。
 
-> 大多数任务不需要五位审查者组成的评审团。
+> 大多数传统的编码任务不需要五位审查者组成的评审团。
 
 图和其他任何架构决策一样，**必须赚回它的编排成本。** 对于一个快速的一次性小活儿，快速的一次性 prompt 依然是正确的工具。官方文章也明确写道，workflow“可能会消耗明显更多的 token”，“最适合复杂、高价值的任务”。
 
@@ -336,7 +336,7 @@ published_at: "2026-08-01"
 
 我想诚实地交代一下。
 
-原文举了一个实例，说“把 Bun 的运行时从 Zig 重写成 Rust，正是这种形态”，但**这一点我没能在一手资料中确认。** 它不影响文章主张的骨架，不过请避免把它当作事实引用。
+原文举了一个实例，说“把 Bun 的运行时从 Zig 重写成 Rust，正是这种形态”。Anthropic 的官方博客《[A harness for every task: dynamic workflows in Claude Code](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code)》也写道，Bun 是用工作流从 Zig 重写成 Rust 的（"Bun was rewritten from Zig to Rust using workflows"）。不过，它在细节上是否与本文所画的图完全一致，仅凭官方博客还无法判断。（2026 年 12 月 25 日更正：此前这里写的是“没能在一手资料中确认”）
 
 三种失败模式、六种模式名、worktree 隔离、模型继承的行为、token 上限、通过 `/config` 启用，这些都已在 Anthropic 官方文章和官方文档中确认过。
 

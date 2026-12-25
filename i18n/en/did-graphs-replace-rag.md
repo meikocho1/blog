@@ -38,9 +38,11 @@ On the Latent Space podcast he goes further. Agentic search beat RAG "**by a lot
 
 ### What is agentic search?
 
-Here is how Cherny describes it.
+Here is the exchange on the Latent Space podcast. The first half is the host Swyx paraphrasing, and Cherny adds the second half.
 
-> Letting the agent search for information through as many search cycles as it needs, **using ordinary code-search tools like glob and grep.**
+> Swyx: And agentic RAG, meaning you just let it look up in however many search cycles it needs.
+>
+> Cherny: **Just using regular code searching, you know, glob, grep, just regular code search.**
 
 So in practice it looks like this.
 
@@ -144,7 +146,7 @@ The key is **the pre-generation in step 4.** You build ahead of time a structure
 
 The GraphRAG GitHub repository carries an explicit warning.
 
-> ⚠️ **Warning: GraphRAG indexing can be an expensive operation.** Read all of the documentation to understand the process and costs involved, and start small.
+> ⚠️ **Warning: GraphRAG indexing can be an expensive operation**, please read all of the documentation to understand the process and costs involved, and start small.
 
 Microsoft Research's own summary is frank, too.
 
@@ -158,7 +160,7 @@ In other words, it's a **scale.** It is not unconditionally good.
 
 The GitHub repository says this.
 
-> The code provided serves as a demonstration, and is **not an officially supported Microsoft offering.**
+> Please note that the provided code serves as a demonstration and is **not an officially supported Microsoft offering.**
 
 That tells you how far this is from the claim that "Microsoft replaced RAG." Microsoft still offers vector search as a mainstay in products such as Azure AI Search.
 
@@ -174,15 +176,15 @@ The third organization. This is where the claim drifts furthest from reality.
 
 And this is its conclusion.
 
-> Our experiments show that STaRK **presents significant challenges for current retrieval and LLM systems**, indicating the **need for more capable retrieval systems.**
+> Our experiments suggest that STaRK **presents significant challenges to the current retrieval and LLM systems**, highlighting the **need for more capable semi-structured retrieval systems.**
 
 So Stanford's contribution is not "we solved it with graphs." It is that **they made "this is hard and still unsolved" measurable.**
 
 ### RAGNET — it says "extended RAG"
 
-There is another piece of related Stanford work (Sinha, Halal, Pondoc, Potts, Kiela, 2025). Its abstract says this.
+There is another piece of related Stanford work (Kunal Sinha's thesis, 2025, with Halal and Pondoc as contributors and Potts and Kiela as advisors). Its abstract says this.
 
-> Recent work on GraphRAG has **extended RAG** to retrieve data from graphs, benefiting from the richness and conciseness of the information the graph structure conveys.
+> Recent work in GraphRAG has **extended RAG** to retrieve data from graphs and thereby benefit from the richness and compactness of information communicated by the graph structure.
 
 **Extended RAG.** An extension. Not "replaced."
 

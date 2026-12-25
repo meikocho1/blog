@@ -45,17 +45,15 @@ FullyQualifiedClassifications = Literal[
 
 Turnbull describes this as "this works, but there's a cheaper way to do it." The original touches on the existence of a limit but leaves the concrete numbers to a link to the official docs. That bothered me, so I went and read them myself. [OpenAI's Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs) says this.
 
-> Across the whole schema, up to 1000 enum values.
+> All enum values, including null, count toward the limit of 1,000 values per schema.
 >
-> When a single enum property has string values, if there are more than 250 enum values, the total string length of all enum values cannot exceed 15,000 characters.
->
-> (my translation)
+> If an enum has more than 250 values, its string values can total up to 15,000 Unicode code points.
 
 That second condition is nasty. The character limit kicks in only once you exceed 250 entries. So up to 250 entries, it passes no matter how long the paths are (as long as it fits within the schema-wide 120,000 characters).
 
 The problem is the 251st. The `Furniture / Living Room Furniture / Coffee Tables & End Tables / Coffee Tables` above is 78 characters. Wayfair's full-path categories run about that long. The moment you list 251 entries, the character limit kicks in and the total must be within 15,000 characters. But 15,000 ÷ 78 ≈ 192, so only 192 entries fit. There is no way to satisfy "251 or more entries" and "192 or fewer entries" at the same time.
 
-So with full-path classification, **the 251st entry cannot exist.** The limit is not a vague "a few hundred or so" but exactly 250. The 1000-entry enum count limit never comes into play. You hit the cliff at a quarter of that. The category count Turnbull wrote as "hundreds" is not a coincidence; it's exactly where the cliff is.
+So when you list full paths of around 78 characters, **the 251st entry cannot exist.** (The "500" in the code example only passes if the paths average 30 characters or fewer.) The limit is not a vague "a few hundred or so" but, at this length, exactly 250. The 1000-entry enum count limit never comes into play. You hit the cliff at a quarter of that. The category count Turnbull wrote as "hundreds" sits right around this cliff.
 
 For Simon Willison's use case it's even more blatant. His blog has 1,856 tags. Even with tags around 13 characters like `generative-ai`, 1,856 × 13 ≈ 24,000 characters. Out on both count and characters, so this design is not an option from the start.
 
@@ -73,28 +71,26 @@ Turnbull's proposal is this.
 
 The prompt hands over no vocabulary at all. It hands over only the "shape."
 
-> Your task is to create a new, previously nonexistent classification of furniture, household goods, and hardware that best fits the search query.
+> Your task is to create novel, never seen before, furniture, home goods, or hardware classification that best fit a search query.
 >
-> Product classifications look like this:
+> Product classifications might look like:
 >
 > `Furniture / Living Room Furniture / Coffee Tables & End Tables / Coffee Tables`
 > `Décor & Pillows / Decorative Pillows & Blankets / Throw Pillows`
 > `Furniture / Bedroom Furniture / Dressers & Chests`
 > (rest omitted)
 >
-> The query to generate a classification for:
+> Here's the query to generate classifications for:
 >
 > `brown coffee table`
 >
-> (From the original prompt, my translation)
+> (From the original prompt)
 
 What comes out is nonexistent nonsense. For example, `Furniture / Living Room / Tables / Coffee`. One line from the original does the work.
 
-> That's not useful at all.
+> Well that’s not very helpful.
 >
-> Actually, it's extremely useful.
->
-> (my translation)
+> Actually it’s extremely helpful.
 
 If you embed all the real categories with MiniLM in advance and take the inner product with the embedding of this nonsense, it lands on `Furniture / Living Room Furniture / Coffee Tables & End Tables / Coffee Tables`. The real categories' embeddings can be held in memory, so it's cheap. And you don't have to send the schema to the LLM every time.
 

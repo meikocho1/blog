@@ -9,7 +9,7 @@ published_at: "2026-08-16"
 
 Csaba Okrona, a manager in an engineering organization, has published an essay on his blog Leadership Garden called "[The Work Moved: What the AI Coding Debate Actually Agrees On](https://leadership.garden/ai-the-work-moved/)". It's a roundup from reading six essays side by side, from writers deeply skeptical of AI coding, like Cory Doctorow, Armin Ronacher, and Addy Osmani, to practitioners who have committed fully.
 
-In the interest of disclosure: I have not read all six of the original essays myself, and this article relies on Okrona's roundup. I also couldn't find a publication date on the essay itself. The posts before and after it on the same blog are from May and June 2026, so it was published after that (I read it on August 16, 2026).
+In the interest of disclosure: I have not read all six of the original essays myself, and this article relies on Okrona's roundup. The essay was published on February 17, 2026 (I read it on August 16, 2026).
 
 Here is the conclusion up front.
 
@@ -29,13 +29,9 @@ According to the Faros AI and Google DORA reports, teams with high AI adoption s
 
 Skeptics read these numbers as "See, it's an illusion," and promoters read them as "See, the work just moved upstream." The data is a shared asset, and only the interpretation is private property. That is Okrona's starting point.
 
-> 私が衝撃を受けたのは、彼らの意見が割れている点ではない。**事実についてはこれほど一致しているのに、その解釈がこれほど違う**という点だ。
+> What struck me isn't where they disagree. It's **how much they agree on the facts AND how differently they interpret them**.
 >
-> （What struck me was not that they disagree. It's that **they agree this much on the facts, yet interpret them this differently**.）
->
-> （エッセイより、拙訳）
->
-> (From the essay, my translation)
+> (From Okrona's essay)
 
 ---
 
@@ -45,25 +41,17 @@ The core of the essay is the part that lines up each writer's description of the
 
 Dmytro Gaivoronsky, who runs 20 to 30 agents at once in Steve Yegge's Gas Town environment, puts it most frankly.
 
-> AI支援コーディングは、私の生産性と、私とコードの間の距離の両方を増やした。この2つは別々の効果ではない。**生産性の向上とは、距離そのものなのだ。**
+> AI-assisted coding has increased my productivity and the distance between me and the code. These aren't separate effects. **The productivity gain is the distance.**
 >
-> （AI-assisted coding increased both my productivity and the distance between me and the code. These are not two separate effects. **The productivity gain is the distance itself.**）
->
-> （Gaivoronsky 氏、Okrona 氏の引用より拙訳）
->
-> (Gaivoronsky, my translation from Okrona's quotation)
+> (Gaivoronsky, as quoted by Okrona)
 
 He divides his work into 70% "autopilot" (CI, linters, and type checks serve as the quality gates) and 30% "deliberate mode" (thinking through design and reviewing code carefully). He can stay calm as the distance grows because he has already invested in the infrastructure that catches him when something falls.
 
 Addy Osmani accepts the same movement and then looks at its cost. The "**comprehension debt**" he spread (by way of Jeremy Twei) is, Okrona says, the most useful concept in this debate, and I agree. Generating ability and comprehension ability are different cognitive abilities, and after the ability to write has faded, the ability to review remains for a while. But there's a threshold at which "review" turns into a rubber stamp. Osmani's own confession is vivid.
 
-> Claude が、私が何日も後回しにしていた機能を実装した。テストは通った。ざっと眺めて、頷いて、マージした。3日後、それがどう動いているのか自分で説明できなかった。
+> Claude implemented a feature I'd been putting off for days. The tests passed. I skimmed it, nodded, merged. Three days later I couldn't explain how it worked.
 >
-> （Claude implemented a feature I had been putting off for days. The tests passed. I skimmed it, nodded, and merged it. Three days later, I couldn't explain how it worked.）
->
-> （Osmani 氏、Okrona 氏の引用より拙訳）
->
-> (Osmani, my translation from Okrona's quotation)
+> (Osmani, as quoted by Okrona)
 
 Bicameral AI pushes back on the whole frame. In IDC's 2024 data, developers spend only 16% of their work time writing code. The bottleneck was never code generation; it was the ambiguity between business intent and technical implementation. Where a human developer would spot the gap in the requirements and escalate it to the product side, their concern is that an AI agent **buries the gap inside hundreds of lines of code** and hands it back.
 
@@ -71,7 +59,7 @@ Jake Quist's breakdown is the simplest. He had an LLM write a RingBuffer, and si
 
 Armin Ronacher, as an OSS maintainer, sees the downstream side of the "slop loop" caused by people without guardrails. Typing the prompt takes a minute, and seriously reviewing the code that comes out takes many times that. The contributor is satisfied, having been praised by the AI, but what's in front of the maintainer is "code that looks plausible on the surface and takes real effort to evaluate." Some projects have reportedly started asking people to send the prompt instead of the code, on the grounds that the prompt shows the intent more clearly.
 
-And then Cory Doctorow's "**reverse centaur**." If a centaur is a human assisted by a machine, a reverse centaur is a machine's head on a human body: the human as an appendage that works for the machine. The point that a developer who merges code they don't understand just because the tests pass is not supervising the AI but merely providing **a face to take responsibility** for the AI's output is this concept at its best.
+And then Cory Doctorow's "**reverse centaur**." If a centaur is a human assisted by a machine, a reverse centaur is a machine's head on a human body: the human as an appendage that works for the machine. Okrona applies the concept to AI coding this way: a developer who merges code they don't understand just because the tests pass is not supervising the AI but merely providing **a face to take responsibility** for the AI's output.
 
 ![Two people cross a rope of the same length stretched from "person" to "code." Under the rope on the left, Sumi crosses with a cup of coffee over a blue safety net woven from gears and checkmarks. Under the figure on the right there's nothing, and a red exclamation mark falls](/images/ai-coding-debate-same-facts/en/02-distance-is-the-gain.webp)
 
@@ -79,7 +67,7 @@ And then Cory Doctorow's "**reverse centaur**." If a centaur is a human assisted
 
 ## Part 3: My view: This is not a philosophical debate but an accounting problem
 
-From here is the main part. I'll write what isn't in the original essay or, as far as I've seen, in other commentary.
+From here is the main part. The original essay also says that your position "depends on your risk tolerance, your guardrails, and the maturity of your codebase." I start from that point and dig one level deeper.
 
 ### The difference in positions is not a difference in philosophy but in how much has been invested in guardrails
 
@@ -121,6 +109,6 @@ Drop the question "are you for or against AI coding?" The facts are already agre
 
 ## Sources
 
-- Csaba Okrona, "[The Work Moved: What the AI Coding Debate Actually Agrees On](https://leadership.garden/ai-the-work-moved/)," Leadership Garden (no publication date given; viewed August 16, 2026)
+- Csaba Okrona, "[The Work Moved: What the AI Coding Debate Actually Agrees On](https://leadership.garden/ai-the-work-moved/)," Leadership Garden (published February 17, 2026; viewed August 16, 2026)
 - Main primary sources mentioned in the essay: Faros AI / Google DORA report, Atlassian 2025 survey, METR controlled experiment, Stack Overflow 2025 survey, IDC 2024 survey
 - Writers mentioned: Cory Doctorow (reverse centaur), Armin Ronacher (agent psychosis / slop loop), Addy Osmani (the 80% problem, comprehension debt), Bicameral AI, Dmytro Gaivoronsky (Gas Town), Jake Quist (RingBuffer/CRM)

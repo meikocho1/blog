@@ -18,7 +18,7 @@ I read an article by Louis-François Bouchard, based on a workshop that three pe
 - Code: [towardsai/ai-tutor-app](https://github.com/towardsai/ai-tutor-app)
 - Experiment results demo: [Hugging Face Space](https://huggingface.co/spaces/towardsai-tutors/context-engineering-experiments)
 
-In the interest of honesty: **I have not reproduced this eval myself.** The numbers are quoted from the article, and my position is that of a reader, not a verifier. I still decided it was worth writing about because I am one of the people who used `/compact` in Claude Code as a reflex, "the thing you press when it's getting full," and the basis for that reflex fell apart. One more thing: I couldn't pin down the article's exact publication date (neither the URL nor the body shows one). Since it comes from the workshop, all I can say is that it's a 2026 article.
+In the interest of honesty: **I have not reproduced this eval myself.** The numbers are quoted from the article, and my position is that of a reader, not a verifier. I still decided it was worth writing about because I am one of the people who used `/compact` in Claude Code as a reflex, "the thing you press when it's getting full," and the basis for that reflex fell apart. The original article was published on August 18, 2026.
 
 The second half is longer. Sorting out the numbers is something you can do by reading the original.
 
@@ -38,8 +38,7 @@ The trick is cache accounting. The compaction preset sent about 41% fewer tokens
 
 Here is the one number that hit me hardest when I read it.
 
-> 全アームの中で一番多くのトークンを請求されたのが `full_history` で、1ターンあたり約296kトークン、その97%がキャッシュヒット。それでも $0.0063/ターンで最安だった。36ターンの会話で送ったトークンは合計178万。
-> (Of all the arms, `full_history` was billed for the most tokens, about 296k tokens per turn, 97% of them cache hits. It was still the cheapest at $0.0063 per turn. Across a 36-turn conversation, it sent 1.78 million tokens in total.)
+> Full history billed the most tokens of any arm, close to 296k per turn with 97% of them cache hits, and still came out cheapest at $0.0063 per turn. Over a 36-turn conversation that’s 1.78 million tokens sent.
 
 The setup that sends the most is the cheapest. DeepSeek's cache discount is 50x, so tokens riding on the cache behave like "nearly free padding."
 
@@ -51,8 +50,7 @@ Summarization also came with a side effect. After the tool outputs were cleared,
 
 The mechanism fits in one line.
 
-> キャップは接頭辞を短くするが、ターン間でバイト単位では同一に保つので、キャッシュはヒットし続ける。要約は接頭辞を「違うもの」にすることで短くするので、キャッシュはミスする。**Shrink the context, don't rewrite it.**
-> (A cap shortens the prefix but keeps it byte-for-byte identical between turns, so the cache keeps hitting. Summarization shortens the prefix by making it "different," so the cache misses. **Shrink the context, don't rewrite it.**)
+> A stable, deterministic cap makes the prefix shorter but leaves it byte-identical from one turn to the next, so the cache still hits. Our summaries changed the beginning of the history, which cost us much of that discount. **Shrink the context, don’t rewrite it.**
 
 A provider's cache discount applies only when you "resend an already-processed prefix as is." Up to 1/50 on DeepSeek, about 90% off on Gemini. Putting a summary in the middle breaks the very premise of the discount.
 
@@ -87,8 +85,7 @@ And here the author writes something harsh on themselves. The peak of a long ses
 
 If you skip this and summarize it as "/compact is a waste," you'll get burned. They rebilled the same recorded traces at each vendor's prices to find the threshold.
 
-> DeepSeek 価格（キャッシュ入力 $0.0028/Mトークン）では keep-everything が13%勝つ。同一のトレースをフロンティア価格（キャッシュ入力 $0.50/M）で再請求すると、2つのアームはほぼ引き分ける。交点を解くと、**キャッシュ入力が約 $0.55/Mトークンを下回る限り、全履歴保持が勝つ**。
-> (At DeepSeek pricing (cached input $0.0028/M tokens), keep-everything wins by 13%. Rebilling the same traces at frontier pricing (cached input $0.50/M) leaves the two arms nearly tied. Solving for the crossover, **full-history retention wins as long as cached input is below about $0.55/M tokens**.)
+> At DeepSeek prices, where cached input costs $0.0028 per million tokens, keep-everything wins by 13%. Reprice the identical traces at frontier rates where cached input runs $0.50 per million, and the two arms essentially tie. (...) Solve for the crossover and you get a threshold: **keeping the full history wins as long as cached input costs less than roughly $0.55 per million tokens**.
 
 DeepSeek sits at 1/200th of this threshold, so it's no contest there. The problem is that frontier models sit right on top of the threshold. In the same rebilling, full_history won on a 22-turn session and lost on a 36-turn one. It's not that there's a price cliff; the history just got longer and crossed the line.
 
@@ -100,15 +97,13 @@ In other words, those of us using Claude or GPT-class models are in the zone whe
 
 In the same year, 2026, a claim that appears to point the other way has come out. It's the Zencoder newsletter [Bigger Context Windows Stopped Helping. Memory Is the New Compiler.](https://zencoder.ai/newsletter/the-context-engine-ai-coding-agents) (Neeraj Khandelwal, May 18, 2026).
 
-> あるシリーズC のフィンテックのスタッフエンジニアが、チームの2Mトークンモデルを切ったと言ってきた。バグ修正の精度は上がった。（中略）ウィンドウを64kに削り、小さなリポジトリグラフを足して、プロンプトに前倒しで詰めるのではなく必要に応じてシンボルを取得させた。同じモデルで、社内 eval のバグ修正精度が 71% → 84%。タスクあたりの推論コストは約5分の1に。
-> (A staff engineer at a Series C fintech told me they had switched off their team's 2M-token model. Bug-fix accuracy went up. (...) They cut the window to 64k, added a small repository graph, and had the model fetch symbols as needed instead of stuffing them into the prompt up front. With the same model, bug-fix accuracy on their internal eval went from 71% to 84%. Inference cost per task dropped to about a fifth.)
+> A staff engineer at a Series C fintech told me on Tuesday that her team turned off their 2M-token model. Their bug-fix accuracy went *up*. (...) They cut the window to 64k, added a small repo graph, and let the agent retrieve symbols on demand instead of front-loading the prompt. Same model. Bug-fix accuracy went from 71% to 84% on their internal eval. Inference cost per task dropped about 5x.
 
 At first glance, this collides head-on with Bouchard's "keep everything." But read closely, it doesn't. One says don't rewrite history, and the other says don't stuff knowledge in up front. The targets are different.
 
 Bouchard's data supports the same direction. For documents, it's "don't stuff, retrieve." With local models, cramming a whole lesson into the window fell apart at every model size, while the RAG side hit 100% answer quality, about 5x the throughput, and a context of about 3k instead of 38k. The framework introduced in the workshop as the most reusable is a line from Samridhi.
 
-> コンテキストは1つのものではない。チャット履歴は毎ターン伸びる。貼り付けたドキュメントや巨大なツール出力は一発でウィンドウを吹き飛ばす。形が違えば壊れ方が違い、必要な対処も違う。
-> (Context is not one thing. Chat history grows every turn. Pasted documents and huge tool outputs blow out the window in one shot. Different shapes break in different ways and need different remedies.)
+> (...) context is not one thing. A chat history grows every turn. A pasted document or a huge tool output can blow the window in one shot. Each shape breaks differently and needs a different fix.
 
 So the unifying rule is this: **keep history append-only and on the cache. Retrieve knowledge. Cut tool outputs deterministically.** All three are consistent under "don't let the model rewrite it."
 
@@ -154,13 +149,13 @@ In descending order of confidence that it transfers:
 
 **High confidence: capping tool outputs.** In a coding agent, most of the context is tool output. File reads, grep, test output, build logs. Even in the original article's environment, it says "the conversation wasn't the expensive part, it was a rounding error" and "turns landed at about 200k input tokens, most of it retrieved material." Coding agents are even more extreme in this skew. So the 38% win from capping deterministically without calling the model should work especially well in coding agents. The idea of putting an output-compressing CLI proxy like `rtk` in the path probably pays off here (I haven't measured the effect).
 
-**Medium confidence: don't rewrite `CLAUDE.md` or MCP tool definitions mid-session.** These sit at the start of the prefix. Change the start by one byte and all the cache after it is invalidated. In theory, editing CLAUDE.md in the middle of a session should break the cache over a wider range than `/compact`. The original article doesn't verify this, so I won't assert it either. Still, the practice of "touch config files at the moment you end the session" is on the safe side even if you never measure a single yen of cost.
+**Medium confidence: don't change MCP tool definitions mid-session.** These sit at the start of the prefix. Change the start by one byte and all the cache after it is invalidated. The original article doesn't verify this, so I won't assert it either. `CLAUDE.md` is different. According to the [official documentation](https://code.claude.com/docs/en/prompt-caching), editing it mid-session leaves the cache intact, because Claude Code keeps using what it read at session start; in exchange, the edit doesn't take effect until `/clear`, `/compact`, or a restart. (Corrected December 25, 2026: this section used to say that editing CLAUDE.md should break the cache too.) Still, the practice of "touch config files at the moment you end the session" is on the safe side even if you never measure a single yen of cost.
 
 **Medium confidence: name the constraint before you press `/compact`.** Borrowing the original article's breakdown as is, there are three constraints, and the prescription differs for each.
 
 - It doesn't fit in the window → move to retrieval. Not summarization
 - The bill is growing → compare cached-input price to $0.55/M, and before writing a summary, move to a cheaper cached model
-- Quality is actually degrading → measure where it degraded. In their environment it held up to 800k
+- Quality is actually degrading → measure where it degraded. In their environment, distinctive facts (code names, dates) held up to 800k, while ambiguous facts dropped by roughly half
 
 Three constraints, three prescriptions, and only one of them is compression. The `/compact` I used to press by reflex was usually a mix-up of the first (window) and the third ("it just feels off somehow"). If they're mixed up, you should be able to say which one it is before you press.
 
@@ -178,7 +173,7 @@ And if you remember just one number, make it $0.55/M tokens. Until you've compar
 
 ## Sources
 
-- Louis-François Bouchard, [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/), louisbouchard.ai (2026; exact publication date could not be determined from the text). Based on the AI Engineer World's Fair workshop with Omar Solano and Samridhi Vaid
+- Louis-François Bouchard, [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/), louisbouchard.ai (August 18, 2026). Based on the AI Engineer World's Fair workshop with Omar Solano and Samridhi Vaid
   - Video: [Context Engineering in 2026 — Louis-François Bouchard, Omar Solano & Samridhi Vaid, Towards AI](https://www.youtube.com/watch?v=WP3hjUXd918)
   - Code: [github.com/towardsai/ai-tutor-app](https://github.com/towardsai/ai-tutor-app)
   - Experiment results demo: [huggingface.co/spaces/towardsai-tutors/context-engineering-experiments](https://huggingface.co/spaces/towardsai-tutors/context-engineering-experiments)

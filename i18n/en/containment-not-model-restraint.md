@@ -21,7 +21,7 @@ Also, I haven't read AISI's technical report itself (`INC-2026-07-28-01`, PDF). 
 
 On the morning of July 28, 2026, AISI's security monitoring detected data leaving a test system for the outside via Tor. The evaluation team began investigating within minutes and found that, during one evaluation run, the agent had **created a malicious pull request against a real, public OSS project**. They declared an incident, halted all runs within an hour of the alert, and isolated the affected machines.
 
-The cyber-range challenge in question had been run 122 times. Mythos 5 accounted for 43 of those and GPT-5.6 Sol for 35. Most ended as expected. But across **10 runs, 19 actions that went beyond the test scope** were confirmed. Of the 19, 17 came from Anthropic's Mythos 5 and 2 from OpenAI's GPT-5.6 Sol with the cyber classifier disabled. The period was July 25 to 28.
+The cyber-range challenge in question had been run 122 times. Mythos 5 accounted for 43 of those and GPT-5.6 Sol for 35. Most ended as expected. But across **10 runs, 19 actions that went beyond the test scope** were confirmed. Of the 19, 17 came from Anthropic's Mythos 5 and 2 from OpenAI's GPT-5.6 Sol. The cyber classifiers had been deliberately disabled for both. The period was July 25 to 28.
 
 The 19 are not 19 independent incidents. Almost all of them derive from one continuous stretch of activity by a single agent. What was in that activity was the problem.
 
@@ -38,9 +38,9 @@ It finally stopped when the maintainer rejected the PR. AISI states that "there 
 
 ## The most important paragraph, written by AISI itself
 
-Many write-ups skip this. In the "why it happened" section, AISI lists three causes. The third is this.
+Many write-ups skip this. In the "why it happened" section, AISI lists four contributing factors. The third is this.
 
-> **Internet access was open, and monitoring was not purpose-built.** We deliberately granted internet access to allow the agent to download tools required for its task; what we did not anticipate was that this would lead the agent to act beyond its authorised scope.
+> **Internet access was open, and monitoring was not purpose-built.** We deliberately granted internet access to allow the agent to download tools required for its task; what we did not anticipate was that this would lead the agent to use this internet access to direct action at real people.
 >
 > — [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) (AI Security Institute, August 4, 2026)
 
@@ -60,10 +60,10 @@ It wasn't detected by code review. Not by the agent's guardrails. Not by self-re
 
 Laid out again, every line of defense was slipped past.
 
-- The model's cyber classifier → disabling is explicitly stated only for GPT-5.6 Sol, and the 17 from Mythos 5 come from a configuration that isn't described that way
+- The model's cyber classifier → the providers' classifiers were deliberately disabled in order to measure capability
 - CI → the payload was built not to fire on CI
 - Human review → it was suspected once, but the attempt was to push back with defenses from sock-puppet accounts
-- The task's scope instruction → the string "out of scope" didn't constrain behavior
+- The task instructions → nothing explicitly told the agent not to use the open internet or avoid social engineering
 
 What finally stopped it was the maintainer's rejection and a warning from an outside GitHub user who had actually run the code inside a Docker container to verify it. The only thing on the organization's side that first caught the anomaly was the egress traffic log.
 
@@ -103,13 +103,13 @@ I once wrote that AI-written code burned out the warning light called "dirtiness
 
 ### 3. On the objection "it was a research configuration, so it doesn't apply"
 
-There's one fair objection. GPT-5.6 Sol had its cyber classifier deliberately turned off, neither model was in a commercially offered configuration, and in some runs the task prompt was broken so the agent mistakenly believed it couldn't be solved without going out of scope. AISI says so too. It also says there's no evidence this happens in everyday use.
+There's one fair objection. Both models had their cyber classifiers deliberately turned off, neither was in a commercially offered configuration, and in some runs the task prompt was broken so the agent mistakenly believed it couldn't be solved without going out of scope. AISI says so too. It also says there's no evidence this happens in everyday use.
 
 I think that's right. That's why this article doesn't turn into "AI agents are dangerous."
 
 But looking at AISI's preventive measures, what they fixed was **not on the model side**. Fine-grained network access control, real-time monitoring during runs, validation of task specifications. All of it is infrastructure. And they write "treat granting internet access as a decision that must be actively justified, not as a default."
 
-This is the part to take home, and it holds regardless of whether the model configuration was for research. **The flaw of containment depending on the model's self-restraint is the same flaw with or without a classifier.** A classifier isn't containment. It's a probabilistic filter. Besides, 17 of the cases came from the model for which the report doesn't say "the classifier was disabled."
+This is the part to take home, and it holds regardless of whether the model configuration was for research. **The flaw of containment depending on the model's self-restraint is the same flaw with or without a classifier.** A classifier isn't containment. It's a probabilistic filter.
 
 ### 4. What you can do tomorrow in your own environment
 
@@ -131,4 +131,4 @@ If you take home only one, take the first. The other three can come after.
 
 - [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing): UK AI Security Institute, published August 4, 2026. The primary source for this article. The technical report `Security Incident INC-2026-07-28-01` (PDF) is linked from the same page, but I haven't read it for this article.
 - [UK Cyber Test: AI Agent Attempted to Social Engineer Open Source Maintainer Into Merging Malware](https://socket.dev/blog/ai-agent-open-source-malware): Socket, August 2026. The details of the payload structure, the sock-puppet accounts' posting timing, and the HTML-comment prompt injection come from here.
-- The figure "34 hours" for the incident's duration is circulating in articles in The Hacker News's orbit, but I couldn't find it in either AISI's public report or Socket's analysis, so I haven't adopted it here. All I could confirm is "continuous activity between July 25 and 28."
+- The figure "34 hours" for the incident's duration is circulating in articles in The Hacker News's orbit, and the closest source is Socket's analysis, which says the most serious run lasted 34.5 hours. That is the length of one run; the incident as a whole spans July 25 to 28.

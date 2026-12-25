@@ -7,7 +7,7 @@ published_at: "2026-08-31"
 
 Here's the conclusion first.
 
-> I read an explainer on "harness engineering," then went back to the primary sources it cited. **What the summary dropped wasn't an item. It was a constraint.** What OpenAI did was an experiment in which they **deliberately imposed** "zero lines of hand-written code," and the seven to-dos are conclusions that fell out of that constraint, worked backward. If you copy the items without the constraint, you probably can't tell the order or the priorities. And that constraint comes with conditions of its own: the original says, in its own words, "this would be irresponsible in a low-throughput environment."
+> I read an explainer on "harness engineering," then went back to the primary sources it cited. **What the summary dropped wasn't an item. It was a constraint.** What OpenAI did was an experiment in which they **deliberately imposed** "zero lines of hand-written code," and the seven to-dos are conclusions that fell out of that constraint, worked backward. If you copy the items without the constraint, you probably can't tell the order or the priorities. And the practice of keeping merge gates to a minimum comes with a condition: the original says, in its own words, "this would be irresponsible in a low-throughput environment."
 
 ## About this article
 
@@ -41,21 +41,21 @@ And this is the claim of the whole piece.
 > Context engineering decides what the model sees
 > **Harness engineering builds the world the model acts in**
 
-I have no objection. But it doesn't say which of the seven to do first. What decides that is the constraint in the primary source.
+I have no objection. It does say to start with the smallest system, but not which of the seven to do first. What decides that is the constraint in the primary source.
 
 ## What's in the primary source and missing from the summary
 
 OpenAI's article opens with this declaration.
 
-> For the past five months, our team has been running an experiment: build and ship an internal beta of a software product with **zero lines of hand-written code**.
+> Over the past five months, our team has been running an experiment: building and shipping an internal beta of a software product with **0 lines of manually-written code**.
 
 And the next sentence determines the design of the whole article.
 
-> **We chose this constraint deliberately.** It forces us to build what's needed to increase engineering velocity by orders of magnitude.
+> **We intentionally chose this constraint** so we would build what was necessary to increase engineering velocity by orders of magnitude.
 
 So "zero lines" isn't a brag about results. It's **a restriction they imposed on themselves.** Since they can't write by hand, there's no escape hatch where a human steps in and writes it when things get stuck. So every time, all they can do is ask this.
 
-> When something failed, the fix was almost never "try harder." Because the only way forward was to get Codex to do the work, human engineers always stepped into the task and asked: "**what capability is missing, and how do we make it both legible and enforceable for the agent?**"
+> When something failed, the fix was almost never “try harder.” Because the only way to make progress was to get Codex to do the work, human engineers always stepped into the task and asked: “**what capability is missing, and how do we make it both legible and enforceable for the agent?**”
 
 This order of events, where blocking the escape hatch left them no choice but to fix the environment, doesn't appear in the explainer's seven items. The seven are conclusions, not motivation.
 
@@ -63,9 +63,9 @@ Let me also write down the scale. Five months, about 1 million lines, about 1,50
 
 And **the conditions of applicability are stated explicitly.** This is the part that hit hardest.
 
-> The repository runs with minimal merge-blocking gates. Pull requests are short-lived. Test flakes are often handled with follow-up runs rather than blocking indefinitely. In a system where agent throughput far exceeds human attention, **corrections are cheap and waiting is expensive.**
+> The repository operates with minimal blocking merge gates. Pull requests are short-lived. Test flakes are often addressed with follow-up runs rather than blocking progress indefinitely. In a system where agent throughput far exceeds human attention, **corrections are cheap, and waiting is expensive.**
 >
-> **This would be irresponsible in a low-throughput environment.** Here, it is often the right tradeoff.
+> **This would be irresponsible in a low-throughput environment.** Here, it’s often the right tradeoff.
 
 They state outright that their way of working only holds under certain conditions. A summary drops exactly this. Drop it and all that's left is "reduce your merge gates," which, depending on the conditions, is a perfectly ordinary way to cause an incident.
 
@@ -79,13 +79,13 @@ From here on it's my own work. For the past two weeks I happened to be reading a
 | --- | --- |
 | 1. Make it a contract | **Not found** (more below) |
 | 2. Hand over a map | OpenAI: `AGENTS.md` is a map of **about 100 lines**. Details live in a structured `docs/`, which is the source of truth / Uber: an AI context graph (24 million nodes, 80 million edges). A question the grounded agent answered in 38 seconds took 20 minutes without grounding, and was answered wrongly |
-| 3. Right tools in the right environment | Uber: with 100 tools, a schema of **50,000 to 70,000 tokens** was resent every turn → removed from context via CLI resolution and tool search, and code-mode cut it by 50 to 90% |
+| 3. Right tools in the right environment | Uber: with 100 tools, a schema of **50,000 to 70,000 tokens** was resent every turn → removed from context via CLI resolution and tool search, and code-mode cut token usage by more than 50%, and by more than 90% in bulk workflows |
 | 4. Memory as persistent state | OpenAI: make repository knowledge the system of record / Warp: update skill files via PRs / momo5502: `STATUS.md` ballooned past 10MB and overflowed the context, so it moved to GitHub issues |
 | 5. Sensors before autonomy | OpenAI: wired the Chrome DevTools Protocol into the runtime, with an independent observability stack per worktree. **Making it queryable with LogQL / PromQL turned "start up within 800ms" into an executable instruction** / Cainex: a golden set and back-testing |
-| 6. Permissions outside the model | momo5502: after four weeks of telling it and being ignored, disabled test execution on the code side / TokenOps: "we don't want the thing being governed to decide whether it gets stopped," so the model isn't placed in the enforcement path |
+| 6. Permissions outside the model | momo5502: after four weeks of telling it and being ignored, disabled test execution on the code side / TokenOps: "we don't want the thing being governed to decide whether it gets stopped," so as of today no model is placed in the enforcement path |
 | 7. Traces and local recovery | Uber: a session-analytics dashboard detects **16 anti-patterns**, with dollar amounts attached / momo5502: an audit of 2GB of session logs |
 
-Six of the seven have multiple measurements of different scales lined up. **And only item 1 is blank.**
+Six of the seven have measurements or real examples lined up. **And only item 1 is blank.**
 
 That may be a problem with how I searched. But I can guess why it came up empty. **There's no way to measure "the task was not quietly redefined."** The other six all reduce to countable quantities (tokens, time, counts, dollars). Adherence to a contract doesn't. To detect that an agent "completed a different job and declared success," you need someone to determine what the original request was. For now, that someone is a human.
 
@@ -113,7 +113,7 @@ The explainer places this sentence in the middle, treated the same as its other 
 
 If I had to pick just one thing from OpenAI's article that you can do tomorrow regardless of scale, it's this.
 
-> Because lint is custom, **we write the error messages to inject remediation instructions into agent context**
+> Because the lints are custom, **we write the error messages to inject remediation instructions into agent context.**
 
 When lint fails, what the agent reads is the error message. If it ends at "naming convention violation," the agent guesses and fixes. If it goes on to say "in this case follow X and change it to Y," it gets fixed in that one pass. **The error message becomes a channel for instructing the agent.**
 
@@ -131,9 +131,9 @@ OpenAI's article has one more generalization of the same idea.
 
 Last, a plain but vivid part that wasn't in the explainer and was in OpenAI's article.
 
-> Codex replicates patterns that already exist in the repository, **including uneven or suboptimal ones.** Over time, this inevitably leads to drift.
+> Codex replicates patterns that already exist in the repository—**even uneven or suboptimal ones.** Over time, this inevitably leads to drift.
 >
-> Initially, humans handled this manually. **Our team used to spend every Friday (20% of the week) cleaning up "AI slop."** Unsurprisingly, that didn't scale.
+> Initially, humans addressed this manually. **Our team used to spend every Friday (20% of the week) cleaning up “AI slop.”** Unsurprisingly, that didn’t scale.
 
 Twenty percent of the week. And the response wasn't to add people to clean up. It was to write "golden principles" into the repository, have background cleanup agents scan on a schedule, find deviations, and open small fix PRs. Most can be reviewed in under a minute and are auto-merged.
 
@@ -147,9 +147,9 @@ I quoted this part because I hadn't seen the point that **an agent degrades by u
 
 **After you read a summary, go back to the primary source and look for the constraint.**
 
-What was missing this time wasn't an item. The seven items are summarized accurately. What was missing was the constraint that decided "why these seven" (zero hand-written lines) and the conditions under which that constraint holds (a high-throughput environment).
+What was missing this time wasn't an item. The seven items are summarized accurately. What was missing was the constraint that decided "why these seven" (zero hand-written lines) and the condition under which fewer merge gates are acceptable (a high-throughput environment).
 
-If you take the items without the constraint, you get a checklist. A checklist isn't bad, but **you can't tell the order, or the cases where you don't have to do it.** I noticed that item 1 of the seven has no measurements only because I lined up the primary sources.
+If you take the items without the constraint, you get a checklist. A checklist isn't bad, but **you can't tell which of the seven comes first.** I noticed that item 1 of the seven has no measurements only because I lined up the primary sources.
 
 If I may add one more, try applying that one sentence from the explainer to your own harness. **Is it smaller than the failure surface it controls?**
 

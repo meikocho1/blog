@@ -123,7 +123,7 @@ published_at: "2026-09-23"
 
 而且它还写了，判定的对象是整个对话。“The check covers everything in the conversation, including files and search results.”导致切换的，可能不是你刚说的那句话，而是之前让它读过的文件。
 
-这个不知道就察觉不到。你以为选的是 Opus 5.5，实际上是旧模型在回答，输出质量下降了也不知道原因。**指南里最“不知道就吃亏”的信息，被放在了提示词写法的后面。**
+切换时会有通知。按照指南的说法，Claude 应用里会出现以“Switched to”开头、后面跟着旧模型名称的通知，Claude Code 里则会出现写明旧模型名称的通知。也可以改设置，让它在切换之前先问你。不过，如果没留意这条通知，你就会以为自己用的是 Opus 5.5，却一直在接收旧模型的回答。**指南里我最想先知道的信息，被放在了提示词写法的后面。**
 
 ![把检查清单的下半部分翻过来，排着的不是用法，而是弯路](/images/the-house-style-is-the-default/zh/03-the-lower-half-is-detours.webp)
 

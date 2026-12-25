@@ -21,7 +21,7 @@ Here's the conclusion up front.
 
 What I read is the body of the document "Run tool calls from code with Code Mode". I have not read the permissions, permission modes, and hooks pages that it links to.
 
-I should also say where I stand. My Claude Code is v2.1.326, which meets the document's version requirement (v2.1.323 or later). But I did not turn Code Mode on for this post. What follows is the result of reading the document and my own settings files side by side; I have not confirmed the actual behavior.
+I should also say where I stand. My Claude Code is v2.1.326, which meets the document's version requirement (v2.1.323 or later). But I did not turn Code Mode on for this post. What follows is the result of reading the document and my own settings files side by side; I have not confirmed the actual behavior. When I rechecked the document on December 25, 2026, it also said that using Code Mode with a mod that hooks tool calls requires v2.1.327 or later.
 
 ## What Code Mode does
 
@@ -60,7 +60,9 @@ The document also gives another caution. Bash rules match against the command st
 
 The other place where I stopped while reading was the troubleshooting section.
 
-> **`the hook did not finish`**: your hook timed out on a call from code, or on any other tool call once Claude has run code in the session.
+> **`the hook did not finish`**: your hook timed out, or your agent hook ended without a decision.
+
+The quote is the wording as of December 25, 2026. The same entry goes on to say that after Claude runs code, you can see this error on calls outside code too.
 
 In this case the call is rejected on the grounds that the PreToolUse hook did not return a decision. This is so even if `onFailure` is not set.
 
@@ -70,7 +72,7 @@ In the PreToolUse section of `settings.json`, there is one hook that applies to 
 
 The document's prescription is to extend the timeout or to add `"onFailure": "continue"`. For a hook that only updates a display, I think the latter fits.
 
-UserPromptSubmit hooks, it says, also run on the code's output when code runs in the background. In my environment there is one in `settings.json` and a hook installed by a plugin that adds context. I have not checked whether either of them can return a decision to stop.
+When this post was published, the document said UserPromptSubmit hooks also run on the code's output when code runs in the background. The current document says that on v2.1.328 or later they don't receive code output. What follows is about my environment, which is on an earlier version. In my environment there is one in `settings.json` and a hook installed by a plugin that adds context. I have not checked whether either of them can return a decision to stop.
 
 ## My view
 
@@ -84,7 +86,7 @@ So my conclusion is that, before deciding whether to try Code Mode, I should cou
 
 ## If you take away just one thing
 
-Before turning on Code Mode, count the `deny` and `ask` entries in `permissions`. If it is 0, the only thing stopping what you want stopped is a classifier that does not see values decided at run time. Look at the hook `timeout` next.
+Before turning on Code Mode, count the `deny` and `ask` entries in `permissions`. If it is 0, then apart from hooks and the few actions no mode auto-approves, the only thing stopping what you want stopped is a classifier that does not see values decided at run time. Look at the hook `timeout` next.
 
 ![Sumi crouches in front of a filing cabinet and pulls open its two drawers, labelled "Deny" and "Ask" in blue. Both are empty, each with a red "0". An orange arrow labelled "Only here" points to a black cat sitting in a small distant booth with a blue "Classifier" sign](/images/claude-code-code-mode-hooks/en/03-empty-drawers.webp)
 

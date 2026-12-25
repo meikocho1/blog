@@ -41,7 +41,7 @@ On top of that, it even includes a correspondence table.
 
 Messages between bots, according to MarkTechPost, are in substance CLI handoffs too. `hermes -p <name> chat -c "Agent Inbox" -q "..."` is what's being sent.
 
-In other words, the "six-bot team" is **six profile directories, a sqlite board, and a UI with a face layered on top.** The article says "the three layers of bot mode / profiles / kanban supplied the pieces that were needed," but profiles were there before. What was added on August 16 was **being visible.**
+In other words, the "six-bot team" is **six profile directories, a sqlite board, and a UI with a face layered on top.** The article says "the three layers of bot mode / profiles / kanban supplied the pieces that were needed," but profiles were there before. What was added on August 16 was **being visible**, plus communication between the bots.
 
 ![Lifting a sign labeled "Bot" reveals six folders lined up underneath](/images/six-bots-are-six-profiles/en/01-lift-the-sign.webp)
 
@@ -61,7 +61,7 @@ I think that's right. And when you line them up, **Bot Mode hands out none of th
 | One feedback loop | The performance → playbook line the author drew |
 | (Visibility) | **Bot Mode** |
 
-All four are the author's design. What Bot Mode adds is the fifth row, visibility, and nothing else. kanban is a container that **carries** handoffs, but what gets carried is decided by the author's field definitions.
+All four are the author's design. Within this table, all Bot Mode adds is the fifth row, visibility (outside it, Bot Mode also adds communication between bots). kanban is a container that **carries** handoffs, but what gets carried is decided by the author's field definitions.
 
 That's why it's portable. Any mechanism that lets you separate profiles will do. Claude Code's settings directory, separate repositories, six folders. **The format of the role contract is the real substance.**
 
@@ -77,7 +77,7 @@ The last two are what count. Without `must not` and `done when`, every bot ends 
 
 ## There's one limit the article doesn't mention
 
-I found it while reading the release notes and the documentation. Group chats have a restriction.
+Group chats have a restriction. [MarkTechPost's article](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/) puts it clearly, so I quote it here.
 
 > Group chats open a shared room for **two to six bots**. Your message triggers up to **three serial rounds** of member turns.
 
@@ -126,4 +126,4 @@ One more thing. This article instructs you to write the role contract in Hermes'
 - [NousResearch/hermes-agent release v0.20.3 (v2026.8.16.2)](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.16.2) (August 16, 2026)
 - Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/), MarkTechPost, August 18, 2026
 
-I haven't installed Hermes and haven't run the six-bot setup. The CLI equivalent commands, the group chat's two-to-six bots and three-round cap, and the profile paths are all from the official documentation and release notes. I haven't confirmed them myself. The 5.8 million impressions figure is the author's self-report, and there's no means of verifying it.
+I haven't installed Hermes and haven't run the six-bot setup. The CLI equivalent commands, and the profile paths are from the official documentation and release notes; the group chat's two-to-six bots and three-round cap are quoted from MarkTechPost. I haven't confirmed them myself. The 5.8 million impressions figure is the author's self-report, and there's no means of verifying it.

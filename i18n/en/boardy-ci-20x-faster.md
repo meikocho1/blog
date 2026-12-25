@@ -11,7 +11,7 @@ Here's the conclusion up front.
 
 The original is "How I made our CI 20x faster (steal this)" by Owen Gretzinger, head of engineering at Boardy, published October 31, 2026 (JST) as an [X Article](https://x.com/owengretzinger/status/2116291924219060319).
 
-A disclosure. I read only the text of the article, not the images embedded in it (the config diffs and graphs). I haven't tried these 9 items in my own CI. The article names several products, starting with the runner Blacksmith, but says nothing about the author's relationship to those companies.
+A disclosure. I read the text of the article, including the tables and config samples that are in it as text. I have not seen the embedded images and tweets. I haven't tried these 9 items in my own CI. The article names several products, starting with the runner Blacksmith, but says nothing about the author's relationship to those companies.
 
 ---
 
@@ -42,7 +42,7 @@ From here it's my reading. From the article's 9 items, I picked out the moves th
 | Vitest `isolate: false` | A clean environment for each test file | A warning that tests will start leaking into each other. As countermeasures it lists a hook that resets state per file, and telling the agent how far cleanup should go |
 | `nx affected` | Tests for projects that didn't change | They tested the skip logic itself (more below). On main, the full test suite runs every night |
 | ESLint → Oxlint, tsc → bun check | The checking tools themselves | Only the speed numbers. Doesn't say whether the new tools catch what the old ones caught |
-| shallow clone | git history | Says that history-reading steps break with a shallow clone, and recommends a blobless clone (keep the history, fetch file contents later) |
+| blobless clone | Fetching all file contents up front (history stays) | Checkout went from 36 seconds to 12. Says that history-reading steps break with a shallow clone, and recommends a blobless clone (keep the history, fetch file contents later) |
 
 The third row is the one that bothered me most. Swapping a checker for a faster one also swaps what it checks. If the rule mapping or the type judgments differ, something that used to be red passes as green. The article says they swapped the type checker three times in one month, but from the text I can't tell what they compared each time (the benchmark in the embedded images may show something).
 
@@ -92,4 +92,4 @@ The article closes with the line that the next bottleneck is how fast the author
 
 When you add a move that speeds up CI, break it on purpose to check whether it can produce a lying green.
 
-Swapping the runner took a wait of up to 40 minutes down to about 10 with one line, and since it cut nothing, it adds no new ways to break. The dangerous ones are the "cut it to go faster" moves that come after. I think the most worthwhile thing to copy from Boardy's article is that experiment where they hid a server change from Nx and watched six shards return green.
+Swapping the runner took a wait of up to 40 minutes down to about 10 with one line per job, and since it cut nothing, it adds no new ways to break. The dangerous ones are the "cut it to go faster" moves that come after. I think the most worthwhile thing to copy from Boardy's article is that experiment where they hid a server change from Nx and watched six shards return green.

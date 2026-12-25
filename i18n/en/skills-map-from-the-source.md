@@ -7,7 +7,7 @@ published_at: "2026-09-21"
 
 Here's the conclusion up front.
 
-> What showed up on X was **the final installment of a five-part series**, expanding just one of its four skills. And **the one-sentence premise that makes that skill necessary isn't in the X version.** "Agents can now build from a spec. So the work shifts toward deciding what goes in the spec." That's the original argument, while the X version starts from "the boundaries between roles are blurring." The conclusion is the same, but the grounds have been swapped.
+> What showed up on X was **the final installment of a five-part series**, expanding just one of its four skills. And **the one-sentence premise that makes that skill necessary isn't in the X version.** "Agents can now build from a spec. So the work shifts toward deciding what goes in the spec." That's the original argument, while the X version argues that AI tools expanded what one developer can do and "these roles are blurring." The conclusion is the same, but the grounds have been swapped.
 
 ## About this article
 
@@ -59,13 +59,13 @@ Given just a clear spec, coding agents are getting able to implement it. **So** 
 
 A non-technical conclusion is drawn from a technical premise. The observation that agents' implementation ability has risen comes first, and from it comes "so what do humans do?"
 
-The X version (issue-370) opens like this.
+The corresponding paragraph in the X version (issue-370) goes like this.
 
-> Before modern AI tools accelerated and expanded what a single developer could do, tech companies established the practice of having product managers (PMs) and designers specify what should be built and then developers build it. However, these roles are blurring.
+> Before modern AI tools accelerated and expanded what a single developer could do, tech companies established the practice of having product managers (PMs) and designers specify what should be built and then developers build it. (...) However, these roles are blurring.
 
 The roles are blurring.
 
-**I searched the body of issue-370, and neither `clear spec` nor `deciding what should be in the spec` appears.** The premise is gone and only the conclusion remains.
+**I searched the body of issue-370, and neither `clear spec` nor `deciding what should be in the spec` appears.** The premise that AI tools widened what a developer can do is still there, but the premise about specs is gone.
 
 The difference looks small, but it matters. "Roles are blurring" is an observation about society that anyone can make and anyone can disagree with. "Agents can now implement a spec, so people move to the side that decides the spec" is a technical claim, and **it doesn't hold unless agents' implementation ability keeps rising.** One is a description of a trend, and the other is a conditional claim.
 
@@ -81,7 +81,7 @@ Among the AI engineering guides I've read over the past several pieces, **this i
 
 Even so, I think three cautions are in order.
 
-**10,000 is the number of job postings, not the number of people.** The number of people they spoke to is "dozens," a few dozen sessions. If only the number 10,000 sticks in memory, you misjudge the sample size by one or even two orders of magnitude.
+**10,000 is the number of job postings, not the number of people.** The interviews number "dozens," a few dozen sessions (there were also surveys, with no headcount given). If only the number 10,000 sticks in memory, you misjudge the sample size by one or even two orders of magnitude.
 
 **The author himself writes "informal."** "You can informally think of our process as akin to clustering on a massive dataset." It's phrased as being comparable to clustering, and doesn't say clustering was done.
 

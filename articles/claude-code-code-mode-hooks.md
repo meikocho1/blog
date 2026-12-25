@@ -27,7 +27,7 @@ Anthropic の開発者向け公式アカウント（@claudedevs）が、2026年1
 
 読んだのはドキュメント「Run tool calls from code with Code Mode」の本文です。リンク先の権限・permission modes・hooks のページは読んでいません。
 
-私の位置も書いておきます。手元の Claude Code は v2.1.326 で、ドキュメントの版の要件（v2.1.323 以降）は満たしています。ただ、この記事のために Code Mode をオンにしてはいません。以下はドキュメントと自分の設定ファイルを並べて読んだ結果で、実際の動作は確かめていません。
+私の位置も書いておきます。手元の Claude Code は v2.1.326 で、ドキュメントの版の要件（v2.1.323 以降）は満たしています。ただ、この記事のために Code Mode をオンにしてはいません。以下はドキュメントと自分の設定ファイルを並べて読んだ結果で、実際の動作は確かめていません。なお、2026年12月25日に見直した時点のドキュメントには、ツール呼び出しに hook する mod を Code Mode で使うなら v2.1.327 以降が必要だとあります。
 
 ## Code Mode がやること
 
@@ -68,9 +68,11 @@ await edit(target, "maxAttempts: 3", "maxAttempts: 5");
 
 もう1つ、読んでいて手が止まったのはトラブルシューティングの節です。
 
-> **`the hook did not finish`**: your hook timed out on a call from code, or on any other tool call once Claude has run code in the session.
+> **`the hook did not finish`**: your hook timed out, or your agent hook ended without a decision.
 >
-> （「the hook did not finish」：コードからの呼び出しで hook がタイムアウトした。または、セッションで一度でもコードが走ったあとの、ほかのツール呼び出しでタイムアウトした。）
+> （「the hook did not finish」：hook がタイムアウトした。または、agent 型の hook が判定を出さずに終わった。）
+
+引用は2026年12月25日時点の文言です。同じ項目には、Claude がコードを走らせたあとは、コードの外の呼び出しでもこのエラーが出ることがある、と続きます。
 
 この場合、PreToolUse の hook が判定を返さなかったとして、呼び出しは拒否されます。`onFailure` を設定していなくても、です。
 
@@ -80,7 +82,7 @@ await edit(target, "maxAttempts: 3", "maxAttempts: 5");
 
 ドキュメントの処方は、タイムアウトを延ばすか、`"onFailure": "continue"` を付けることです。表示を更新するだけの hook なら、後者が合っていると思います。
 
-UserPromptSubmit の hook も、バックグラウンドでコードが走るときはコードの出力に対しても動くそうです。私の環境には、`settings.json` の1つと、プラグインが入れている文脈を足す hook があります。どちらかが止める判定を返すことがあるかは、確かめていません。
+UserPromptSubmit の hook も、公開時のドキュメントでは、バックグラウンドでコードが走るときはコードの出力に対しても動くとされていました。いまのドキュメントでは、v2.1.328 以降はコードの出力を受け取りません。以下は、それより前の版を使っている私の環境の話です。私の環境には、`settings.json` の1つと、プラグインが入れている文脈を足す hook があります。どちらかが止める判定を返すことがあるかは、確かめていません。
 
 ## 私の見解
 
@@ -94,7 +96,7 @@ Code Mode の分類器は、引数が決まる前のコードを見ます。見�
 
 ## 1つだけ持ち帰るなら
 
-Code Mode をオンにする前に、`permissions` の `deny` と `ask` を数える。0なら、止めたいものを止めるのは、実行時に決まる値を見ない分類器だけになります。hook の `timeout` は、その次に見ます。
+Code Mode をオンにする前に、`permissions` の `deny` と `ask` を数える。0なら、hook と、どのモードでも自動承認されない一部の操作を除いて、止めたいものを止めるのは、実行時に決まる値を見ない分類器だけになります。hook の `timeout` は、その次に見ます。
 
 ![すみがキャビネットの前にしゃがんで2段の引き出しを開けている。引き出しは青字で「拒否」と「確認」、どちらも空で赤い「0」。橙の矢印が「ここだけ」と書かれ、遠くの小さな小屋（青字で「分類器」）の中の黒猫を指している](/images/claude-code-code-mode-hooks/03-empty-drawers.png)
 

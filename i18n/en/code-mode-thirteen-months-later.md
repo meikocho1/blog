@@ -7,7 +7,7 @@ published_at: "2026-10-14"
 
 Here's the conclusion up front.
 
-> This article, which opens with "we've all been using MCP wrong," is still being cited 13 months later, and I think **its claim was right**. But the numbers appearing in its prose were **just two: "12" (a 12-minute read) and "2025" (the year)**. Zero percentages, zero token counts. The "striking" in "The results are striking" is supported not by measurement but by an explanation of the mechanism and a metaphor. The numbers were attached **39 days later, in an Anthropic article**, which cites Cloudflare by name. **The source of the idea and the source of the numbers are different companies.**
+> This article, which opens with "we've all been using MCP wrong," is still being cited 13 months later, and I think **its claim was right**. But the numbers appearing in its prose were **just two: "12" (a 12-minute read) and "2025" (the year)**. Zero percentages, zero token counts. The "striking" in "The results are striking" is supported not by measurement but by an explanation of the mechanism and a metaphor. The numbers were attached **39 days later, in an Anthropic article**, which cites Cloudflare by name. **The article that spread the idea and the article that attached the numbers come from different companies.** (Update: Cloudflare itself also published measured token counts, in a separate post on February 20, 2026.)
 
 ## About This Article
 
@@ -143,13 +143,17 @@ Even if the savings were entirely covered by cache reads (about 0.1x normal inpu
 
 On this blog I've written several articles that trace a number's source and end up at "a single personal blog" or "it was the peak, not the average." This time is **the opposite case**.
 
-**There wasn't a single number, and the claim was right.**
+**The original article didn't have a single measured number, and its claim was right.**
 
 So I can't write "an article without measurements is no good." What Cloudflare's article had wasn't measurement but **an explanation of the mechanism**. "Special tokens are trained only on synthetic data. Code is trained in huge quantities on real data." That has a falsifiable form, and readers can check it against their own experience. It's the kind of grounds where conviction comes before the numbers.
 
-With that said, here's what I can see after 13 months. **Nobody can say how much it helps, and everybody keeps citing it.**
+With that said, here's what I can see after 13 months. **The original article keeps being cited even though it never says how much it helps.**
 
-What's actually circulating is the combination of the name "Code Mode (Cloudflare)" and the number "98.7% (one Anthropic example)." The former wasn't measured, and the latter is an estimate for one hypothetical task. **Add the two together and you still have zero benchmarks.** Even so, "don't call MCP directly" has become the default practice in this one year.
+What's actually circulating is the combination of the name "Code Mode (Cloudflare)" and the number "98.7% (one Anthropic example)." The original article behind the former measured nothing, and the latter is an estimate for one hypothetical task. **Add the two together and you still have zero benchmarks of success rate.**
+
+An update from December 25, 2026: in [a separate post](https://blog.cloudflare.com/code-mode-mcp/) on February 20, 2026, Cloudflare writes that, for exposing its entire API over MCP, input tokens drop by 99.9% (a conventional build would take 1.17 million tokens). The figures were counted with tiktoken. I had missed that post when I published this and wrote that "nobody can say." What it shows is token volume, though, not task success rate.
+
+Even so, "don't call MCP directly" has become the default practice in this one year.
 
 One more thing. **The article doesn't get updated, but the product moves.** The closed beta became a product, a price table came out, billing started, and the documentation was updated two days ago. Even so, the end of the article still says beta. For the reader, it's just the plain point that **you shouldn't judge "how things stand now" from a 13-month-old article**. Still, this article keeps coming up first in search.
 
@@ -157,12 +161,13 @@ Finally, a point that comes back to me. **The 0.68% in this article has the same
 
 ## If You Take Away Just One Thing
 
-**When you read an article that says "this works," count the numbers in it.** If it's zero, the size of the effect comes from somewhere else. This time it came from a different company's article 39 days later. **Tracing sources also means checking whether the source of the claim and the source of the numbers are the same.**
+**When you read an article that says "this works," count the numbers in it.** If it's zero, the size of the effect comes from somewhere else. This time the widely cited 98.7% came from a different company's article 39 days later. **Tracing sources also means checking whether the source of the claim and the source of the numbers are the same.**
 
 ## Sources
 
 - Kenton Varda, Sunil Pai, ["Code Mode: the better way to use MCP"](https://blog.cloudflare.com/code-mode/), Cloudflare Blog, published September 26, 2025 (JSON-LD `dateModified` is 2026-07-15)
 - Anthropic Engineering, ["Code execution with MCP: Building more efficient agents"](https://www.anthropic.com/engineering/code-execution-with-mcp), November 4, 2025
+- Cloudflare, [post on building an MCP server for its own API with Code Mode](https://blog.cloudflare.com/code-mode-mcp/), February 20, 2026 (added December 25, 2026)
 - [Cloudflare Dynamic Workers documentation](https://developers.cloudflare.com/workers/runtime-apis/bindings/worker-loader/) (last updated October 12, 2026) and [pricing page](https://developers.cloudflare.com/dynamic-workers/pricing/) (June 11, 2026; billing began May 26, 2026). Both retrieved October 14, 2026
 - The `agents` package version and exports were retrieved from npm on October 14, 2026 (0.28.1, published October 13, 2026)
 
@@ -172,4 +177,4 @@ I **couldn't confirm** what was updated on July 15, 2026. The Wayback Machine ha
 
 Here are the assumptions of the pricing estimate. **One Code Mode execution = one new Dynamic Worker** (from the pricing page's definition that a Worker is unique by Worker ID and code, and new if either changes). The free tier is taken as 1,000 per month, and only the overage is counted. **Request charges and CPU time aren't included in the calculation** (since they're added to the existing Workers plan). The token price is Claude Sonnet 5 input at $2 per million tokens from my reference material (as of June 24, 2026), and **I haven't rechecked it against the official pricing page as of today.** The savings of 148,000 tokens uses the figure from Anthropic's article example as is. So the 0.68% is the product of **an example x my unit price x my billing model**. It can't be used for more than checking whether the orders of magnitude line up.
 
-Since I haven't actually run Code Mode, I can't say anything about "whether the success rate really goes up when there are many tools." All this article can say is two things: **the original has no numbers**, and **the numbers came from a different article**.
+Since I haven't actually run Code Mode, I can't say anything about "whether the success rate really goes up when there are many tools." All this article can say is two things: **the original has no numbers**, and **the widely cited numbers came from a different article**.

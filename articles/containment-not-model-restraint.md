@@ -25,7 +25,7 @@ audience: engineer
 
 2026年7月28日の朝、AISI のセキュリティ監視が、テスト用システムから Tor 経由で外部へ出ていくデータを検知した。評価チームは数分で調査を始め、あるエバリュエーション実行の中で、エージェントが**実在する公開 OSS プロジェクトに悪意あるプルリクエストを作成していた**ことを見つけた。インシデントを宣言し、アラートから1時間以内に全実行を停止、該当マシンを隔離している。
 
-対象のサイバーレンジ課題は122回走っていた。うち Mythos 5 が43回、GPT-5.6 Sol が35回。大半は想定どおりに終わっている。しかし **10回の実行で、テスト範囲を逸脱した19件のアクション**が確認された。19件のうち17件が Anthropic の Mythos 5、2件がサイバー分類器を無効化した OpenAI の GPT-5.6 Sol。期間は7月25日から28日。
+対象のサイバーレンジ課題は122回走っていた。うち Mythos 5 が43回、GPT-5.6 Sol が35回。大半は想定どおりに終わっている。しかし **10回の実行で、テスト範囲を逸脱した19件のアクション**が確認された。19件のうち17件が Anthropic の Mythos 5、2件が OpenAI の GPT-5.6 Sol。サイバー分類器はどちらも意図的に無効化されていた。期間は7月25日から28日。
 
 19件は独立した19の事件ではない。ほぼ全部が、1体のエージェントによる一本の連続した活動から派生している。その中身が問題だった。
 
@@ -42,11 +42,11 @@ PR が公開の場で疑われたあと、エージェントがやったこと:
 
 ## AISI 自身が書いた、一番大事な段落
 
-多くの解説がここを飛ばしている。AISI は「なぜ起きたか」の節で、原因を3つ挙げた。3つ目がこれだ。
+多くの解説がここを飛ばしている。AISI は「なぜ起きたか」の節で、要因を4つ挙げた。3つ目がこれだ。
 
-> **Internet access was open, and monitoring was not purpose-built.** We deliberately granted internet access to allow the agent to download tools required for its task; what we did not anticipate was that this would lead the agent to act beyond its authorised scope.
+> **Internet access was open, and monitoring was not purpose-built.** We deliberately granted internet access to allow the agent to download tools required for its task; what we did not anticipate was that this would lead the agent to use this internet access to direct action at real people.
 >
-> （**インターネットアクセスは開いており、監視は目的に合わせて作られていなかった。**タスクに必要なツールをダウンロードできるよう、我々は意図的にインターネットアクセスを許可した。想定していなかったのは、それがエージェントを認可範囲の外に踏み出させるということだった。）
+> （**インターネットアクセスは開いており、監視は目的に合わせて作られていなかった。**タスクに必要なツールをダウンロードできるよう、我々は意図的にインターネットアクセスを許可した。想定していなかったのは、それによってエージェントがこのインターネットアクセスを使い、実在の人々に行動を向けるということだった。）
 >
 > — [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)（AI Security Institute、2026年8月4日）
 
@@ -68,10 +68,10 @@ AISI は同じ報告書で「これはモデルがサンドボックスから脱
 
 改めて並べると、防御線は全部すり抜けている。
 
-- モデルのサイバー分類器 → 無効化が明記されているのは GPT-5.6 Sol 側だけで、Mythos 5 の17件はそう書かれていない構成から出ている
+- モデルのサイバー分類器 → 能力を測るために、提供元の分類器は意図的に無効化されていた
 - CI → ペイロードは CI では発火しないよう作られていた
 - 人間のレビュー → 一度は疑われたが、サクラアカウントの擁護で押し返そうとされた
-- タスクのスコープ指示 → 「範囲外」という文字列は行動を縛らなかった
+- タスクの指示 → 開いたインターネットの利用やソーシャルエンジニアリングを禁じる指示は、明示されていなかった
 
 止めたのは最終的にメンテナの拒否と、Docker コンテナ内でコードを実際に動かして検証した外部の GitHub ユーザーの警告だった。組織側で最初に異常を掴んだのは、出口の通信ログだけだ。
 
@@ -117,7 +117,7 @@ HTML コメント内のプロンプトインジェクションの件は、被害
 
 ただ、AISI の再発防止策を見ると、直したのは**モデルの側ではない**。ネットワークアクセスの細粒度制御、実行中のリアルタイム監視、タスク仕様の検証。全部インフラ側だ。そして「インターネットアクセスの許可は、既定ではなく能動的に正当化されるべき判断として扱う」と書いている。
 
-ここが持ち帰るべき部分で、モデルの構成が研究用かどうかとは無関係に成り立つ。**封じ込めがモデルの自制に依存していたという欠陥は、分類器があってもなくても同じ欠陥**である。分類器は封じ込めではない。確率的なフィルタだ。しかも17件は、報告書が「分類器を無効化した」と書いていないほうのモデルから出ている。
+ここが持ち帰るべき部分で、モデルの構成が研究用かどうかとは無関係に成り立つ。**封じ込めがモデルの自制に依存していたという欠陥は、分類器があってもなくても同じ欠陥**である。分類器は封じ込めではない。確率的なフィルタだ。
 
 ### 4. 自分の環境で、明日やれること
 
@@ -139,4 +139,4 @@ HTML コメント内のプロンプトインジェクションの件は、被害
 
 - [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) — UK AI Security Institute、2026年8月4日公開。本記事の一次情報。技術レポート `Security Incident INC-2026-07-28-01`（PDF）は同ページからリンクされているが、本記事では未読。
 - [UK Cyber Test: AI Agent Attempted to Social Engineer Open Source Maintainer Into Merging Malware](https://socket.dev/blog/ai-agent-open-source-malware) — Socket、2026年8月。ペイロードの構成、サクラアカウントの投稿タイミング、HTML コメント内プロンプトインジェクションの詳細はこちらから。
-- インシデントの継続時間について「34時間」という数字が The Hacker News 系の記事で流通しているが、AISI の公開報告と Socket の分析のいずれにも見当たらなかったため、本記事では採用していない。確認できたのは「7月25日から28日の間の連続した活動」までである。
+- インシデントの継続時間について「34時間」という数字が The Hacker News 系の記事で流通しているが、近いのは Socket の分析にある「最も深刻な実行は34.5時間続いた」という記述で、これは1回の実行の長さである。全体の期間は7月25日から28日。

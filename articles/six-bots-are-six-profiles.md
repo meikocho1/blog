@@ -47,7 +47,7 @@ Bot Mode のドキュメントに、こう書いてあります。
 
 ボット同士のメッセージも、MarkTechPost によれば実体は CLI の受け渡しです。`hermes -p <name> chat -c "Agent Inbox" -q "..."` が飛んでいる。
 
-つまり「6体のボットチーム」は、**6つのプロファイルディレクトリと、sqlite のボードと、その上に載った顔つきの UI**です。記事はこれを「bot mode / profiles / kanban の3層が必要なピースを揃えた」と書きますが、profiles は前からありました。8月16日に増えたのは**見えるようになったこと**です。
+つまり「6体のボットチーム」は、**6つのプロファイルディレクトリと、sqlite のボードと、その上に載った顔つきの UI**です。記事はこれを「bot mode / profiles / kanban の3層が必要なピースを揃えた」と書きますが、profiles は前からありました。8月16日に増えたのは**見えるようになったこと**と、ボット同士のやり取りです。
 
 ![「ボット」と書かれた看板を持ち上げると、下にフォルダが6つ並んでいる](/images/six-bots-are-six-profiles/01-lift-the-sign.png)
 
@@ -69,7 +69,7 @@ Bot Mode のドキュメントに、こう書いてあります。
 | 1つのフィードバックループ | 著者が引いた performance → playbook の線 |
 | （見えること） | **Bot Mode** |
 
-4つとも著者の設計です。Bot Mode が足しているのは5行目、可視性だけ。kanban は受け渡しを**運ぶ**入れ物ですが、何を運ぶかを決めているのは著者のフィールド定義です。
+4つとも著者の設計です。この表の中で Bot Mode が足しているのは、5行目の可視性だけです（表の外では、ボット間のやり取りも足しています）。kanban は受け渡しを**運ぶ**入れ物ですが、何を運ぶかを決めているのは著者のフィールド定義です。
 
 だから移植できます。プロファイルを分けられる仕組みなら何でもいい。Claude Code の設定ディレクトリでも、別々のリポジトリでも、フォルダ6つでも。**役割契約のフォーマットが本体です。**
 
@@ -85,7 +85,7 @@ Bot Mode のドキュメントに、こう書いてあります。
 
 ## 記事が触れていない上限が1つある
 
-リリースノートとドキュメントを読んでいて見つけました。グループチャットには制限があります。
+グループチャットには制限があります。[MarkTechPost の記事](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)の説明が分かりやすいので引きます。
 
 > Group chats open a shared room for **two to six bots**. Your message triggers up to **three serial rounds** of member turns.
 
@@ -134,4 +134,4 @@ Bot Mode のドキュメントに、こう書いてあります。
 - [NousResearch/hermes-agent リリース v0.20.3（v2026.8.16.2）](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.16.2)（2026年8月16日）
 - Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/), MarkTechPost、2026年8月18日
 
-私は Hermes をインストールしておらず、6体構成を実行していません。CLI の等価コマンド、グループチャットの2〜6体・3ラウンド上限、プロファイルのパスは、いずれも公式ドキュメントとリリースノートの記述です。自分で確認したものではありません。580万インプレッションの数字は著者の自己申告で、検証手段がありません。
+私は Hermes をインストールしておらず、6体構成を実行していません。CLI の等価コマンド、プロファイルのパスは公式ドキュメントとリリースノートの記述で、グループチャットの2〜6体・3ラウンド上限は MarkTechPost から引きました。自分で確認したものではありません。580万インプレッションの数字は著者の自己申告で、検証手段がありません。

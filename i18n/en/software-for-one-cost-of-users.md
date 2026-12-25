@@ -7,12 +7,12 @@ published_at: "2026-08-17"
 
 ## About this article
 
-This piece is about **"Software for One,"** an essay Adam Waxman ([@ajwaxman](https://www.ajwaxman.com/)) published on July 29, 2026. It drew 266 points and 279 comments on Hacker News.
+This piece is about **"Software for One,"** an essay Adam Waxman ([@ajwaxman](https://www.ajwaxman.com/)) published on July 28, 2026. It drew 266 points and 279 comments on Hacker News.
 
 The article has two parts.
 
 - **Part 1**: What Waxman built and what it cost (the facts from the original)
-- **Part 2**: **What I think about this phenomenon.** A reading that appears neither in the original nor in the HN discussion
+- **Part 2**: **What I think about this phenomenon.** A reading that goes beyond the original (the HN discussion has a similar point)
 
 The second half is longer. You can get the facts by reading the original.
 
@@ -34,13 +34,13 @@ An app can be a home-cooked meal. It doesn't need scale or a user count. You can
 
 But he is honest about what it cost at the time. It took a week to make, and **half of that melted away in code-signing hell**.
 
-> In a better world, I'd have been able to make this in a day, using some kind of modern, flexible, iOS version of HyperCard.
+> In a better world, I would have built this in a day, using some kind of modern, flexible HyperCard for iOS.
 >
-> (Sloan, February 2020. All translations of quotations below are my own.)
+> (Sloan, February 2020)
 
 ![A contrast: Sumi cooking for just four at a home dining table, while beside it a factory line pours out the same dish in bulk](/images/software-for-one-cost-of-users/en/01-home-cooked-vs-factory.webp)
 
-The essay has a series of follow-ups, and there's a running gag in it. Every year's update says, "At my mother's request, I added one (1) feature." In the world of 2020, that was the right frequency. A single change meant a fight with Xcode.
+The essay has follow-up notes added every two years. The one from February 2022 says that over those two years, "I have added one (1) feature, at my mother's request." The 2024 and 2026 notes report no new features. In the world of 2020, that was the right frequency. A single change meant a fight with Xcode.
 
 ### 2026: a smoothie that knows your mileage
 
@@ -77,21 +77,21 @@ This is where the gap with 2020 shows most.
 - Fitness app: one weekend
 - Jazz quiz: one evening after putting the kids to bed
 
-> A year or two ago, I wouldn't have thought of building any of these. Too slow to build, and harder still to maintain. **Now the constraint is imagination.**
+> A year or two ago I wouldn't have considered building any of these: too slow to build, even harder to maintain. **Imagination is now the limiting factor.**
 
-On maintenance, he also writes something that contrasts with Sloan's "one feature a year." Bug fixes, new features and dependency updates are easier than ever. Nine times out of ten, sharing a screenshot with Claude is enough.
+On maintenance, he also writes something that contrasts with Sloan's "one feature in two years." Bug fixes, new features and dependency updates are easier than ever. Nine times out of ten, sharing a screenshot with Claude is enough.
 
 ---
 
 ## Part 2: My take
 
-From here on, it's a reading that appears neither in the original nor on HN.
+From here on, it's my own reading. HN has a similar point: pornel writes that for a single user the bar is much lower and the app can be discarded. I want to think about what comes after that.
 
-### The most radical line is "it's fine to throw it away"
+### The most radical line is "Ephemeral is fine"
 
-The original lists six lessons, but the one that stopped me was the fourth.
+The original lists eight lessons, but the one that stopped me was the fourth.
 
-> **It's fine to throw it away.** I used the sleep app for about four months. My son started sleeping through the night, so I retired it. If this app had taken months, that might have stung a little. Since it took a week, all I think is that I'm glad it worked when I needed it.
+> **Ephemeral is fine.** We used the sleep app for about four months. Our son sleeps through the night now, so we retired it. If the app had taken me months to build, that might sting. Because it took a week, I'm just glad it worked when we needed it.
 
 This looks like a story about cost, but it actually breaks one assumption of software.
 
@@ -105,13 +105,13 @@ What I find interesting is that this idea can be carried outside personal apps. 
 
 ![Sumi, with a tag reading "4 months" on the app, folding it up contentedly now that it has done its job](/images/software-for-one-cost-of-users/en/02-designed-lifespan.webp)
 
-### In that same 2026, professional teams are getting slower
+### Meanwhile, in 2025 studies, professional teams were getting slower
 
 Here I'll line up what looks like a contradiction.
 
-Waxman writes that maintenance is "surprisingly easy." Meanwhile, in the data from the AI-coding debate that I covered in another article ("The AI coding debate isn't a fight over facts"), the numbers from professional settings point the other way. In METR's controlled experiment, experienced developers were **19% slower** when using AI, yet believed they had gotten faster. In the DORA / Faros AI data, merged PRs rose 98% while review time swelled 91%.
+Waxman writes that maintenance is "surprisingly easy." Meanwhile, in the data from the AI-coding debate that I covered in another article ("The AI coding debate isn't a fight over facts"), the numbers from professional settings point the other way. In METR's 2025 controlled experiment, experienced developers were **19% slower** when using AI, yet believed they had gotten faster. In the DORA / Faros AI data, merged PRs rose 98% while review time swelled 91%.
 
-Same tool, same year, opposite results. Is one of them lying?
+Both are AI coding, with opposite results. Is one of them lying?
 
 I don't think so. I think **they're just measuring different costs**.
 
@@ -143,7 +143,7 @@ The latter question, on the other hand, has a practical answer. With one person,
 
 Waxman himself writes something in the same direction, in terms of markets.
 
-> AI floods the big markets and unlocks the small ones.
+> AI floods big markets and unlocks small ones.
 
 The first half (AI-made throwaway apps flooding the stores) is something everyone says. What I find weighty is the second half. His claim is that territory that is **too small to be a business but worth serving** has become viable for the first time. If a single household is the whole market, nobody was ever going to come and build for it.
 
@@ -155,7 +155,7 @@ Waxman himself admits it is "still too technical for most people." You have to b
 
 In the HN thread, this was the comment I found weightier than the original.
 
-> This is great. But Apple has effectively blocked sideloading (outside the TestFlight environment), and Google is moving the same way. **It has never been so easy to build personalized software, and never so hard to run it on the official platforms.**
+> This is nice, but Apple essentially blocks sideloading (outside test flight environment) and Google is moving there as well. **While it has never been easier to produce individualized software, it was never more difficult on the official platforms**, unless one wants to create their own OS (at some point that might be possible as well).
 
 The reason this bites is that the optimism in Waxman's article rests on the condition that "the only people it's delivered to are me (and my family)." His main stack is Next.js on Vercel, that is, the web. Going by the stack he lists, nothing goes through the App Store. That's why it works.
 
@@ -189,9 +189,9 @@ What to take away is the diagnosis: **most of the cost of software is not the co
 
 With that in hand, two judgments change. For tools aimed at individuals or small groups, things you would have dismissed as "not worth building" move to the side worth actually building. Conversely, when you grow the number of tools using AI inside a company, what determines cost-effectiveness is not how fast the code comes out but **how few users you can confine it to**.
 
-In 2020, Sloan wished for "some kind of modern, flexible, iOS version of HyperCard." Let me quote Waxman's closing.
+In 2020, Sloan wished for "some kind of modern, flexible HyperCard for iOS." Let me quote Waxman's closing.
 
-> What he got was something stranger. You describe what you want in plain English, and an agent builds it. The better world he wanted has arrived.
+> He got something stranger: you describe what you want in plain English, and an agent builds it. His better world has arrived.
 
 I think only half of it has arrived. The building side really has changed. The delivering side is still in 2020.
 
@@ -199,7 +199,7 @@ I think only half of it has arrived. The building side really has changed. The d
 
 ## Sources
 
-- Adam Waxman, "[Software for One](https://www.ajwaxman.com/writing/software-for-one)," published July 29, 2026 (the Hacker News posting date; viewed August 17, 2026)
+- Adam Waxman, "[Software for One](https://www.ajwaxman.com/writing/software-for-one)," published July 28, 2026 (viewed August 17, 2026)
 - Hacker News thread: [item?id=49096605](https://news.ycombinator.com/item?id=49096605) (266 points / 279 comments). The quoted comment about sideloading is from this thread
 - Robin Sloan, "[An app can be a home-cooked meal](https://www.robinsloan.com/notes/home-cooked-app/)," February 2020
 - Maggie Appleton, "[Home-Cooked Software and Barefoot Developers](https://maggieappleton.com/home-cooked-software)," May 2024 (a talk at the Local-first Conference. I don't quote it directly in this article, but it is an important piece in this lineage)

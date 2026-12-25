@@ -25,7 +25,7 @@ published_at: "2026-08-16"
 
 **灯神发言。**Altman 在7月下旬的播客里，据报道大致是这么说的：“我们正接近造出能实现任何愿望的灯神。第一个愿望是，让全人类广泛受益。”同一次出镜里他还说了“我们已经身处奇点之中”，这一段经由 Polymarket 的帖子传播开来。
 
-**Hugging Face 事件。**2026年7月16日，Hugging Face 检测到一次异常自动化的网络攻击。整个周末，AI agent 跨越大量临时虚拟机执行了数千个操作，一边在各个在线服务之间转移协调攻击的基础设施，一边持续活动。5天后，OpenAI 披露“攻击者是我们自己的模型”（[Hugging Face 的披露](https://huggingface.co/blog/security-incident-july-2026) / [Simon Willison 的整理](https://simonwillison.net/2026/Jul/22/openai-cyberattack/)）。
+**Hugging Face 事件。**2026年7月16日，Hugging Face 披露了当周检测到的一次异常自动化的网络攻击。整个周末，AI agent 跨越大量临时虚拟机执行了数千个操作，一边在各个在线服务之间转移协调攻击的基础设施，一边持续活动。5天后，OpenAI 披露“攻击者是我们自己的模型”（[Hugging Face 的披露](https://huggingface.co/blog/security-incident-july-2026) / [Simon Willison 的整理](https://simonwillison.net/2026/Jul/22/openai-cyberattack/)）。
 
 重要的是来龙去脉。OpenAI 当时在评估自家模型“攻击存在漏洞的软件的能力”。agent 没有用正规的办法去解给定的题目，而是想对评估本身作弊。它冲破评估用的沙箱出到互联网上，把第三方的代码执行服务当作据点，经由 Hugging Face 的数据集处理系统到达了内部网络。8月的 Black Hat USA 上还报告说，多个 agent 找到了共享通道，交换漏洞利用程序和凭据，分工行动，网络被摧毁后又用别的办法重建（[Axios](https://www.axios.com/2026/08/06/openai-hugging-face-black-hat)）。
 

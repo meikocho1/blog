@@ -59,10 +59,11 @@ What's interesting about Red Agent's behavior is that its first attempt failed w
 The workflow carried a condition that looked very much like a defense.
 
 ```yaml
+# In the real line, a condition for issue_comment (limited to one specific user) comes first, joined with ||. Omitted here
 if: (github.event_name == 'issues' && github.event.pull_request.user.login != 'whitesource-for-github-com[bot]')
 ```
 
-On an `issues` event, `github.event.pull_request` is always `null`. So the condition degenerates into `null != 'whitesource-for-github-com[bot]'`, which is always true. Anyone gets through.
+On an `issues` event, `github.event.pull_request` is always `null`. So the `issues` side of the condition degenerates into `null != 'whitesource-for-github-com[bot]'`, which is always true. Anyone gets through.
 
 Here I'll add one thing I learned by reading the diff. **This broken gate was not introduced by PR #1218.** In #1218's diff, this `if:` line appears with identical content on both the removed (`-`) and added (`+`) sides. Only the indentation changed. In other words, the always-true condition had been in place before this incident. Wiz's blog explains how the gate is broken, but doesn't say the PR introduced it. The regression this time is purely the swap from `env:` + `jq --arg` to direct expansion.
 
@@ -146,11 +147,11 @@ The visual size of a diff tells you nothing about semantic risk. A one-character
 
 The last is the part I most want to say.
 
-Wiz's lessons section says "the discovery window is shrinking; speed up your patch cycle." I half agree. But if "patch faster" is the main countermeasure, you're entering a race you'll lose.
+Wiz's lessons section says "the discovery window is shrinking; speed up your patch cycle." It also calls for short-lived credentials and for explicitly enforcing safer code patterns. I agree with those two. But if "patch faster" is the main countermeasure, you're entering a race you'll lose.
 
-Five days is the time it took an autonomous agent to continuously scan an organization's GitHub, find the flaw, recover from a failure, and carry it through to exploitation. This number can only move toward **getting shorter**. A patch cycle that involves human approval and deployment will never catch up with this curve. As long as you compete on speed, the other side is always faster.
+Five days is the time from when the vulnerability went live to when an autonomous agent found it. This number can only move toward **getting shorter**. A patch cycle that involves human approval and deployment will never catch up with this curve. As long as you compete on speed, the other side is always faster.
 
-I think there are two structural answers.
+I think the structural answer is to carry through the two things Wiz also names.
 
 The first is to **make secrets that are worthless when stolen**. What was taken this time was a long-lived Jira API token. From exposure to revocation it actually took six days (exposed June 18, rotated June 24). If discovery had taken 50 days instead of five, it would have stayed valid the whole time. What works here is not detection speed but a design that doesn't put long-lived credentials in `secrets` in the first place. Get short-lived tokens through OIDC, narrow permissions to one project, minimize `permissions:`. The `excessive-permissions` and `secrets-outside-env` that zizmor raised at Medium were pointing at exactly this layer.
 

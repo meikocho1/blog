@@ -29,11 +29,11 @@ Cloudflare OS is made of three parts.
 - **Security and governance foundation**: safe access control to internal data and services (the star of this article)
 - **App platform**: apps that an individual builds and shares, and that the people they share with can keep modifying
 
-It's an experience where you start a conversation in the browser and it becomes a document, an app, or an ongoing workflow. At Cloudflare itself, every employee has been using it since May of this year, and people outside engineering use it daily to create materials, automate routine tasks, and build data visualization apps.
+It's an experience where you start a conversation in the browser and it becomes a document, an app, or an ongoing workflow. At Cloudflare itself, every employee was given access in May of this year, a large portion of the workforce uses it every day, and people outside engineering use it to create materials, automate routine tasks, and build data visualization apps.
 
 On the name "OS," the repository itself disclaims it like this.
 
-> This is not a traditional computer operating system. We use the term in two senses: "an OS for a company to be productive with AI" and "an OS that manages AI workloads."
+> This is not a traditional computer operating system. We use the term "operating system" in two senses: An operating system for *the company* to be productive with AI, in a way that is safe, so that the security team can sleep at night. An operating system for AI workloads, analogous to the sense in which a traditional operating system manages compute workloads.
 
 The license is Apache 2.0. It consists of two repositories, the core (cloudflare-os) and an example deployment modeled on Cloudflare's own internal operation (cloudflare-os-starter), and it's designed so you can layer your own customizations on without patching the core.
 
@@ -51,7 +51,7 @@ The first thing people who've started using AI internally say is "give me an API
 
 What Cloudflare ran into in its internal operation was what lay beyond that.
 
-> MCP access tells you **which tools the agent can call**, but not **which resources it has observed**. An agent can combine information from multiple systems, send it to a more loosely restricted place, and expose it, through apps or artifacts, to people who have no permission to view the original resource. Authorization has to take into account even **where the data can go next**.
+> But controlling **which tools an agent can call** is only the first step. MCP alone does not tell us **which underlying resources an agent has observed**. The agent can combine information across systems, send it somewhere less restricted, or expose it through apps and outputs to people who may not be allowed to see the original resources. Authorization has to account for **where the data can go next**.
 
 For a concrete example: when an agent reads a confidential table in a data warehouse and builds a dashboard, sharing that dashboard must not become a loophole for showing the table to people who have no permission to see it. Controlling tool calls alone can't prevent this.
 
@@ -87,7 +87,7 @@ and so on, at that granularity. Holding OAuth and credentials, enforcing policy,
 
 And now the main point. Cloudflare OS records every resource the agent observed, and that observation record **stays attached** to the agent and its artifacts.
 
-> When another person tries to open that workspace, interact with the agent, or view an artifact, Gatekeeper verifies whether that person has permission over the "observed resources."
+> When another person tries to open the workspace, interact with the agent, or view what it produced, Gatekeepers verify that person's access to the observed resources.
 
 On top of that, the same observation log also constrains outbound actions. Once an agent has read confidential data, policy can stop it from writing to specific places, inviting new collaborators, handing work off to other agents, and making external requests.
 
@@ -125,7 +125,7 @@ Storing a company's terminology, procedures, and ways of doing routine work in a
 
 ### Doubt: it's "open source," but not "runs anywhere"
 
-This is what snags me most. The code is readable under Apache 2.0, but the execution foundation rests on Dynamic Workers, Durable Object Facets, and Cloudflare Access, that is, **Cloudflare-only features, including ones built for this project**. There is, for now, effectively no path to self-hosting on your own servers or another cloud.
+This is what snags me most. The code is readable under Apache 2.0, but the execution foundation rests on Dynamic Workers, Durable Object Facets, and Cloudflare Access, that is, **Cloudflare-only features, including ones built for this project**. The README says it can run on your own servers on top of the open-source runtime `workerd`, but the instructions and tooling for that are marked "COMING SOON." A ready-to-use path to self-hosting is not there yet.
 
 Putting an organization's core assets, "how the company works, its procedures, skills, and apps," all on this runtime means the migration cost after you've put them on is extremely high. Being open source guarantees the transparency of the code, but not portability. If you're considering adopting it, I think the realistic line is "start with work you'd be willing to go down with Cloudflare on."
 

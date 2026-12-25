@@ -73,7 +73,7 @@ Warp はこの負荷に耐えられる規模です（オープンソースリポ
 
 「フィードバックは間違っているものと想定せよ」。そして「**誰の入力が数えられるかをフィルタしろ**」。
 
-もう1つ、別の行:
+もう1つ、「専門領域の知識で検証できない場合は?」という問い（"And if it isn't domain verifiable?"）への答えの行:
 
 > Where you must use human feedback, restrict it to domain experts — don't open the floodgates.
 

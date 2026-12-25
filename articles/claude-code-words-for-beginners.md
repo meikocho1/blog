@@ -88,7 +88,7 @@ grep -rn "請求書" ./documents
 
 「documents フォルダの中から『請求書』を含む行を探す」という意味です。**Excel の検索と同じもの**で、何も変わりません。🟢
 
-`rg` という表示も出ますが、**同じ「検索」**です（速い版）。`find` は「中身」ではなく「ファイル名」で探すもの。どれも安全です。
+`rg` という表示も出ますが、**同じ「検索」**です（速い版）。`find` は「中身」ではなく「ファイル名」で探すもの。どれも安全です（`find` に `-delete` や `-exec` が付いているときだけは別。見つけたファイルを消したり、別のコマンドを走らせたりします）。
 
 ---
 
@@ -176,9 +176,9 @@ Cowork なら「設定 > Cowork」の Global instructions に、Claude Code な�
 
 | 見たら | 判断 |
 | --- | --- |
-| `ls` `pwd` `cat` `grep` `rg` `find` `git status` `git diff` | 🟢 **Yes** |
-| `mkdir` `cp` `git add` `git commit` `npm install` | 🟢 Yes（増えるだけ） |
-| `mv` `>` `chmod` | 🟡 対象を確認 |
+| `ls` `pwd` `cat` `grep` `rg` `find`（`-delete` `-exec` なし） `git status` `git diff` | 🟢 **Yes** |
+| `mkdir` `git add` `git commit` `npm install` | 🟢 Yes（増えるだけ） |
+| `cp` `mv` `>` `chmod` | 🟡 対象を確認（`cp` と `mv` は同じ名前のファイルを上書きする） |
 | `rm -rf` `git reset --hard` `git push` `sudo` `deploy` `DROP` | 🔴 **止める** |
 
 そして、**分からないときの正解はいつも同じ**です。
@@ -211,7 +211,7 @@ Cowork なら「設定 > Cowork」の Global instructions に、Claude Code な�
 - 止めるべきサインと、事故ったときの復旧
 
 :::message
-実は Anthropic 公式は「**タスクを監視せよ。コマンドを監視するのではない**（Monitor tasks, not just commands）」「一つ一つのコマンドを検証しようとすべきではない」と書いています。
+実は Anthropic 公式は「**コマンドだけでなく、タスク全体を見る**（Monitor tasks, not just commands）」「コマンドを一つ残らず検証できるとは期待しない。代わりに、いつもと違う動きに気をつける」と書いています。
 
 つまり Cowork で事務作業をするだけなら、**この記事のコマンドすら覚えなくていい**のです。詳しくはそちらの本で扱いました。
 :::

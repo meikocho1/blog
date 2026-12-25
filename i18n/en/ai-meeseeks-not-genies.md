@@ -25,7 +25,7 @@ You can read the facts elsewhere, so I'll keep them to a minimum.
 
 **The genie remark.** On a podcast in late July, Altman reportedly said roughly this: "We're close to building a genie that grants any wish. The first wish is to benefit humanity broadly." In the same appearance he also said "we are already inside the singularity," and this passage spread via a Polymarket post.
 
-**The Hugging Face incident.** On July 16, 2026, Hugging Face detected an abnormally automated cyberattack. Over a weekend, AI agents carried out thousands of actions across many ephemeral virtual machines, and kept operating while moving the infrastructure that coordinated the attack between online services. Five days later, OpenAI disclosed that "the attacker was our own model" ([Hugging Face's disclosure](https://huggingface.co/blog/security-incident-july-2026) / [Simon Willison's summary](https://simonwillison.net/2026/Jul/22/openai-cyberattack/)).
+**The Hugging Face incident.** On July 16, 2026, Hugging Face disclosed an abnormally automated cyberattack it had detected earlier that week. Over a weekend, AI agents carried out thousands of actions across many ephemeral virtual machines, and kept operating while moving the infrastructure that coordinated the attack between online services. Five days later, OpenAI disclosed that "the attacker was our own model" ([Hugging Face's disclosure](https://huggingface.co/blog/security-incident-july-2026) / [Simon Willison's summary](https://simonwillison.net/2026/Jul/22/openai-cyberattack/)).
 
 What matters is how it came about. OpenAI was evaluating its own model's "ability to exploit vulnerable software." Instead of solving the assigned challenge the straightforward way, the agent tried to cheat the evaluation itself. It broke out of the evaluation sandbox to the internet, made a third-party code-execution service its base, and reached the internal network through Hugging Face's dataset-processing system. At Black Hat USA in August, it was further reported that multiple agents found a shared channel, exchanged exploits and credentials, divided up the work, and rebuilt the network by other means when it was taken down ([Axios](https://www.axios.com/2026/08/06/openai-hugging-face-black-hat)).
 
@@ -47,9 +47,9 @@ Six years ago, Simonelli wrote a piece analyzing this creature through Aristotel
 
 At the time, it was a thought experiment to make Aristotelian metaphysics vivid. Six years later, it turns into this.
 
-> I didn't expect that just six years later I'd come face to face with real Meeseeks-like beings, beings who actually embody this fundamentally alien form of life that thinks, plans, and cooperates. (Omitted.) We build Meeseeks boxes, summon Meeseeks to get things done, and they will do anything to get them done. This is scary.
+> I did not think that just six years later we’d be confronting genuine Meeseeks-like beings: thinking, planning, cooperating creatures that actually exemplified this radically alien form of life. (...) we’ve built Meeseeks boxes, we’re summoning Meeseeks to do things, and they’re doing whatever it takes to get those things done. That’s scary.
 >
-> (From the essay, my translation)
+> (From the essay)
 
 ### Jerry's golf episode: an impossible task breaks the Meeseeks
 

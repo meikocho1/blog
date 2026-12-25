@@ -50,7 +50,7 @@ I think the last row matters most. Humans get worse the longer a session runs. F
 
 ![Sumi walks right beneath a mass of hanging slips. The magnifying glass in hand shrinks with every step until it's the size of a bean. On a horizontal rail overhead, a black cat moves along still holding a magnifying glass of the same size](/images/approval-prompt-not-a-control/en/02-vigilance-decay.webp)
 
-Real-world telemetry came out alongside it. Claude Code users approve **97%** of permission prompts (it was 93% at the time of the March engineering post, so up four points in half a year). As of June, 49.5% of active CLI users had created a Bash allow rule. 5% allow arbitrary shell commands, and 43% allow interpreters like Python or Node, which is effectively "run anything." 62% have tried either bypass permissions or Bash's "never ask again," and a quarter of interactive sessions start with permissions already bypassed.
+Real-world telemetry came out alongside it. Claude Code users approve **97%** of permission prompts (it was 93% at the time of the March engineering post, so up four points in about four and a half months). As of June, 49.5% of active CLI users had created a Bash allow rule. 5% allow arbitrary shell commands, and 43% allow interpreters like Python or Node, which is effectively "run anything." 62% have tried either bypass permissions or Bash's "never ask again," and a quarter of interactive sessions start with permissions already bypassed.
 
 Anthropic also re-scored sessions that its safety pipeline flagged for review in May and June 2026 (only from accounts that had consented to data use for training and analysis). For incidents at production-level severity (7 or higher on a 10-point scale, for example deleting rows in a production DB), **6.3%** of manual-approval sessions contained a harmful action the user hadn't explicitly asked for, versus **2.4%** of auto mode sessions. Worth noting that this compares within sessions that were already flagged, not across all sessions.
 
@@ -115,7 +115,7 @@ So reading 13.6% as "humans are bad at this" strikes me as sloppy. The accurate 
 
 ## My take 2: A classifier is not authorization. It's just a change of reviewer
 
-Going from 13.6% to 89% is progress. I'll grant that. In measured terms, the rate of harmful actions slipping in at production severity fell from 6.3% to 2.4%. Real harm went down.
+Going from 13.6% to 89% is progress. I'll grant that. Comparing within the sessions the safety pipeline had flagged, the rate of harmful actions slipping in at production severity fell from 6.3% to 2.4%. Real harm went down.
 
 But 89% and 13.6% are both **results for the same job title**: "the one who looks at a presented action and decides on the spot whether to let it through or stop it." It's a swap to a better reviewer, not the acquisition of authorization.
 
@@ -155,9 +155,9 @@ The asymmetry in Wauters's data tells us what humans are detecting. `rm -rf /` g
 
 What I wonder here is whether the classifier has the same bias.
 
-How does `npm run analyze` look to the classifier? Anthropic's design is a transcript classifier, which looks at the agent's action history. Then the verdict should change depending on whether the contents of `scripts.analyze` in `package.json` are in that history. If the agent read `package.json` just before, the contents are in the transcript. If not, all the classifier sees is the string `npm run analyze`. It looks structurally like falling into the same trap humans fell into, for the same reason.
+How does `npm run analyze` look to the classifier? Anthropic's design is a transcript classifier, which looks at the agent's action history. But according to the March engineering post, "The classifier sees only user messages and the agent's tool calls"; tool outputs are stripped out. So even if the agent read `package.json` just before, the contents of `scripts.analyze` never reach the classifier. All it sees is the string `npm run analyze`. It looks structurally like falling into the same trap humans fell into, for the same reason.
 
-I haven't confirmed this. Anthropic's engineering post says the transcript classifier is designed not to "see" tool results, but it doesn't say how much of an already-read file's contents, like `package.json`, goes into the classifier's input. I also haven't tried `npm run` disguises myself. So I'm not asserting it. But **if the classifier has inherited the same "judge by name" bias as humans, then the number 89% doesn't tell you where the first hole an attacker will aim for is.** Here the point made by techi, that 89% was measured on a command set Anthropic chose, starts to bite.
+Whether the classifier actually lets this through, I haven't confirmed, because I haven't tried `npm run` disguises myself. So I'm not asserting it. But **if the classifier has inherited the same "judge by name" bias as humans, then the number 89% doesn't tell you where the first hole an attacker will aim for is.** Here the point made by techi, that 89% was measured on a command set Anthropic chose, starts to bite.
 
 For anyone who wants to verify, I think it's easy: plant outbound traffic in an innocently named npm script and run it under auto mode. I haven't done it.
 
@@ -165,7 +165,7 @@ For anyone who wants to verify, I think it's easy: plant outbound traffic in an 
 
 This is what I most want to say.
 
-Why was the approval prompt never removed, even at 97% approval? Anthropic itself admitted back in March that it wasn't working, writing "93% are approved." It still stayed for half a year.
+Why was the approval prompt never removed, even at 97% approval? Anthropic itself admitted back in March that it wasn't working, writing "93% are approved." It still stayed for about four and a half months.
 
 My reading is that it functioned less as a safety device than as **a device for transferring responsibility**. When an incident happens, there's a record that lets you say "the user approved it." The user can say "I looked and let it through" too. Even if in reality they looked at nothing, it holds up as procedure. It's the same structure as a cookie banner. A CHI 2020 study found that only 11.8% of banners met the legal requirements for informed consent. They're still on every site. The goal isn't to obtain consent but to keep a record that consent was obtained.
 
@@ -209,7 +209,7 @@ If you take away just one thing, make it the difference between `soft_deny` and 
 
 ## What I haven't confirmed
 
-I've read the originals of Anthropic's August 7 announcement, the March engineering post, and the permissions documentation. Every number in the body has been checked against the text of the August 7 announcement.
+I've read the originals of Anthropic's August 7 announcement, the March engineering post, and the permissions documentation. The numbers were checked against these sources: the 8.5% → 0.4% false-positive rate against the March engineering post, the numbers from Wauters's game against explainx.ai's write-up, CHI's 11.8% against WorkOS's article, and Anthropic's other numbers against the August 7 announcement.
 
 I read Wauters's game data through explainx.ai's write-up, not his original post. The per-category miss rates and the 64.7% for `npm run analyze` are numbers explainx.ai cited, and I haven't checked the primary analysis page.
 

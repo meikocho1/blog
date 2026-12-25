@@ -31,9 +31,9 @@ What catches this is "automated safety monitoring", which looks at patterns span
 
 The data retention page gave a more direct reason.
 
-> These models require 30-day data retention and are not available under ZDR unless expressly authorized by Anthropic.
+> Covered Models require 30-day data retention unless your organization qualifies to use them with zero data retention.
 
-"These models" are the six models: Claude Fable and Mythos at 5, 5.1, and 5.2. A company under a ZDR contract can't use the top-tier models as is, without Anthropic's individual authorization. The paths until now were to set 30-day retention for specific workspaces only, or to use Anthropic-managed storage. EFS is a third path, where the data stays on the customer's side.
+The quote is the wording as of December 25, 2026, when I rechecked it. At publication it said the models were "not available under ZDR unless expressly authorized by Anthropic." The "Covered Models" are seven: Claude Fable and Mythos at 5, 5.1, and 5.2, plus Claude Opus 5.6 (at publication, the six without Opus 5.6). A company under a ZDR contract can't use the top-tier models as is unless it qualifies. The paths until now were to set 30-day retention for specific workspaces only, or to use Anthropic-managed storage. EFS is a third path, where the data stays on the customer's side.
 
 ## The data stays in the customer's bucket
 

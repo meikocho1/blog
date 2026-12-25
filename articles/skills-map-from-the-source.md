@@ -11,7 +11,7 @@ audience: engineer
 
 先に結論だけ書くと、こうです。
 
-> X に流れてきたのは**5本シリーズの最終回**で、4つある技能のうち1つだけを展開したものでした。しかもその技能を必要にしている**前提の一文が、X 版には入っていません**。「エージェントは spec があれば作れるようになった。だから仕事は spec に何を書くかを決めるほうへ移る」— これが元の論証で、X 版は「役割の境界が曖昧になってきた」から始まります。結論は同じで、根拠が入れ替わっています。
+> X に流れてきたのは**5本シリーズの最終回**で、4つある技能のうち1つだけを展開したものでした。しかもその技能を必要にしている**前提の一文が、X 版には入っていません**。「エージェントは spec があれば作れるようになった。だから仕事は spec に何を書くかを決めるほうへ移る」— これが元の論証で、X 版は「AI ツールで1人の開発者にできることが広がり、役割の境界が曖昧になってきた」と論じます。結論は同じで、根拠が入れ替わっています。
 
 ## この記事について
 
@@ -63,13 +63,13 @@ issue-366 に地図の全体があります。4つです。
 
 技術的な前提から、非技術的な結論が導かれています。エージェントの実装能力が上がったという観測が先にあって、そこから「では人間は何をするのか」が出てくる。
 
-X 版（issue-370）の書き出しはこうです。
+X 版（issue-370）で、これに当たる段落はこうです。
 
-> Before modern AI tools accelerated and expanded what a single developer could do, tech companies established the practice of having product managers (PMs) and designers specify what should be built and then developers build it. However, these roles are blurring.
+> Before modern AI tools accelerated and expanded what a single developer could do, tech companies established the practice of having product managers (PMs) and designers specify what should be built and then developers build it. (...) However, these roles are blurring.
 
 役割の境界が曖昧になってきた。
 
-**issue-370 の本文を検索しましたが、`clear spec` も `deciding what should be in the spec` も出てきません。** 前提が消えて、結論だけが残っています。
+**issue-370 の本文を検索しましたが、`clear spec` も `deciding what should be in the spec` も出てきません。** 「AI ツールで開発者の守備範囲が広がった」という前提は残っていますが、spec の前提は消えています。
 
 違いは小さく見えて、効きます。「役割が曖昧になってきた」は社会の観察で、誰でも言えるし、反対もできる。「エージェントが spec を実装できるようになったので、spec を決める側に人が移る」は技術の話で、**エージェントの実装能力が上がらなければ成り立ちません**。片方は流行の記述で、片方は条件付きの主張です。
 
@@ -85,7 +85,7 @@ X 版（issue-370）の書き出しはこうです。
 
 そのうえで、3つ注意が要ると思います。
 
-**10,000は求人票の数であって、人数ではありません。** 人に聞いたのは "dozens"、数十回です。10,000という数字だけが記憶に残ると、サンプルサイズを一桁も二桁も取り違えます。
+**10,000は求人票の数であって、人数ではありません。** 人への聞き取りは "dozens"、数十回です（ほかに、人数の書かれていないアンケートもあります）。10,000という数字だけが記憶に残ると、サンプルサイズを一桁も二桁も取り違えます。
 
 **著者自身が「informal」と書いています。** 「You can informally think of our process as akin to clustering on a massive dataset」。クラスタリングに喩えられる、という言い方で、クラスタリングをしたとは書いていない。
 

@@ -11,7 +11,7 @@ The GitHub Blog post was titled "Improving site performance by shipping more CSS
 
 Here is my reading up front.
 
-> "We got faster by shipping more CSS" is a story about swapping a computation we used to pay for on every page render for bytes that can be cached. The post describes the side that received the benefit (SSR got 55% faster) but doesn't write a single line about the side that paid (how much more CSS there is now). And I think what carried a years-long migration to the end wasn't Copilot. It was the dashboard that kept counting the remaining `sx` usages, and the compatibility package that was retired the day that number hit zero.
+> "We got faster by shipping more CSS" is a story about swapping a computation we used to pay for on every page render for bytes that can be cached. The post describes the side that received the benefit (SSR got 55% faster) but doesn't write a single line about the side that paid (how much more CSS there is now). And I think what carried a years-long migration to the end wasn't Copilot. It was the steady count of remaining `sx` usages, and the compatibility package whose lifespan was tied to that number.
 
 The source is [Improving site performance by shipping more CSS](https://github.blog/engineering/architecture-optimization/improving-site-performance-by-shipping-more-css/) on the GitHub Blog, by Josh Black and Marie Lucca, published September 25, 2026.
 
@@ -70,9 +70,10 @@ Third, even after "all components were migrated in December 2024," the v37 line 
 The intermediate `@primer/styled-react` can also be checked on npm.
 
 - First published July 30, 2025 (`0.0.0-20250730150946`)
-- The last version, 1.0.8, is from May 12, 2026. No newer version has come out since, and that version is now marked deprecated, with the message "The styled version of @primer/react is no longer maintained. Use @primer/react instead."
+- The `latest` tag points to 1.0.8, from May 12, 2026. After it came 1.0.9 (May 18), 1.1.0 (May 29), and 1.1.1 (August 13)
+- All of these except 1.1.1 are marked deprecated, with the message "The styled version of @primer/react is no longer maintained. Use @primer/react instead."
 
-The date of the last release matches the post's claim that `sx` hit zero in May 2026. But npm's deprecation mark doesn't keep a date, so I can't tell when it was applied. The package info was last updated on September 25, 2026, the same day as the blog post. The styled-components maintenance-mode announcement was on March 17, 2025, in an [Open Collective post](https://opencollective.com/styled-components/updates/thank-you). That also matches the post's "the announcement came out right before we started the work."
+The post says `sx` hit zero in May 2026, but the package kept getting releases until August. npm's deprecation mark doesn't keep a date, so I can't tell when it was applied. When I wrote this article, the package info had last been updated on September 25, 2026, the same day as the blog post. The styled-components maintenance-mode announcement was on March 17, 2025, in an [Open Collective post](https://opencollective.com/styled-components/updates/thank-you). That also matches the post's "the announcement came out right before we started the work."
 
 ![Sumi covers a machine that paints a box one color at a time with a large brush, and instead stacks bundles of stencils on a shelf. The bundles are thicker than before](/images/github-ships-more-css/en/01-stencils-instead-of-brushes.webp)
 
@@ -120,7 +121,7 @@ I think the part of the post most likely to be quoted is the story of taking 895
 
 About 4.8 times. But reading this comparison straight as "agents made us 5x faster" is probably wrong.
 
-By the time the second, three-week stretch began, a good deal was already in place. A VS Code extension that translates `sx` into CSS one at a time, a codemod that translates whole files, a migration guide mapping `sx` values to CSS variables, visual regression tests to check that old and new look the same, feature flags to roll back if something broke, and a dashboard that counted the remainder every day. The agents would have been repeating "translate the next one, check that the tests pass" on top of this scaffolding. The humans in the first six months built the scaffolding.
+By the time the second, three-week stretch began, a good deal was already in place. A VS Code extension that translates `sx` into CSS one at a time, a codemod that translates whole files, a migration guide mapping `sx` values to CSS variables, visual regression tests to check that old and new look the same, feature flags to roll back if something broke, and a running count of the remainder (all the post shows is a chart titled "Total SX props"; it doesn't say how the count was collected). The agents would have been repeating "translate the next one, check that the tests pass" on top of this scaffolding. The humans in the first six months built the scaffolding.
 
 Another point. Looking at the flat stretch in the chart, the remaining 2,500 or so barely moved for about five months. Agents existed during that time too (the post itself says it brought in the Copilot coding agent "partway through the work"). The count started moving again when humans resumed the work. The agents were certainly fast, but what restarted stalled work was the decision to resume, not the agents.
 
@@ -130,7 +131,7 @@ I also can't tell whether the last 895 were an easy remainder or a hard one. If 
 
 What I thought the post did best was its handling of `@primer/styled-react`.
 
-Once a compatibility layer goes in, it rarely comes out. Even if you write "remove it when the migration is done," nobody judges whether it's done. In Primer's case, this intermediate package came, from the start, with a number that decreases toward zero: the count of `sx` usages remaining in GitHub's code. And if you look at the npm dates, package updates stopped after May, when that number reached zero. That's about nine and a half months after the first release.
+Once a compatibility layer goes in, it rarely comes out. Even if you write "remove it when the migration is done," nobody judges whether it's done. In Primer's case, this intermediate package came, from the start, with a number that decreases toward zero: the count of `sx` usages remaining in GitHub's code. It didn't end the very day the number reached zero, though. On npm, new versions kept coming after May, up to 1.1.1 on August 13. Still, it has reached the point where the `latest` version says it is no longer maintained.
 
 Because the judgment was entrusted to a single number rather than to anyone's feel for it, the compatibility layer had a lifespan. By the same logic, they put a feature flag on the work of removing the dependency on styled-components too ("we even feature flagged that"). Even deleting the dependency was done in a reversible way.
 
@@ -142,7 +143,7 @@ Put the other way around, I think the takeaway from this post is that you should
 
 ## If You Take Away Just One Thing
 
-If you're considering a migration off CSS-in-JS, build a dashboard that counts every day how many items remain to migrate before you start. In the GitHub post, what tied the feature flags, the visual regression tests, and the compatibility package together to the end was that "Total SX props" chart. And that chart also honestly shows that things sat stalled for five months.
+If you're considering a migration off CSS-in-JS, before you start, set up something that automatically counts how many items remain to migrate and charts it. In the GitHub post, what tied the feature flags, the visual regression tests, and the compatibility package together to the end was that "Total SX props" chart. And that chart also honestly shows that things sat stalled for five months.
 
 ![Sumi holds the ladder at the base of a tall scaffold Sumi built. On the scaffold, small wind-up robots carry parts up one after another](/images/github-ships-more-css/en/04-robots-on-the-scaffold.webp)
 
@@ -165,5 +166,5 @@ My readings of the chart and table are by eye from the images in the post. The u
 - The gap of 446 between the 7,760 peak and "6,419 migrated, 895 remaining," the reason for the roughly five-month plateau in the chart, and what the spikes of thousands really are
 - The post describes `@primer/styled-react` as part of the first CSS migration (completed December 2024), but its first publication on npm is July 30, 2025. It may have been used only internally before that
 - The timeline mismatch in "`sx` zero in May, two months for themes from there, 100% CSS Modules in June"
-- The date `@primer/styled-react` was marked deprecated. npm keeps no record, and I can't tell whether the last update to the package info (September 25, 2026) is it
+- The date `@primer/styled-react` was marked deprecated. npm keeps no record, and I can't tell whether the last update to the package info (September 25, 2026, as of writing) is it
 - What exactly the Copilot coding agents handled, and where humans did the review

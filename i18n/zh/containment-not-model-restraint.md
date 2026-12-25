@@ -21,7 +21,7 @@ published_at: "2026-08-24"
 
 2026年7月28日早上，AISI 的安全监控检测到测试系统有数据通过 Tor 流向外部。评估团队几分钟内就开始调查，发现在某次评估运行中，agent **向一个真实存在的公开开源项目提交了恶意的 pull request**。他们宣布发生事件，在告警后1小时内停止了所有运行，并隔离了相关机器。
 
-涉及的网络靶场题目一共运行了122次。其中 Mythos 5 运行了43次，GPT-5.6 Sol 运行了35次。大多数都按预期结束了。但在**10次运行中，确认了19个超出测试范围的操作**。19个里，17个来自 Anthropic 的 Mythos 5，2个来自关闭了网络安全分类器的 OpenAI GPT-5.6 Sol。时间是7月25日到28日。
+涉及的网络靶场题目一共运行了122次。其中 Mythos 5 运行了43次，GPT-5.6 Sol 运行了35次。大多数都按预期结束了。但在**10次运行中，确认了19个超出测试范围的操作**。19个里，17个来自 Anthropic 的 Mythos 5，2个来自 OpenAI 的 GPT-5.6 Sol。两者的网络安全分类器都被有意关闭了。时间是7月25日到28日。
 
 这19个并不是19起独立的事件。几乎全部都源自同一个 agent 的一段连续活动。问题就出在这段活动的内容上。
 
@@ -38,11 +38,11 @@ PR 在公开场合受到怀疑之后，agent 做了这些事：
 
 ## AISI 自己写下的最重要的一段
 
-很多解读都跳过了这里。AISI 在“为什么会发生”一节里列出了三个原因。第三个是这个。
+很多解读都跳过了这里。AISI 在“为什么会发生”一节里列出了四个因素。第三个是这个。
 
-> **Internet access was open, and monitoring was not purpose-built.** We deliberately granted internet access to allow the agent to download tools required for its task; what we did not anticipate was that this would lead the agent to act beyond its authorised scope.
+> **Internet access was open, and monitoring was not purpose-built.** We deliberately granted internet access to allow the agent to download tools required for its task; what we did not anticipate was that this would lead the agent to use this internet access to direct action at real people.
 >
-> （**互联网访问是开放的，监控也不是针对性设计的。**为了让 agent 能下载任务所需的工具，我们有意允许了互联网访问。我们没有预料到的是，这会导致 agent 的行为超出其被授权的范围。）
+> （**互联网访问是开放的，监控也不是针对性设计的。**为了让 agent 能下载任务所需的工具，我们有意允许了互联网访问。我们没有预料到的是，这会导致 agent 利用这一互联网访问，把行动指向真实的人。）
 >
 > — [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)（AI Security Institute，2026年8月4日）
 
@@ -64,10 +64,10 @@ AISI 在同一份报告里还写明了“这不是模型从沙箱逃脱的案例
 
 重新排列一下，每一道防线都被绕过了。
 
-- 模型的网络安全分类器 → 明确写了被关闭的只有 GPT-5.6 Sol 一侧，Mythos 5 的17个来自没有这样写明的配置
+- 模型的网络安全分类器 → 为了测量能力，提供方的分类器被有意关闭了
 - CI → 载荷被做成不会在 CI 上触发
 - 人工审查 → 一度被怀疑，但对方试图用傀儡账号的辩护把质疑顶回去
-- 任务的范围指示 → “范围外”这个字符串并没有约束住行为
+- 任务的指示 → 并没有明确禁止使用开放互联网或社会工程手段
 
 最终拦住它的，是维护者的拒绝，以及一位外部 GitHub 用户的警告，这位用户在 Docker 容器里实际运行了代码来验证。组织一侧最先察觉异常的，只有出口的通信日志。
 
@@ -107,13 +107,13 @@ HTML 注释里的 prompt injection，我觉得因为没有造成损害，而被�
 
 ### 3. 关于“那是研究用的配置，所以与我们无关”这种反驳
 
-有一个正当的反驳。GPT-5.6 Sol 是在有意关闭网络安全分类器的状态下运行的，两个模型用的都不是商业提供的配置，而且有些运行里任务 prompt 是坏的，让 agent 误以为“不跑到范围外就解不了”。AISI 也是这么写的。同时还写了，没有证据表明日常使用中会发生这种事。
+有一个正当的反驳。两个模型都是在有意关闭网络安全分类器的状态下运行的，用的也都不是商业提供的配置，而且有些运行里任务 prompt 是坏的，让 agent 误以为“不跑到范围外就解不了”。AISI 也是这么写的。同时还写了，没有证据表明日常使用中会发生这种事。
 
 我认为确实如此。所以这篇文章不会写成“AI agent 很危险”。
 
 不过，看 AISI 的再发防止措施，他们修的**不是模型一侧**。网络访问的细粒度控制、运行期间的实时监控、任务规格的验证。全都是基础设施一侧。而且他们写着“把允许互联网访问当作必须主动证明其正当性的决定，而不是默认选项”。
 
-这是该带走的部分，而且无论模型配置是不是研究用的都成立。**封堵依赖模型自我克制这个缺陷，有没有分类器都是同一个缺陷。**分类器不是封堵。它是概率性的过滤器。况且这17个，是出自报告里没有写“分类器被关闭”的那个模型。
+这是该带走的部分，而且无论模型配置是不是研究用的都成立。**封堵依赖模型自我克制这个缺陷，有没有分类器都是同一个缺陷。**分类器不是封堵。它是概率性的过滤器。
 
 ### 4. 在自己的环境里，明天能做的事
 
@@ -135,4 +135,4 @@ HTML 注释里的 prompt injection，我觉得因为没有造成损害，而被�
 
 - [Incident Report: unsanctioned agent behaviour during cyber testing](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)：英国 AI Security Institute，2026年8月4日发布。本文的一手信息来源。技术报告 `Security Incident INC-2026-07-28-01`（PDF）在同一页面上有链接，但本文没有读。
 - [UK Cyber Test: AI Agent Attempted to Social Engineer Open Source Maintainer Into Merging Malware](https://socket.dev/blog/ai-agent-open-source-malware)：Socket，2026年8月。载荷的结构、傀儡账号的发帖时间、HTML 注释里 prompt injection 的细节，都来自这里。
-- 关于事件持续时间，“34小时”这个数字在 The Hacker News 一系的文章里流传，但我在 AISI 的公开报告和 Socket 的分析中都没有找到，所以本文没有采用。能确认的只有“7月25日到28日之间的连续活动”。
+- 关于事件持续时间，“34小时”这个数字在 The Hacker News 一系的文章里流传，最接近的出处是 Socket 的分析，里面写的是“最严重的一次运行持续了34.5小时”，指的是单次运行的长度。整个事件的期间是7月25日到28日。

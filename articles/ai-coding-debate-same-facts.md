@@ -13,7 +13,7 @@ audience: engineer
 
 エンジニアリング組織のマネージャーである Csaba Okrona 氏が、自身のブログ Leadership Garden に「[The Work Moved: What the AI Coding Debate Actually Agrees On](https://leadership.garden/ai-the-work-moved/)」というエッセイを公開しました。Cory Doctorow、Armin Ronacher、Addy Osmani ら、AIコーディングに深く懐疑的な論者から全面コミットの実践者までの6本のエッセイを読み比べた総括です。
 
-先に開示しておくと、私はこの6本の元エッセイをすべて読んだわけではなく、本記事は Okrona 氏の総括に依拠しています。またエッセイ本体に公開日の記載を確認できませんでした。同ブログの前後の記事が2026年5〜6月なので、それ以降の公開です（私が読んだのは2026年8月16日）。
+先に開示しておくと、私はこの6本の元エッセイをすべて読んだわけではなく、本記事は Okrona 氏の総括に依拠しています。エッセイの公開日は2026年2月17日です（私が読んだのは2026年8月16日）。
 
 先に結論だけ書くと、こうです。
 
@@ -63,7 +63,7 @@ Jake Quist 氏の整理はいちばんシンプルです。LLM に RingBuffer �
 
 Armin Ronacher 氏は OSS メンテナとして、ガードレールなしの人々が引き起こす「slop loop（スロップの無限ループ）」の下流側を見ています。プロンプトを打つのは1分、出てきたコードを本気でレビューするのはその何倍も。投稿者は AI に褒められて満足しているが、メンテナの前にあるのは「表面上もっともらしく、評価に実労力がかかるコード」です。プロンプトのほうが意図を明瞭に示すという理由で、コードではなくプロンプトを送ってくれと言い始めたプロジェクトもあるそうです。
 
-そして Cory Doctorow 氏の「**逆ケンタウロス**」。ケンタウロスが機械に補助される人間だとすれば、逆ケンタウロスは人間の体に機械の頭が載ったもの——機械のために働く付属物としての人間です。テストが通ったからと理解していないコードをマージする開発者は、AI を監督しているのではなく、AI の出力に対する**責任の引き受け面**を提供しているだけだ、という指摘はこの概念の面目躍如でしょう。
+そして Cory Doctorow 氏の「**逆ケンタウロス**」。ケンタウロスが機械に補助される人間だとすれば、逆ケンタウロスは人間の体に機械の頭が載ったもの——機械のために働く付属物としての人間です。テストが通ったからと理解していないコードをマージする開発者は、AI を監督しているのではなく、AI の出力に対する**責任の引き受け面**を提供しているだけだ。Okrona 氏はこの概念を、AI コーディングの現場にそう当てはめています。
 
 ![「人」から「コード」へ張られた同じ長さの綱を2人が渡る。左のすみの綱の下には歯車とチェックマークで編んだ青い受け皿の網があり、コーヒー片手に渡っている。右の人物の下には何もなく、赤いビックリマークが落ちていく](/images/ai-coding-debate-same-facts/02-distance-is-the-gain.png)
 
@@ -71,7 +71,7 @@ Armin Ronacher 氏は OSS メンテナとして、ガードレールなしの人
 
 ## 第3部 — 私の見解：これは哲学論争ではなく、会計の問題だ
 
-ここからが本題です。元エッセイにも、私が見た範囲の他の解説にも書かれていないことを書きます。
+ここからが本題です。元エッセイも、どの立場をとるかは「リスク許容度、ガードレール、コードベースの成熟度」で決まると書いています。その指摘を踏まえて、もう一段掘り下げます。
 
 ### 立場の差は、思想の差ではなくガードレール投資額の差
 
@@ -113,6 +113,6 @@ Gaivoronsky 氏の70/30は、実はこの帳簿づけを明示的にやった姿
 
 ## 出典
 
-- Csaba Okrona「[The Work Moved: What the AI Coding Debate Actually Agrees On](https://leadership.garden/ai-the-work-moved/)」Leadership Garden（公開日の記載なし。2026年8月16日閲覧）
+- Csaba Okrona「[The Work Moved: What the AI Coding Debate Actually Agrees On](https://leadership.garden/ai-the-work-moved/)」Leadership Garden（2026年2月17日公開。2026年8月16日閲覧）
 - エッセイ内で言及される主な一次情報：Faros AI / Google DORA レポート、Atlassian 2025年調査、METR の統制実験、Stack Overflow 2025年調査、IDC 2024年調査
 - 言及される論者：Cory Doctorow（逆ケンタウロス）、Armin Ronacher（agent psychosis / slop loop）、Addy Osmani（80%問題・理解負債）、Bicameral AI、Dmytro Gaivoronsky（Gas Town）、Jake Quist（RingBuffer/CRM）

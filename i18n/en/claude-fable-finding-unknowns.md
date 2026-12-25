@@ -9,7 +9,7 @@ published_at: "2026-07-25"
 
 I'm working through [A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns) (July 6, 2026) by Thariq Shihipar of Anthropic. The idea is that **"when you hand work to an AI agent, quality is determined not by the model's capability but by how many unknowns you have (things you haven't figured out yet)."** I'll lay out that idea and its concrete practices.
 
-The original is a short essay, about a five-minute read, but what it contains works well as a set of prompts you can use starting tomorrow. Here I unpack its claims and organize them in a form you can drop into a real workflow.
+The original is a short essay, about a two-minute read according to the page, but what it contains works well as a set of prompts you can use starting tomorrow. Here I unpack its claims and organize them in a form you can drop into a real workflow.
 
 ---
 
@@ -18,7 +18,7 @@ The original is a short essay, about a five-minute read, but what it contains wo
 The original opens with this metaphor.
 
 > **Map** = what you give Claude. Prompts, Skills, context.
-> **Territory** = where the work actually happens. The codebase, the real world, the real constraints.
+> The **territory** is where the work needs to happen, the codebase, the real world, its actual constraints.
 
 ![A hole in the workbench in the territory is missing from the map in your hand](/images/claude-fable-finding-unknowns/en/01-map-territory.webp)
 
@@ -26,7 +26,7 @@ It then defines **the gap between the map and the territory as "unknowns."**
 
 This is the core of the article. When Claude runs into an unknown, it has no choice but to **make a decision by guessing**: "they probably want this." And:
 
-> The more work you hand over, the more unknowns Claude runs into.
+> The more work being done, the more unknowns Claude might run into.
 
 In other words, "handing a big job to the AI" means "increasing the number of times the AI has to guess."
 
@@ -34,7 +34,7 @@ In other words, "handing a big job to the AI" means "increasing the number of ti
 
 The author writes:
 
-> I feel that Claude Fable is **the first model where the quality of your work is bottlenecked by your ability to make your unknowns clear**.
+> Claude Fable is **the first model where I find the quality of the work is bottlenecked by my ability to clarify its unknowns**.
 
 Put differently, the claim is that this kind of shift is underway:
 
@@ -46,7 +46,7 @@ Put differently, the claim is that this kind of shift is underway:
 
 And an important caveat:
 
-> **Simply planning up front is not enough.** Unknowns can turn up deep inside the implementation, and sometimes they make you realize "this should have been solved a different way in the first place."
+> Importantly, **just planning ahead isn’t always enough**. You can find unknowns deep in implementation, or your unknowns may point you to the fact that you should actually be solving the problem in a different way altogether.
 
 So the author treats discovering unknowns as **an iterative process repeated before, during, and after implementation**.
 
@@ -77,11 +77,11 @@ They are things that are "obvious once someone says them, but you'd never put th
 
 The author says that when they look at the prompts of Boris Cherny, who built Claude Code, and Jarred Sumner of Bun,
 
-> **It's obvious they have a detailed grasp of what they want.** They are deeply in sync with both the codebase and the model's behavior.
+> **it is obvious to me that they know what they want in-detail.** They are deeply in-sync with both the codebase and the model behaviors.
 
 and then goes on:
 
-> **But even they assume unknowns exist.** In many ways, reducing unknowns and preparing for unknowns is the "skill" of agentic coding. Luckily, it's a **skill you can get better at by working with Claude**.
+> **But they also assume unknowns.** In many ways, reducing and planning for your unknowns is the skill of agentic coding. But luckily, this is **a skill you can improve at, by working with Claude**.
 
 The key point is that "being bad at giving instructions" is treated not as a matter of talent but as a skill that practice can improve. The sections that follow are the concrete techniques for that.
 
@@ -89,7 +89,7 @@ The key point is that "being bad at giving instructions" is treated not as a mat
 
 ## 3. Pre-implementation
 
-The practical part starts here. The original gives four techniques.
+The practical part starts here. The original gives five techniques for the pre-implementation stage. The first is the blind spot pass (having Claude surface the things you have not noticed). Below I go through the other four in turn.
 
 ### 3-1. Brainstorm and prototype
 
@@ -99,7 +99,7 @@ For areas where "you can only define the criteria once you see it," the author h
 
 Why move this earlier? The reason is stated clearly.
 
-> **Identifying and articulating unknown knowns at the prototyping stage is extremely valuable. Finding them during implementation is (comparatively) expensive.** A small change to a feature or spec can cause a dramatically different implementation in code, and it's harder for an agent to unwind earlier changes.
+> **It’s extremely valuable to identify and verbalize unknown knowns early during prototyping, because finding them out during implementation can be (relatively) expensive.** Small changes in a feature or spec can cause drastically different implementations in code, and it can be more difficult for your agent to revert previous changes.
 
 For example, if you "just want to see how it looks when a button is added to the frame," there's no need to wire up backend routes or add front-end state management.
 
@@ -134,11 +134,11 @@ The point is the "**make them choose**" format. Instead of making you put it int
 
 This is for when you can't explain something in detail, or it would take too long.
 
-> Diagrams, documents, and images can be included, but **the best reference is source code**.
+> While you can include diagrams, documentation or pictures, **the absolute best reference is source code**.
 
 The author writes:
 
-> If there's a library that implements some behavior in a particular way, or a design component you like, **just point Fable at that folder and tell it what to look at. It doesn't matter if it's written in a different language.** Compared with screenshots and the like, you can give Claude far richer detail about markup and structure.
+> If you have a library that implements something in a certain way or a design component you really like, **just point Fable at the folder and tell it what to look for, even if it’s in a different language.** This provides Claude much richer detail around the markup and structure, compared to for example a screenshot.
 
 **Prompt example (from the original)**
 
@@ -158,7 +158,7 @@ API client.
 
 Even after plenty of brainstorming, unknowns remain. So the author **has Claude interview them**.
 
-> When you ask Claude to interview you, give it the context of the problem to guide its questions.
+> When asking Claude to interview you, try and give it context about your problem to guide its questions.
 
 **Prompt example (from the original)**
 
@@ -177,7 +177,7 @@ This short prompt contains two important touches.
 
 Once you think you can implement, have Claude write an implementation plan for review. There's a trick here, too.
 
-> Have the plan focus on **the parts most likely to change**: the data model, type interfaces, UX flows, and so on. This lets Claude surface "the things I might actually need to change."
+> The plan focuses on **the parts that might be most likely to change** such as data models, type interfaces, or UX flows. This allows Claude to surface things I might actually need to alter.
 
 **Prompt example (from the original)**
 
@@ -200,13 +200,13 @@ The instruction "you can bury the mechanical refactoring at the bottom, I trust 
 
 Once satisfied with the plan, the author **starts a new session and passes the artifacts in the prompt**.
 
-> This gives Claude a **fresh context window** while keeping everything gathered during planning at hand.
+> This gives Claude a **fresh context window** but with all of the information it compiled from your planning.
 
 For example, you hand over the spec file and the prototype and have it implement. The idea is to carry over only the conclusions, without bringing in the noise of trial and error from the planning stage.
 
 ### 4-2. Have it write implementation-notes.md
 
-> **No matter how much you plan, unknown unknowns are always lurking.** While working, the agent may realize it has to take a different approach because of an edge case it found in the code.
+> But the truth is that **no matter how much planning you do, there are always unknown unknowns lurking.** The agent may find during its work that it needs to take a different tack due to an edge case it found in the code.
 
 So the author gives Claude Code a temporary `implementation-notes.md` (or `.html`) and **has it record the decisions it makes**. The purpose is "so the next attempt can learn from them."
 
@@ -237,7 +237,7 @@ It's a design that sits between "it checks with me every time" and "it quietly p
 
 After a long session, Claude may have accomplished far more than you thought.
 
-> Reading the code diff gives you only a light understanding, **because much of the behavior depends on existing code paths**.
+> Reading the code diffs can only give me a light understanding of what happened, **since much of the behavior will depend on existing code paths**.
 
 So the author gives Claude enough context and **has it quiz them on the change**.
 
@@ -260,7 +260,7 @@ It flips "review the code the AI wrote" into "**the AI tests your understanding*
 
 ### 5-2. Pitches and explainer materials
 
-> One of the most important parts of shipping anything is **getting buy-in and approval**.
+> One of the most important parts of shipping something is **getting buy-in and approvals**.
 
 Including a pitch or explainer artifact in the final document, it says, helps in two ways.
 
@@ -284,11 +284,11 @@ This, too, is consistent as an extension of the unknowns frame. **The reviewer h
 
 The original closes like this.
 
-> The better the models get, **the more you can achieve when you take the right approach**. When a long-running task comes back with the wrong result, you probably should have spent more time defining the unknowns, or built an implementation plan that lets you and Claude proceed while adapting to the unknowns.
+> The better models get, **the more you can achieve with the right approach**. When a long-horizon task comes back wrong, it's likely you need to spend more time defining your unknowns or creating an implementation plan that allows for you and Claude to adapt through them.
 
 And this is my favorite line in the article.
 
-> **Every explainer, brainstorm, interview, prototype, and reference is a cheap way to "learn what you didn't know before fixing it gets expensive."**
+> **Every explainer, brainstorm, interview, prototype, and reference is a cheap way to find out what you didn't know before it gets expensive to fix.**
 >
 > So start your next project by asking Claude to help you find your unknowns.
 
@@ -338,7 +338,7 @@ Even just adding one line before you ask for an implementation, **"ask me about 
 ## References
 
 - Original: [A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns) — Thariq Shihipar (Anthropic), July 6, 2026
-- Related: [Building verification loops in Claude Code with skills](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) — July 21, 2026
+- Related: [Building verification loops in Claude Code with skills](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) — July 22, 2026
 - [Claude Code docs](https://code.claude.com/docs/en/overview)
 
 Note: the prompt examples in this article are my renderings of the English prompts in the original post. If you want to check the nuance, please see the original.

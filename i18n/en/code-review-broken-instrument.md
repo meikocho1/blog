@@ -30,7 +30,7 @@ A disclosure up front. What I was able to read in full was the GitHub Blog post,
 
 ### The production gain is real
 
-First, the numbers that favor AI. In Faros AI's telemetry, task throughput per developer is up about 34%. The share of AI-generated code accepted without edits rose from 20% to 60% in one year. On the CircleCI side, overall throughput is up 59% year over year.
+First, the numbers that favor AI. In Faros AI's telemetry, task throughput per developer is up about 34%. The acceptance rate of AI-generated code rose from 20% to 60%. On the CircleCI side, overall throughput is up 59% year over year.
 
 80% of the teams in this dataset are already past the point where a majority of people use AI tools weekly. This is no longer a story about early adopters.
 
@@ -38,14 +38,14 @@ First, the numbers that favor AI. In Faros AI's telemetry, task throughput per d
 
 The same Faros report lists these columns side by side.
 
-- Median time spent on code review: up 441.5%
+- Median time in review: up 441.5% (average time spent in code review: up 199.6%)
 - Median time to first review: up 156.6%
 - Bugs per developer: up 54%
 - Production incidents ÷ PRs: up 242.7%
-- Code churn (share rewritten within two weeks of being written): up 861%
+- Code churn (ratio of lines deleted to lines added in code merged in a quarter): up 861%
 - PRs merged without review: up about 31%
 
-The report adds a note on the last item. No team had changed its review policy. It happened because reviewers could no longer keep up with what was arriving.
+The report adds a note on the last item. Faros doesn't believe it reflects a deliberate decision to bypass oversight. The more likely explanation, it says, is that reviewers can't keep up with what is arriving.
 
 CircleCI's breakdown points the same way. Feature-branch throughput rose 15% at the median, while main-branch throughput fell about 7% and the main-branch success rate dropped to 70.8%. More is entering the pipeline, and a smaller share is reaching production safely.
 
@@ -53,8 +53,8 @@ CircleCI's breakdown points the same way. Feature-branch throughput rose 15% at 
 
 The GitHub Blog post opens like this, from its first sentence.
 
-> You've probably approved one without realizing it. The tests passed. The code was clean. You merged it.
-> But it was agent-generated, and **how easy it was to approve is the problem**.
+> You’ve probably already approved one without realizing it. The tests passed. The code was clean. You merged it.
+> But it was agent-generated—and **that ease of approval is exactly the problem**.
 
 The post cites a January 2026 study, "More Code, Less Reuse," which found that agent-generated code carries more redundancy and technical debt per change than human-written code. Even so, human reviewers pass it more readily.
 
@@ -100,7 +100,7 @@ Let me be explicit that this part is my speculation. Codacy's article reads the 
 
 ### So "spend more time" doesn't fix it
 
-Of everything in the Faros numbers, the combination I weigh most heavily is 441.5% and 861%. Median review time is 4.4 times higher, and code churn is still 8.6 times higher, with the production incident/PR ratio at 3.4 times.
+Of everything in the Faros numbers, the combination I weigh most heavily is 441.5% and 861%. Median time in review is about 5.4 times what it was, and code churn is still about 9.6 times, with the production incident/PR ratio at 3.4 times.
 
 More time spent, and getting worse.
 
@@ -152,7 +152,7 @@ One is to make verification real and cheap. Tests that fail on the pre-change co
 
 The other is to keep the ritual and admit you're signing off on unverified code and shipping it.
 
-Many teams are doing the second while believing they're doing the first. Faros's "PRs merged without review up about 31%, though no team changed its policy" is, as I read it, the sound of that ritual collapsing without anyone having decided it. Because it was never set as policy, the collapse doesn't show up in any record either.
+Many teams are doing the second while believing they're doing the first. Faros's "PRs merged without review up about 31%, though probably not by deliberate decision" is, as I read it, the sound of that ritual collapsing without anyone having decided it. Because it was never set as policy, the collapse doesn't show up in any record either.
 
 ### If I'm wrong
 
@@ -160,7 +160,7 @@ Here is how this interpretation could fall apart.
 
 The biggest is **PR size**. AI-assisted PRs are about 2.5 times larger. With a diff 2.5 times larger, review time, time until pickup, and the number of issues detected all go up no matter who wrote it. If most of the inflation in review time disappears once you normalize for size, my "the instrument broke" story loses its main support, leaving the boring and correct explanation: "diffs just got bigger." As far as I've seen, none of the reports does this normalization.
 
-The volume of defects itself isn't actually stable either. Longnecker writes about this carefully: CodeRabbit's "AI co-authored PRs average 10.83 issues versus 6.45 for human-only" (about 1.7x) comes from a vendor report, with no normalization for PR size, language mix, or how the cohorts were built. He still believed the direction because a peer-reviewed study by Cotroneo, Improta, Liguori and others (a matched sample of over 500,000) found a similar direction with different data and a different detector. Even within that study, though, AI code is structurally simpler than human implementations, and which cohort has more defects flips depending on the model.
+The volume of defects itself isn't actually stable either. Longnecker writes about this carefully: CodeRabbit's "AI co-authored PRs average 10.83 issues versus 6.45 for human-only" (about 1.7x) comes from a vendor report, with no normalization for PR size, language mix, or how the cohorts were built. He still believed the direction because a peer-reviewed study by Cotroneo, Improta, Liguori and others (a matched sample of over 500,000) found a similar direction with different data and a different detector. Even within that study, though, AI code is structurally simpler than human implementations, and which cohort has more defects flips depending on the language.
 
 Here is what I took from Longnecker's point. A team that reads "1.7x" as "AI is the problem, restrict it" loses the speed it is actually gaining upstream. The breakdown by category (security, null/error handling, business logic) changes behavior more than the raw count does. My argument is the same. This isn't an argument for using less AI. It's an argument for changing how we inspect.
 
@@ -172,7 +172,7 @@ And nearly all the central data this time is telemetry from companies that sell 
 
 ## Summary
 
-If you take away only one thing, take this: **if you pay 4.4 times the review time and churn still goes up 8.6 times, what you're short on isn't time.** Every countermeasure that increases how much gets read (adding reviewers, having AI pre-screen, lengthening the checklist) is the same act of reading the same instrument more earnestly.
+If you take away only one thing, take this: **if time in review goes to 5.4 times and churn still goes to 9.6 times, what you're short on isn't time.** Every countermeasure that increases how much gets read (adding reviewers, having AI pre-screen, lengthening the checklist) is the same act of reading the same instrument more earnestly.
 
 If you pick one thing to do next, I think the cheapest place to start is requiring a "test that fails without this change" on every PR where AI was involved. It needs no tooling and no process change, and it's the only requirement that hits hallucinated correctness head-on.
 

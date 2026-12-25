@@ -39,7 +39,7 @@ The notice says "we rotated our keys," but nowhere does it say how the attacker 
 
 ## 2.1.313 was a version that didn't exist anywhere
 
-This part I counted myself. On the extension's version number, Anthropic's documentation says this.
+This part I counted myself. On the extension's version number, Anthropic's documentation (the October 23, 2026 copy on the Wayback Machine) says this.
 
 > The extension's version number is the Claude Code version it bundles.
 
@@ -134,7 +134,7 @@ I don't think Anthropic's account is wrong. That Anthropic neither built nor pub
 
 So what were Cursor users looking at when they decided it was "official"? On HN, someone wrote that they had assumed the "Made by Anthropic" label in Cursor's store meant Anthropic had signed it. I haven't seen Cursor's screen, so I don't know what label the tampered build displayed. But the extension ID was `Anthropic.claude-code`, the same as the real one, and 2.1.312 even matched a real version number. That makes the advice "install from the official source" hard for Cursor users to follow, because you can't tell from the ID and the number which one is official.
 
-On the other hand, 2.1.313 may have been distinguishable. As the table above shows, the documentation says **the extension's version number is the same as the bundled CLI's version number**. So if you had been cross-checking, "when an extension update arrives, see whether that version exists on npm too," 2.1.313 would have been caught as a version that doesn't exist on npm. 2.1.312 wouldn't be caught, because its number is the same as the real one.
+On the other hand, 2.1.313 may have been distinguishable. As the table above shows, the documentation as of October 23 says **the extension's version number is the same as the bundled CLI's version number**. So if you had been cross-checking, "when an extension update arrives, see whether that version exists on npm too," 2.1.313 would have been caught as a version that doesn't exist on npm. 2.1.312 wouldn't be caught, because its number is the same as the real one.
 
 The extension's ID and number had ended up standing in for a signature. I think that's the center of this incident's structure. In early HN comments many said "Open VSX was compromised," but that was later corrected. The tampered build was placed in Cursor's marketplace (Open VSX never had 2.1.313 at all), and how that marketplace connects to Open VSX was a point where opinions split on HN (some said it's a proxy in front of Open VSX, others said they weren't sure). Where to put signature verification is a question that comes after we understand how that distribution path is built.
 

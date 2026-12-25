@@ -295,7 +295,7 @@ README 的表不好查，我认为与其说是因为它是英文，不如说是�
 
 我支持这种做法。「光是装上什么都不会变」，等于承诺36个技能不会自己插进来。相应地，地图要由用户自己拿着。
 
-最后是上一篇文章的后续。唯一可能凭用户的话就被加载的命令 `/setup-pstack`，在 Claude Code 里会写 `~/.claude/rules/pstack-models.md`。按对应表的说法，Claude Code 会把这个目录里的 `.md` 加载到每一个新会话。我的环境里有这个文件，里面有 `feature, refactoring: opus xhigh` 这一行。而我自己的规则是「想把 Opus 调到 high 以上时，在用 xhigh 之前先试 Fable 5.2 的 high」。12月1日的文章里我写过，把 pstack 整个装进来，这两种方针就会并排出现在同一个环境里。现在正是这样，帮忙写这篇文章的那个会话里，两边都被加载了。这两条现在仍然并排放着。
+最后是上一篇文章的后续。唯一可能凭用户的话就被加载的命令 `/setup-pstack`，在 Claude Code 里会写 `~/.claude/rules/pstack-models.md`。按对应表的说法，Claude Code 会把这个目录里的 `.md` 加载到每一个新会话。我的环境里有这个文件，里面有 `feature, refactoring: opus xhigh` 这一行。而我自己的规则是「想把 Opus 调到 high 以上时，在用 xhigh 之前先试 Fable 5.2 的 high」。12月1日的文章里我写过，把 pstack 整个装进来，这两种方针就会并排出现在同一个环境里。现在正是这样，帮忙写这篇文章的那个会话里，两边都被加载了。我现在的规则里写明了「pstack 的角色是例外，按 `pstack-models.md` 的指定」，所以哪一个优先已经定下来了。
 
 ## 如果只带走一件事
 

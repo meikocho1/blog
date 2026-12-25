@@ -7,11 +7,11 @@ published_at: "2026-11-02"
 
 Here's the conclusion up front.
 
-> The design memo the DeepSeek Harness team posted on X about their Super-agent is most worth reading as a blueprint for "not letting the model decide whether to do the work itself or hand it off." The difference in their comparison experiment against a single session came from exactly that decision. On the other hand, the most eye-catching feature, reading a group chat and opening a PR without anyone calling it, stands on top of a security problem the authors themselves label "unresolved" in the last section. **I think that order is backwards.**
+> The design memo the DeepSeek Harness team posted on X about their Super-agent is most worth reading as a blueprint for "not letting the model decide whether to do the work itself or hand it off." The difference in their comparison experiment against a single session came from exactly that decision. On the other hand, the most eye-catching feature, reading a group chat and opening a PR without anyone calling it, stands on top of a security problem the authors themselves label "unresolved" in their open-problems section. **I think that order is backwards.**
 
 The original piece was published as an X Article on November 1, 2026 by [@DeepSeekHarness](https://x.com/deepseekharness/status/2116857257245987236). It opens with a note saying "the original is in Chinese, this is a machine translation" and "this is about design, not an introduction to existing features." The author is Yujia Qiao, and the ending also says that `dsh-superagent-prototype`, which implements part of the design, is "not an official DeepSeek product."
 
-A disclosure. All I read was the body text of the English translation. I couldn't get the figures (the architecture diagram and the experiment graphs), so I haven't seen them. Numbers that appear only in the graphs, such as the token volume on the single-session side, are outside the scope of this piece. I also haven't run the prototype.
+A disclosure. All I read was the body text of the English translation. I couldn't get the figures (the architecture diagram and the experiment graphs), so I haven't seen them. Numbers that appear only in the graphs are outside the scope of this piece. (At publication I wrote that the token volume on the single-session side was also only in the graphs, but it is in a table in the text. Corrected December 25, 2026.) I also haven't run the prototype.
 
 ---
 
@@ -43,7 +43,7 @@ The Super-agent's completion time was p50 12.4 minutes, p95 15.7 minutes. The co
 
 With the neutral prompt, the parent did everything itself, kept getting interrupted by new messages, and p95 came out at 29.5 minutes. The prompt that prioritizes delegation reads like this.
 
-> Prefer handing each piece of work to a subagent of its own, and do only small things yourself...
+> …Prefer handing each piece of work to a subagent of its own, and do only small things yourself...
 
 With this one, it delegated in 4 of 5 runs. In the remaining one, the model judged the work to be "small," did it itself, and that became the long tail. The prompt allows "do small things yourself," so the model didn't disobey the instruction. It was just left to decide what counts as small.
 
@@ -57,7 +57,7 @@ This is the part I nodded at most. In my own config I've written, as a principle
 
 Still, 7.1 compares the architecture as a whole (separating Router and Worker, subscription and pass-through, Worker isolation). It isn't an experiment that isolates "not giving it a means of execution." This data can't rank how much each piece contributes.
 
-What wasn't measured is also clear. Coding is a sleep-equivalent tool, so they didn't look at what splitting into Workers does to the quality of the output. On cost, the only numbers the text gives are for the comparison with and without pass-through (removing pass-through increases the Router's judgments by about 30%, and cache reads go from 23.2M to 31.8M tokens, about 37% more). How many times more it uses than a single session isn't in the text, and I couldn't see the graphs. Saying "they bought speed and stability with tokens" is a purchase with no price written on it.
+What wasn't measured is also clear. Coding is a sleep-equivalent tool, so they didn't look at what splitting into Workers does to the quality of the output. On cost, a table in the text gives cache reads per run. Super-agent uses 23.2M tokens. A single session uses 6.1M with a neutral prompt and 10.8M with a prompt that encourages delegation, so the ratio is about 3.8x and about 2.1x. (Removing pass-through increases the Router's judgments by about 30%, and cache reads rise to 31.8M, about 37% more.) If "they bought speed and stability with tokens," the price, measured in cache reads, is 2 to 4 times a single session.
 
 ## Router batching is not evidence of headroom
 
@@ -67,7 +67,7 @@ Let me do a little subtraction here. What follows is my own estimate, not in the
 
 Processing 40 judgments per minute at 1.6 seconds each takes 64 seconds of inference per minute. A minute is 60 seconds, so read literally, utilization is over 100%. Let me count another way. Processing 40 items in batches of 2.8 means about 14 requests per minute, and at 3.9 seconds each that's about 56 seconds. That's over 90% as well.
 
-The original says that even then the Router "did not reach its throughput limit." That doesn't match my estimate. The definition of "amortized inference time" (how they counted a judgment that spans several requests) or the rounding of "about 40" might explain it, but I couldn't tell from the text. At the very least, these aren't numbers that read as having headroom.
+The original does have a sentence saying the Router "did not reach its throughput limit." But that describes the run in 7.1 with pass-through removed, not the 40-per-minute test. (I mixed these up at publication.) Whether there was headroom at 40 per minute looks doubtful from my estimate. The definition of "amortized inference time" (how they counted a judgment that spans several requests) or the rounding of "about 40" might explain it, but I couldn't tell from the text. At the very least, these aren't numbers that read as having headroom.
 
 For one thing, batches get bigger because events piled up during the previous inference. A batch size of 2.8 also means events are being made to wait. It's true that the amortized time drops, but that's efficiency that comes from a queue forming, and the wait for each individual event is probably getting longer (the original didn't measure wait time). The original also says the ceiling is set by "the context length and the number of Triggers it can handle accurately in one turn," so it isn't contradicting itself. But you should read off the numbers that the "current scale" in "enough for the current team size" is just short of 40 per minute.
 
@@ -77,7 +77,7 @@ For one thing, batches get bigger because events piled up during the previous in
 
 The showpiece of the original is the example where the in-house Super-agent, in public group chats, finds a bug, tracks down the cause, and opens a PR without anyone @-mentioning it. The "quietly reproduce and fix" policy in section 3.4 points in the same direction.
 
-In the last section, 8.4, the authors write this.
+In 8.4, in the open-problems section, the authors write this.
 
 > If a server-side intrusion or a prompt injection compromises the Agent Loop, every endpoint device connected to it could be taken over.
 

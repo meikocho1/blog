@@ -43,7 +43,7 @@ Bot Mode 的文档里是这么写的。
 
 Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。飞出去的是 `hermes -p <name> chat -c "Agent Inbox" -q "..."`。
 
-也就是说，“六个 Bot 的团队”是**六个 profile 目录，加一个 sqlite 看板，再加架在上面的有脸面的 UI。** 文章说“bot mode / profiles / kanban 这三层把需要的部件凑齐了”，但 profiles 以前就有。8 月 16 日多出来的，是**变得看得见了。**
+也就是说，“六个 Bot 的团队”是**六个 profile 目录，加一个 sqlite 看板，再加架在上面的有脸面的 UI。** 文章说“bot mode / profiles / kanban 这三层把需要的部件凑齐了”，但 profiles 以前就有。8 月 16 日多出来的，是**变得看得见了**，以及 Bot 之间的通信。
 
 ![举起写着“Bot”的招牌，下面排着六个文件夹](/images/six-bots-are-six-profiles/zh/01-lift-the-sign.webp)
 
@@ -65,7 +65,7 @@ Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。
 | 一个反馈闭环 | 作者画的 performance → playbook 那条线 |
 | （看得见） | **Bot Mode** |
 
-四样都是作者的设计。Bot Mode 添上的只有第五行，可见性。kanban 是**搬运**交接的容器，但搬运什么，是由作者的字段定义决定的。
+四样都是作者的设计。在这张表里，Bot Mode 添上的只有第五行，可见性（表之外，它还添上了 Bot 之间的通信）。kanban 是**搬运**交接的容器，但搬运什么，是由作者的字段定义决定的。
 
 所以是可以移植的。只要能分开 profile 的机制，什么都行。Claude Code 的配置目录、分开的仓库、六个文件夹都可以。**角色契约的格式才是本体。**
 
@@ -81,7 +81,7 @@ Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。
 
 ## 文章没有提到的一个上限
 
-这是我读发布说明和文档时发现的。群聊有限制。
+群聊有限制。[MarkTechPost 的文章](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)说得很清楚，这里引用它。
 
 > Group chats open a shared room for **two to six bots**. Your message triggers up to **three serial rounds** of member turns.
 
@@ -130,4 +130,4 @@ Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。
 - [NousResearch/hermes-agent 发布 v0.20.3（v2026.8.16.2）](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.16.2)（2026 年 8 月 16 日）
 - Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)，MarkTechPost，2026 年 8 月 18 日
 
-我没有安装 Hermes，也没有运行六 Bot 架构。CLI 的等价命令、群聊的 2 到 6 个 Bot 与 3 轮上限、profile 的路径，都是官方文档和发布说明里的记述，并非我自己确认过的。580 万次曝光这个数字是作者自己报的，没有验证手段。
+我没有安装 Hermes，也没有运行六 Bot 架构。CLI 的等价命令、profile 的路径是官方文档和发布说明里的记述，群聊的 2 到 6 个 Bot 与 3 轮上限引自 MarkTechPost，都并非我自己确认过的。580 万次曝光这个数字是作者自己报的，没有验证手段。

@@ -34,7 +34,7 @@ Three things were dropped from the summary.
 
 **1. The control group is "no governance."** It isn't throttling. Just before this paragraph, the original goes out of its way to declare the basis of comparison: "the baseline that governs the demand for this post: no governance at all." In other words, it's a comparison of "do nothing vs. TokenOps," and a comparison experiment of "cut off hard vs. steer smartly" doesn't exist anywhere in this article.
 
-**2. The metric is within-cap success.** "The share of runs that finished inside the budget cap." Not whether the task succeeded. The 33% without governance (9 of 27) **didn't die as tasks; they exceeded the budget.** The original is precise everywhere, restating it twice: "finish under the cap" and "within-cap success." Translate it as "completion rate" and the meaning changes.
+**2. The metric is within-cap success.** "The share of runs that finished inside the budget cap." Not whether the task succeeded. The 33% without governance (9 of 27) are runs that **didn't "finish under the cap."** That doesn't mean the task failed, and the article gives no breakdown of those 9. The original is precise everywhere, restating it twice: "finish under the cap" and "within-cap success." Translate it as "completion rate" and the meaning changes.
 
 **3. N=27.** Scenarios from two repositories, browser-use and MetaGPT, combined for 27 trials. The average per run went from $0.068 to $0.014. It's a story of seven cents becoming 1.4 cents.
 
@@ -50,7 +50,7 @@ But from there you don't reach "the task completion rate went up." The original 
 
 > To be clear about the boundary: everything above governs cost. (...) It does not decide whether the spend was worth it. A cost cap halts on dollars; it cannot see whether the dollars bought a correct answer.
 
-It then cites MAST (Berkeley's research on multi-agent failures) and goes on to say that more than half of multi-agent failures are problems of specification and verification, and that a cost cap can't tell a correct answer from a wrong one. **A number from an article whose authors state outright that "quality wasn't measured" is circulating as evidence that "quality went up."** This was the most interesting part for me this time.
+It then cites MAST (Berkeley's research on multi-agent failures) and goes on to say that more than half of multi-agent failures are problems of specification and verification, and that a cost cap can't tell a correct answer from a wrong one. **A number from an article whose authors say up front that what they govern is cost is circulating as evidence that "quality went up."** This was the most interesting part for me this time.
 
 My read is that the distortion happens in a single step: the word "Completion" in the original's heading. The substance is within-cap success, but pull out just the heading and it looks like a completion rate. At the stage of putting it into a table, the column name becomes "completion rate," the control group gets swapped from "no governance" to "throttling," and a sentence that isn't in the original, "cutting off kills 33%," gets added. One round of summarizing, and an experiment nobody measured has been built.
 
@@ -97,7 +97,7 @@ This is about design order, and it fits in one line.
 
 > Steering runs first. A halt is the last resort because halting a legitimate run causes the outage you were trying to avoid.
 
-A cutoff causes by itself the outage you were trying to avoid. That's why it's last. And the decision to put no model at all in the enforcement path is clear too: because "we don't want the thing being governed to decide whether to stop itself." Here they bring in CaMeL (a technique that places a deterministic control layer outside the model as a defense against prompt injection) and say the threat is different but the design is the same. I thought that mapping was well done.
+A cutoff causes by itself the outage you were trying to avoid. That's why it's last. And the decision to put no model at all in the enforcement path, as of today, is clear too: because "we don't want the thing being governed to decide whether to stop itself." Here they bring in CaMeL (a technique that places a deterministic control layer outside the model as a defense against prompt injection) and say the threat is different but the design is the same. I thought that mapping was well done.
 
 ![Sumi turns a ship's helm with one hand while holding back a large red breaker with the palm of the other. A tag reading "last resort" hangs from the breaker](/images/tokenops-within-cap-not-completion/en/03-steer-first-halt-last.webp)
 

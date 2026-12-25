@@ -33,11 +33,11 @@ published_at: "2026-11-24"
 
 数据保留的页面里写了一个更直接的理由。
 
-> These models require 30-day data retention and are not available under ZDR unless expressly authorized by Anthropic.
+> Covered Models require 30-day data retention unless your organization qualifies to use them with zero data retention.
 >
-> （这些模型需要 30 天的数据保留，除非 Anthropic 明确许可，否则无法在 ZDR 下使用。）
+> （适用模型需要 30 天的数据保留，除非你的组织符合以零数据保留方式使用它们的资格。）
 
-“这些模型”是 Claude Fable 和 Mythos 的 5、5.1、5.2 这 6 个。签了 ZDR 合同的企业，没有 Anthropic 的个别许可，就不能直接使用最高档模型。此前的路径，是只对特定的 workspace 设置 30 天保留，或者使用 Anthropic 管理的存储。EFS 是把数据留在客户一侧使用的第三条路。
+引文是 2026 年 12 月 25 日复查时的措辞。发布时的写法是“除非 Anthropic 明确许可，否则无法在 ZDR 下使用”。“适用模型”是 Claude Fable 和 Mythos 的 5、5.1、5.2，再加上 Claude Opus 5.6，共 7 个（发布时是不含 Opus 5.6 的 6 个）。签了 ZDR 合同的企业，不符合这个资格，就不能直接使用最高档模型。此前的路径，是只对特定的 workspace 设置 30 天保留，或者使用 Anthropic 管理的存储。EFS 是把数据留在客户一侧使用的第三条路。
 
 ## 数据留在客户的 bucket 里
 

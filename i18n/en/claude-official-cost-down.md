@@ -27,9 +27,7 @@ The result: **cost −14.6%, accuracy +5.3%**.
 
 Cost going down is a given. You deleted useless instructions, so both input tokens and thinking tokens drop. What I couldn't explain was the accuracy, and the original gives a three-part breakdown.
 
-> - A retired thinking setting was left in, and **the API was rejecting every routing request**
-> - The refund rules contradicted each other, and **four refunds that should have been issued were not**
-> - A hand-written scratchpad instruction collided with the built-in thinking, and **in three tickets the tool call was written inside the reasoning and never executed**
+> The retired thinking setting made the API **reject every routing request outright**. The contradictory refund rules led Opus 5 to **withhold four refunds it owed while it asked the customer to confirm**. And the manual scratchpad collided with Opus 5's built-in thinking: **on three tickets it wrote the tool call inside its reasoning and never executed it**.
 
 None of the three is a performance problem. They were broken.
 
@@ -133,7 +131,7 @@ Also, this article originally said that "the tau2-bench retail reduction was wri
 
 This article fits neatly with three things I've read over the past few weeks.
 
-**First.** On September 4, pvncher wrote that "instructions are a depreciating liability; when you upgrade the model, clean out the old instructions" ([my article](https://meikocho1.github.io/blog/adding-a-skill-taxes-the-others)). That was one individual's observation. Four days later, the official side attached the numbers −14.6% / +5.3% and a mechanism, three kinds of breakage, to the same claim. The community's gut feeling came first and the vendor's measurement after.
+**First.** On September 4, pvncher wrote that a new model is a good opportunity to clean out old instructions ([my article](https://meikocho1.github.io/blog/adding-a-skill-taxes-the-others)). In my words, instructions are a depreciating liability. That was one individual's observation. Four days later, the official side attached the numbers −14.6% / +5.3% and a mechanism, three kinds of breakage, to the same claim. The community's gut feeling came first and the vendor's measurement after.
 
 **Second.** Uber had raised its cache TTL from 5 minutes to 1 hour as an internal default ([my article](https://meikocho1.github.io/blog/mcp-out-of-the-context-window)). Now that has come out as an official recommendation. And with a reason Uber hadn't written: "TTL is counted from the start of the request."
 

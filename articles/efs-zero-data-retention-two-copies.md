@@ -37,11 +37,11 @@ EFS は試していません。以下はドキュメントを読んだ範囲の�
 
 データ保持のページには、もっと直接的な理由が書いてありました。
 
-> These models require 30-day data retention and are not available under ZDR unless expressly authorized by Anthropic.
+> Covered Models require 30-day data retention unless your organization qualifies to use them with zero data retention.
 >
-> （これらのモデルは30日間のデータ保持を必要とし、Anthropic が明示的に認めない限り ZDR では使えない。）
+> （対象モデルは、組織がゼロデータ保持で使う資格を満たさない限り、30日間のデータ保持を必要とする。）
 
-「これらのモデル」は Claude Fable と Mythos の 5、5.1、5.2 の6つです。ZDR の契約の企業は、Anthropic の個別の許可がなければ、そのままでは最上位のモデルを使えない。これまでの道は、特定の workspace だけ30日保持にするか、Anthropic 管理のストレージで使うかでした。EFS は、データを顧客の側に置いたまま使う3つ目の道です。
+引用は2026年12月25日に見直した時点の文言です。公開時は「Anthropic が明示的に認めない限り ZDR では使えない」という書き方でした。「対象モデル」は Claude Fable と Mythos の 5、5.1、5.2 に、Claude Opus 5.6 を加えた7つです（公開時は Opus 5.6 を除く6つ）。ZDR の契約の企業は、この資格がなければ、そのままでは最上位のモデルを使えない。これまでの道は、特定の workspace だけ30日保持にするか、Anthropic 管理のストレージで使うかでした。EFS は、データを顧客の側に置いたまま使う3つ目の道です。
 
 ## データは顧客の bucket に残る
 

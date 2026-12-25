@@ -13,7 +13,7 @@ On Hacker News it passed 1,000 points and drew more than 600 comments. Among the
 
 Put that subtitle next to the account the PHP Foundation published, and parts of it don't line up. Here's the conclusion up front.
 
-> The root problem behind PHP2Shell was found in 2024, in the course of a human-run audit. What stalled was not discovery but a **decision**: which of several fixes to pick. What AI brought was proof that the bug could actually be used to take over a server, which made the decision impossible to keep putting off. What got paid off was less 40 years of code debt than two years of a judgment nobody could settle.
+> The October release fixed two critical vulnerabilities. For one of them, the out-of-memory (OOM) bug CVE-2026-109618, the first signs of the root problem were found in 2024, while a human was fixing audit findings (no concrete way to exploit it was found at the time). What stalled was not discovery but a **decision**: which of several fixes to pick. What AI brought was proof that the bug could actually be used to take over a server, which made the decision impossible to keep putting off. What got paid off was less 40 years of code debt than two years of a judgment nobody could settle.
 
 I'm not involved in PHP development. I'm lining up primary sources from the outside. I read the IEEE Spectrum piece (by Dina Genkina, November 2, 2026) and the PHP Foundation blog post (October 21, 2026) in full. I did not read the CVE technical details (the php.net announcement) or the technical write-ups by Calif and Wiz.
 

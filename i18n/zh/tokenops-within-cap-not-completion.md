@@ -34,7 +34,7 @@ published_at: "2026-08-24"
 
 **1. 对照组是“没有治理”。** 不是节流。原文在这一段之前，特意声明了比较的基准：“the baseline that governs the demand for this post: no governance at all”。也就是说，这是“什么都不做 vs TokenOps”的比较，而“硬性掐断 vs 聪明地调整方向”这种对比实验，在这篇文章里根本不存在。
 
-**2. 指标是 within-cap success。** 即“在预算上限之内跑完的 run 所占的比例”。不是任务有没有成功。没有治理时的那 33%（27 次中的 9 次），**不是任务死了，而是超了预算**。原文的措辞处处精确，换了两种说法：“finish under the cap”和“within-cap success”。翻译时如果写成“完成率”，意思就变了。
+**2. 指标是 within-cap success。** 即“在预算上限之内跑完的 run 所占的比例”。不是任务有没有成功。没有治理时的那 33%（27 次中的 9 次），是**没有做到“在上限内跑完”**的次数。这不等于任务失败，文章也没有给出这 9 次的明细。原文的措辞处处精确，换了两种说法：“finish under the cap”和“within-cap success”。翻译时如果写成“完成率”，意思就变了。
 
 **3. N=27。** browser-use 和 MetaGPT 两个仓库的场景加在一起，共 27 次试验。每个 run 的平均值是 $0.068 → $0.014。说的是 7 美分变成 1.4 美分的事。
 
@@ -50,7 +50,7 @@ published_at: "2026-08-24"
 
 > To be clear about the boundary: everything above governs cost. (...) It does not decide whether the spend was worth it. A cost cap halts on dollars; it cannot see whether the dollars bought a correct answer.
 
-接着它引用了 MAST（Berkeley 关于多智能体失败的研究），说多智能体失败有一半以上是规格和验证的问题，成本上限分不出正确答案和错误答案。**作者自己明说“没有衡量质量”的文章，其中的数字却被当作“质量提高了”的证据在流传。** 这是这次我觉得最有意思的地方。
+接着它引用了 MAST（Berkeley 关于多智能体失败的研究），说多智能体失败有一半以上是规格和验证的问题，成本上限分不出正确答案和错误答案。**作者自己说明治理的只是成本的文章，其中的数字却被当作“质量提高了”的证据在流传。** 这是这次我觉得最有意思的地方。
 
 在我看来，失真发生在一个步骤里：原文的小标题词 “Completion”。内容是 within-cap success，但只把标题抽出来，就像是 completion rate。到了做成表格的阶段，列名变成了“完成率”，对照组从 “no governance” 被换成了“节流”，还添上了一句原文里没有的“掐断的话有 33% 会死”。一次摘要，就造出了一个没人测过的实验。
 
@@ -97,7 +97,7 @@ calls per run = loop depth × fan-out breadth
 
 > Steering runs first. A halt is the last resort because halting a legitimate run causes the outage you were trying to avoid.
 
-掐断，会亲手造成自己本想避免的故障。所以放在最后。而且，执行（enforcement）路径上完全不放模型，这个决定也很明确。因为“不想让被治理的对象自己决定要不要停下自己”。这里他们引用了 CaMeL（作为提示词注入的对策，在模型外部放置一个确定性控制层的方法），说威胁不同，但设计是一样的。我觉得这个对应做得很漂亮。
+掐断，会亲手造成自己本想避免的故障。所以放在最后。而且，现阶段执行（enforcement）路径上完全不放模型，这个决定也很明确。因为“不想让被治理的对象自己决定要不要停下自己”。这里他们引用了 CaMeL（作为提示词注入的对策，在模型外部放置一个确定性控制层的方法），说威胁不同，但设计是一样的。我觉得这个对应做得很漂亮。
 
 ![小墨一只手转动船的舵轮，另一只手的手掌按住一个巨大的红色断路器。断路器上挂着写有“最后手段”的牌子](/images/tokenops-within-cap-not-completion/zh/03-steer-first-halt-last.webp)
 

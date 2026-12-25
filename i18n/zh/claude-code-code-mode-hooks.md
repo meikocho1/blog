@@ -23,7 +23,7 @@ Anthropic 面向开发者的官方账号（@claudedevs）在 2026 年 11 月 17 
 
 我读的是文档"Run tool calls from code with Code Mode"的正文。它链接的权限、permission modes、hooks 这几页，我没有读。
 
-我的立场也交代一下。我手头的 Claude Code 是 v2.1.326，满足文档对版本的要求（v2.1.323 及以上）。但我没有为这篇文章开启 Code Mode。下面是把文档和我自己的设置文件并排读的结果，实际行为我没有确认过。
+我的立场也交代一下。我手头的 Claude Code 是 v2.1.326，满足文档对版本的要求（v2.1.323 及以上）。但我没有为这篇文章开启 Code Mode。下面是把文档和我自己的设置文件并排读的结果，实际行为我没有确认过。另外，2026年12月25日复查时，文档里还写着：如果要在 Code Mode 下使用会 hook 工具调用的 mod，需要 v2.1.327 及以上。
 
 ## Code Mode 做什么
 
@@ -64,9 +64,11 @@ await edit(target, "maxAttempts: 3", "maxAttempts: 5");
 
 读的时候让我停下来的还有一处，是故障排查那一节。
 
-> **`the hook did not finish`**: your hook timed out on a call from code, or on any other tool call once Claude has run code in the session.
+> **`the hook did not finish`**: your hook timed out, or your agent hook ended without a decision.
 >
-> （「the hook did not finish」：hook 在来自代码的调用上超时了。或者，在会话里代码运行过一次之后，hook 在其他工具调用上超时了。）
+> （「the hook did not finish」：hook 超时了。或者，agent 类型的 hook 没有给出判定就结束了。）
+
+引文是2026年12月25日时的措辞。同一条目接着写道，Claude 运行过代码之后，代码之外的调用也可能出现这个错误。
 
 这种情况下，会按 PreToolUse 的 hook 没有返回判定来处理，调用被拒绝。即使没有设置 `onFailure` 也一样。
 
@@ -76,7 +78,7 @@ await edit(target, "maxAttempts: 3", "maxAttempts: 5");
 
 文档给的处方是延长超时，或者加上 `"onFailure": "continue"`。对只是更新显示的 hook，我认为后者合适。
 
-UserPromptSubmit 的 hook，据说在代码于后台运行时，也会对代码的输出起作用。我的环境里，有 `settings.json` 里的一个，以及插件装入的、用来补充上下文的 hook。其中是否有哪个会返回拦截的判定，我没有确认。
+UserPromptSubmit 的 hook，在本文发布时的文档里，被描述为代码于后台运行时也会对代码的输出起作用。现在的文档则写明，v2.1.328 及以上不再接收代码的输出。下面说的是我自己的环境，用的是更早的版本。我的环境里，有 `settings.json` 里的一个，以及插件装入的、用来补充上下文的 hook。其中是否有哪个会返回拦截的判定，我没有确认。
 
 ## 我的见解
 
@@ -90,7 +92,7 @@ Code Mode 的分类器看的是参数确定之前的代码。它看的是计划�
 
 ## 只带走一件事的话
 
-开启 Code Mode 之前，先数一数 `permissions` 里 `deny` 和 `ask` 的条数。如果是 0，那么想拦的东西能不能拦住，就只取决于一个看不到运行时确定的值的分类器。hook 的 `timeout` 放在那之后再看。
+开启 Code Mode 之前，先数一数 `permissions` 里 `deny` 和 `ask` 的条数。如果是 0，那么除了 hook 和少数任何模式都不会自动批准的操作之外，想拦的东西能不能拦住，就只取决于一个看不到运行时确定的值的分类器。hook 的 `timeout` 放在那之后再看。
 
 ![Sumi 蹲在文件柜前，拉开两个抽屉，抽屉上是蓝字“拒绝”和“确认”。两个抽屉都是空的，各写着一个红色的“0”。一支橙色箭头写着“只有这里”，指向远处小亭子（蓝字“分类器”）里的一只黑猫](/images/claude-code-code-mode-hooks/zh/03-empty-drawers.webp)
 

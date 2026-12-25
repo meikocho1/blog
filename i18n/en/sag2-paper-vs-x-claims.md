@@ -17,7 +17,9 @@ On the paper's tables, it is stronger than what it was compared against. But I t
 
 ## About this post
 
-I read the X article and the paper it is based on, "SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV" (Yuchao Wu, Zleap AI, [arXiv:2610.22588](https://arxiv.org/abs/2610.22588), October 15, 2026).
+I read the X article and the paper it is based on, "SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV" (Yuchao Wu, Zleap AI, [arXiv:2610.22588v1](https://arxiv.org/abs/2610.22588v1), version 1, October 15, 2026).
+
+**Added December 25, 2026:** Version 2 of the paper came out on November 10, 2026, and this article did not mention it when it was published. The quotes and numbers here are from version 1. In [version 2](https://arxiv.org/abs/2610.22588v2) the title ends "with BM25 and Decision Models," and the paper says that SAG2 stays above the first SAG with either of two open-weight decision models in place of JEV. The version 1 sentence quoted below, that the system "cannot be independently deployed entirely on premises," is not in version 2. In both versions the default decision model is an outside service whose weights are not released.
 
 Where I stand: I have run neither SAG2 nor the desktop SAG Wiki. The numbers below come from the paper's tables and text, except for 7,000x and 4.57 hours (numbers from the X article); the differences and per-question values are my own divisions of those. I measured nothing. I have not read the first SAG paper (Wu et al., 2026) or the EnterpriseRAG-Bench paper (Sun et al., 2026), both cited in the paper as comparison sources.
 
@@ -89,7 +91,7 @@ The X article is passionate and easy to read, but there are places where, set ag
 
 > Consequently, the present system cannot be independently deployed entirely on premises using publicly released model artifacts, even though its retrieval index is local.
 
-It goes on to say that the question and the candidate texts have to be sent to that service. If you handle documents that cannot leave the company, this is the first thing to check. The accuracy when swapped to a different judge model is not evaluated in the paper.
+It goes on to say that the question and the candidate texts have to be sent to that service. If you handle documents that cannot leave the company, this is the first thing to check. The accuracy when swapped to a different judge model is not evaluated in version 1 (version 2 does evaluate it; see the note at the top).
 
 ![From the serving hatch of a small house on the left (blue "Local index"), sumi hands an envelope of paper slips out through the wall (red "Leaves here"). An orange arrow labelled "Question + text" runs to a big machine on the right (blue "JEV")](/images/sag2-paper-vs-x-claims/en/03-judge-is-outside.webp)
 
@@ -134,4 +136,4 @@ The flip side is that SAG2's value rides on JEV's price and on its continued ava
 
 Before trying SAG2, confirm whether you can send questions and document fragments to an external judge API. If you can't, there is no point yet in reading the recall table.
 
-Sources: 袋鼠帝, "[RAG这次真死了！SAG2才是本地知识库的神，又快又准又便宜～](https://x.com/aikangarooking/status/2119717912546304048)" (X, November 9, 2026). Yuchao Wu, "[SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV](https://arxiv.org/abs/2610.22588)" (arXiv:2610.22588, October 15, 2026). The benchmark's reproduction code is at [Zleap-AI/SAG-Benchmark](https://github.com/Zleap-AI/SAG-Benchmark). I have not read the first SAG paper, the EnterpriseRAG-Bench paper, or the official JEV article. I have not run SAG Wiki.
+Sources: 袋鼠帝, "[RAG这次真死了！SAG2才是本地知识库的神，又快又准又便宜～](https://x.com/aikangarooking/status/2119717912546304048)" (X, November 9, 2026). Yuchao Wu, "[SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV](https://arxiv.org/abs/2610.22588v1)" (arXiv:2610.22588v1, October 15, 2026). The benchmark's reproduction code is at [Zleap-AI/SAG-Benchmark](https://github.com/Zleap-AI/SAG-Benchmark). I have not read the first SAG paper, the EnterpriseRAG-Bench paper, or the official JEV article. I have not run SAG Wiki.

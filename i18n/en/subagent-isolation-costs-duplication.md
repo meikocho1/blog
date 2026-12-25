@@ -56,10 +56,6 @@ And here the author stalls.
 > Measuring the effect is hard. The fact that they can't do real decompilation work already cuts their usefulness in half. The remaining question is how efficient they are at investigation.
 >
 > That's hard to measure too. But what we can measure instead is how much redundant data got pulled in because they don't share context.
->
-> (効果を測るのは難しい。実作業のデコンパイルができないという事実だけで、すでに有用性は半分になっている。残る問いは、調査においてどれだけ効率的か、だ。
->
-> これもまた測るのが難しい。だが代わりに測れるのは、コンテキストを共有しないせいでどれだけ冗長なデータを取り込んだか、である。)
 
 **"Efficiency can't be measured, so measure duplication."** I think how he takes this step is the most honest part of the article. For 47 subagent runs, he cross-checked every file read of 5kB or more, and the results:
 
@@ -71,8 +67,6 @@ And here the author stalls.
 That last line is the real discovery. The author says so too.
 
 > What matters is that the median time until a file is redundantly read by another subagent is 35 minutes. If the parent agent had done that investigation itself, the file would have stayed in its own context, and most of the redundant reads wouldn't have happened.
->
-> (重要なのは、あるファイルが別のサブエージェントに重複して読まれるまでの中位時間が35分だということだ。もし親エージェントが自分でその調査をしていたら、そのファイルは自分のコンテキストに残っていて、冗長な読み込みの大半は起きなかった。)
 
 And he cut them. Productivity after cutting:
 
@@ -84,8 +78,6 @@ And he cut them. Productivity after cutting:
 About 28% more. But the author himself notes that "using commit count as a productivity metric isn't necessarily accurate," and he closes his conclusion like this.
 
 > Whether subagents are useful, in this project or in general, is still hard for me to quantify. But I do have a feeling that (when lots of agents are launched in parallel) they can push token consumption up out of control, and that's reason enough to disable them.
->
-> (サブエージェントが有用かどうか、この項目の外側でも一般に、定量化するのは私にはまだ難しい。ただ、（大量のエージェントが並列で起動された場合に）制御不能にトークン消費を押し上げうるという感覚はあって、無効化する理由としてはそれで十分だ。)
 
 In other words, the original's claim isn't "subagents are inefficient." It's **"I couldn't measure efficiency. What I could measure was unpredictability, and that became the reason to cut them."** Summarize this as "54.7% duplication, so they're wasteful," and you've made a stronger claim than the original.
 
@@ -138,8 +130,6 @@ Opus breaks the build more. It breaks it, so it fixes it. It fixes it, so commit
 So he also swapped the model of the overseer (a separate agent that reviews every commit) and counted "flagged bugs" for each worker x overseer combination. Per hour, the Opus worker has fewer bugs. But Opus makes fewer commits to begin with. So converted **per commit**, the error rates of the two come out about the same. The difference showed up on the overseer side, and the conclusion is this.
 
 > What matters is the reviewer's model, not the worker's model.
->
-> (効くのはレビュアーのモデルであって、ワーカーのモデルではない。)
 
 (The numbers for this section are in the original's charts. They didn't make it into the body text, so see the original for the exact values.)
 
@@ -154,8 +144,6 @@ Even so, I take this result seriously because **it gives a reason to doubt desig
 The original's conclusion has this line.
 
 > Soft instructions don't work very well. Mechanical blockers are more effective for enforcing rules.
->
-> (ソフトな指示はあまり効かない。ルールを強制するには機械的なブロッカーのほうが効果的だ。)
 
 This is the payoff of a setup from Part 1. In Part 1 the author **said repeatedly**, "don't run tests locally, we have CI," and the agents didn't listen. Part 2's fixes are these.
 

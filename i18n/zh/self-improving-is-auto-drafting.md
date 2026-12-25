@@ -69,7 +69,7 @@ Warp 的规模扛得住这样的负担（开源仓库有数百名贡献者，有
 
 “要假定反馈是错的。”还有，“**要过滤谁的输入算数**”。
 
-再来另一行：
+再来另一行，它回答的是“如果无法用领域知识验证呢？”（"And if it isn't domain verifiable?"）这个问题：
 
 > Where you must use human feedback, restrict it to domain experts — don't open the floodgates.
 

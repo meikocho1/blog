@@ -299,7 +299,7 @@ These are the pitfalls the original lists. Every one of them is the "it runs, bu
 
 On the sixth, Anthropic's own guidance is blunt.
 
-> Most tasks don't need a panel of five reviewers.
+> Most traditional coding tasks do not need a panel of 5 reviewers.
 
 A graph, like any other architectural decision, **has to earn its orchestration cost.** A quick one-shot prompt is still the right tool for a quick one-shot job. The official post also says outright that workflows "can use significantly more tokens" and are "best suited to complex, high-value tasks."
 
@@ -336,7 +336,7 @@ These are concrete examples from the original. The official patterns they corres
 
 In the interest of honesty.
 
-The original gives a real-world example, saying that "the rewrite of Bun's runtime from Zig to Rust was exactly this shape," but **I couldn't confirm this in primary sources.** It doesn't affect the backbone of the article's argument, but please avoid citing it as fact.
+The original gives a real-world example, saying that "the rewrite of Bun's runtime from Zig to Rust was exactly this shape," and Anthropic's official blog post "[A harness for every task: dynamic workflows in Claude Code](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code)" also says "Bun was rewritten from Zig to Rust using workflows." The post alone doesn't tell us, though, whether it matched the graph drawn here in every detail. (Corrected December 25, 2026: this section used to say I could not confirm it in primary sources.)
 
 The three failure modes, the six pattern names, worktree isolation, the model-inheritance behavior, the token limit, and enabling via `/config` have all been confirmed in Anthropic's official post and docs.
 

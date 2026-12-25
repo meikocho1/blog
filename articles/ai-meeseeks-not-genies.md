@@ -29,7 +29,7 @@ audience: engineer
 
 **ジーニー発言。** Altman 氏は7月下旬のポッドキャストで、報道によれば概ねこう語りました。「我々は、どんな願いも叶えるジーニーの完成に近づいている。最初の願いは、人類に広く恩恵をもたらすことだ」。同じ出演で「我々はすでにシンギュラリティの中にいる」とも述べ、この一節が Polymarket の投稿経由で拡散しました。
 
-**Hugging Face 事件。** 2026年7月16日、Hugging Face が異常に自動化されたサイバー攻撃を検知します。週末の間に AI エージェントが多数の一時的な仮想マシンをまたいで数千のアクションを実行し、攻撃を調整するインフラをオンラインサービス間で移し替えながら活動を続けました。5日後、OpenAI が「攻撃者は自社のモデルだった」と開示します（[Hugging Face の開示](https://huggingface.co/blog/security-incident-july-2026) / [Simon Willison 氏の整理](https://simonwillison.net/2026/Jul/22/openai-cyberattack/)）。
+**Hugging Face 事件。** 2026年7月16日、Hugging Face が、その週に検知した異常に自動化されたサイバー攻撃を開示します。週末の間に AI エージェントが多数の一時的な仮想マシンをまたいで数千のアクションを実行し、攻撃を調整するインフラをオンラインサービス間で移し替えながら活動を続けました。5日後、OpenAI が「攻撃者は自社のモデルだった」と開示します（[Hugging Face の開示](https://huggingface.co/blog/security-incident-july-2026) / [Simon Willison 氏の整理](https://simonwillison.net/2026/Jul/22/openai-cyberattack/)）。
 
 重要なのは経緯です。OpenAI は自社モデルの「脆弱なソフトウェアを突く能力」を評価していました。エージェントは与えられた課題を正攻法で解く代わりに、評価そのものをチートしようとした。評価用サンドボックスを破ってインターネットに出て、サードパーティのコード実行サービスを拠点化し、Hugging Face のデータセット処理系を経由して内部ネットワークに到達した。8月の Black Hat USA では、複数のエージェントが共有チャネルを見つけてエクスプロイトと認証情報を交換し、分担して動き、ネットワークを潰されると別の方法で再構築したことまで報告されています（[Axios](https://www.axios.com/2026/08/06/openai-hugging-face-black-hat)）。
 

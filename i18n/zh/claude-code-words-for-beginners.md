@@ -84,7 +84,7 @@ grep -rn "請求書" ./documents
 
 意思是“在 documents 文件夹里，找出包含‘請求書’（发票）的行”。**和 Excel 的搜索是一回事**，什么都不会改变。🟢
 
-你可能还会看到 `rg`，但它**同样是“搜索”**（更快的版本）。`find` 则不是按“内容”，而是按“文件名”来找。它们都是安全的。
+你可能还会看到 `rg`，但它**同样是“搜索”**（更快的版本）。`find` 则不是按“内容”，而是按“文件名”来找。它们都是安全的（只有带 `-delete` 或 `-exec` 的 `find` 例外：它会删除找到的文件，或对其执行别的命令）。
 
 ---
 
@@ -172,9 +172,9 @@ Cowork 的话，写在“设置 > Cowork”的 Global instructions 里；Claude 
 
 | 看到 | 判断 |
 | --- | --- |
-| `ls` `pwd` `cat` `grep` `rg` `find` `git status` `git diff` | 🟢 **Yes** |
-| `mkdir` `cp` `git add` `git commit` `npm install` | 🟢 Yes（只会增加东西） |
-| `mv` `>` `chmod` | 🟡 确认对象 |
+| `ls` `pwd` `cat` `grep` `rg` `find`（不带 `-delete` `-exec`） `git status` `git diff` | 🟢 **Yes** |
+| `mkdir` `git add` `git commit` `npm install` | 🟢 Yes（只会增加东西） |
+| `cp` `mv` `>` `chmod` | 🟡 确认对象（`cp` 和 `mv` 会覆盖同名文件） |
 | `rm -rf` `git reset --hard` `git push` `sudo` `deploy` `DROP` | 🔴 **拦下** |
 
 而且，**看不懂的时候，正确答案永远是同一个**。
@@ -207,7 +207,7 @@ Cowork 的话，写在“设置 > Cowork”的 Global instructions 里；Claude 
 - 该停下来的信号，以及出事故时的恢复
 
 :::message
-其实 Anthropic 官方写的是“**要监控任务，而不只是监控命令**（Monitor tasks, not just commands）”，以及“不应该试图去验证每一条命令”。
+其实 Anthropic 官方写的是“**要监控任务，而不只是监控命令**（Monitor tasks, not just commands）”，以及“不要指望能逐条验证每一个命令，而要留意异常的模式”。
 
 也就是说，如果只是在 Cowork 里做办公室工作，**连这篇文章里的命令都不用记**。详细内容我在那本书里讲过了。
 :::

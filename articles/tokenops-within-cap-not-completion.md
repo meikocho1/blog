@@ -38,7 +38,7 @@ Microsoft の Tisha Chawla と Susheem Koul が作った **TokenOps** という�
 
 **1. 対照群は「ガバナンスなし」です。** スロットリングではありません。原文はこの段落の直前で、比較の基準をわざわざ宣言しています。「the baseline that governs the demand for this post: no governance at all」。つまり「何もしない vs TokenOps」の比較で、「硬く打ち切る vs 賢く舵を切る」の比較実験は、この記事の中には存在しません。
 
-**2. 指標は within-cap success です。** 「予算上限の内側で終わった run の割合」。タスクが成功したかどうかではありません。ガバナンスなしの33%（27回中9回）は、**タスクが死んだのではなく、予算を超えた**。原文の書き方はどこも正確で、"finish under the cap" と "within-cap success" と2回言い換えています。日本語に訳すときに「完了率」にしてしまうと意味が変わります。
+**2. 指標は within-cap success です。** 「予算上限の内側で終わった run の割合」。タスクが成功したかどうかではありません。ガバナンスなしの33%（27回中9回）は、**「上限内で完走」にならなかった**回です。タスクが失敗したという意味ではなく、残り9回の内訳は書かれていません。原文の書き方はどこも正確で、"finish under the cap" と "within-cap success" と2回言い換えています。日本語に訳すときに「完了率」にしてしまうと意味が変わります。
 
 **3. N=27 です。** browser-use と MetaGPT の2リポジトリのシナリオを合わせて27試行。1 run あたりの平均は $0.068 → $0.014。7セントが1.4セントになった話です。
 
@@ -54,7 +54,7 @@ Microsoft の Tisha Chawla と Susheem Koul が作った **TokenOps** という�
 
 > To be clear about the boundary: everything above governs cost. (中略) It does not decide whether the spend was worth it. A cost cap halts on dollars; it cannot see whether the dollars bought a correct answer.
 
-そして MAST（Berkeley のマルチエージェント失敗研究）を引いて、マルチエージェントの失敗の半分以上は仕様と検証の問題であり、コスト上限は正解と誤答を区別できない、と続けます。**「品質は測っていない」と本人たちが明言している記事の数字が、「品質が上がった」証拠として流通している**。ここが今回いちばん面白かったところです。
+そして MAST（Berkeley のマルチエージェント失敗研究）を引いて、マルチエージェントの失敗の半分以上は仕様と検証の問題であり、コスト上限は正解と誤答を区別できない、と続けます。**統治しているのはコストだけだと本人たちが断っている記事の数字が、「品質が上がった」証拠として流通している**。ここが今回いちばん面白かったところです。
 
 私の見立てでは、失真は1ステップで起きています。原文の "Completion" という見出し語です。中身は within-cap success なんですが、見出しだけ抜くと completion rate に見える。表に落とし込む段階で列名が「完了率」になり、対照群が「no governance」から「スロットリング」に差し替わって、「打ち切りだと33%が死ぬ」という原文にない一文が足される。1回の要約で、測っていない実験ができあがります。
 
@@ -101,7 +101,7 @@ calls per run = loop depth × fan-out breadth
 
 > Steering runs first. A halt is the last resort because halting a legitimate run causes the outage you were trying to avoid.
 
-打ち切りは、避けようとしていた障害を自分で起こす。だから最後。そして enforcement のパスにはモデルを一切置かない、という判断も明確です。「統治される対象に、自分を止めるかどうかを決めさせたくない」から。ここで CaMeL（プロンプトインジェクション対策として、モデルの外側に決定的な制御層を置く手法）を引いてきて、脅威は違うが設計は同じだと言っています。この対応づけは上手いと思いました。
+打ち切りは、避けようとしていた障害を自分で起こす。だから最後。そして 現時点では enforcement のパスにモデルを一切置かない、という判断も明確です。「統治される対象に、自分を止めるかどうかを決めさせたくない」から。ここで CaMeL（プロンプトインジェクション対策として、モデルの外側に決定的な制御層を置く手法）を引いてきて、脅威は違うが設計は同じだと言っています。この対応づけは上手いと思いました。
 
 ![すみが片手で船の舵を切りながら、もう片方の手のひらを大きな赤いブレーカーに向けて押しとどめている。ブレーカーには「最後の手段」と書かれた札が下がっている](/images/tokenops-within-cap-not-completion/03-steer-first-halt-last.png)
 

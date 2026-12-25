@@ -84,7 +84,7 @@ grep -rn "請求書" ./documents
 
 It means "look inside the documents folder for lines containing '請求書' (invoice)." **It's the same as Excel's search**, and nothing changes. 🟢
 
-You may also see `rg`, but it's **the same kind of "search"** (a faster version). `find` searches by file name rather than by contents. All of them are safe.
+You may also see `rg`, but it's **the same kind of "search"** (a faster version). `find` searches by file name rather than by contents. All of them are safe (the one exception is `find` with `-delete` or `-exec`, which deletes the files it finds or runs another command on them).
 
 ---
 
@@ -172,9 +172,9 @@ In Cowork, put it in Global instructions under "Settings > Cowork"; in Claude Co
 
 | When you see | Decision |
 | --- | --- |
-| `ls` `pwd` `cat` `grep` `rg` `find` `git status` `git diff` | 🟢 **Yes** |
-| `mkdir` `cp` `git add` `git commit` `npm install` | 🟢 Yes (things only get added) |
-| `mv` `>` `chmod` | 🟡 Check the target |
+| `ls` `pwd` `cat` `grep` `rg` `find` (without `-delete` or `-exec`) `git status` `git diff` | 🟢 **Yes** |
+| `mkdir` `git add` `git commit` `npm install` | 🟢 Yes (things only get added) |
+| `cp` `mv` `>` `chmod` | 🟡 Check the target (`cp` and `mv` overwrite a file with the same name) |
 | `rm -rf` `git reset --hard` `git push` `sudo` `deploy` `DROP` | 🔴 **Stop** |
 
 And **when you don't know, the right answer is always the same.**
@@ -207,7 +207,7 @@ This article is the minimum set. The follow-up depends on **which one you use.**
 - Signs that mean you should stop, and recovery when something goes wrong
 
 :::message
-In fact, Anthropic's official guidance says "**Monitor tasks, not just commands**" and that you "shouldn't try to verify every single command."
+In fact, Anthropic's official guidance says "**Monitor tasks, not just commands**" and that "you shouldn't expect to validate every individual command"; watch for unexpected patterns instead.
 
 In other words, if you're only doing office work in Cowork, **you don't even need to learn the commands in this article.** I covered the details in that book.
 :::

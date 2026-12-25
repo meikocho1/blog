@@ -17,7 +17,9 @@ published_at: "2026-11-18"
 
 ## 关于这篇文章
 
-我读的是 X 上的那篇文章，以及它所依据的论文《SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV》（Yuchao Wu，Zleap AI，[arXiv:2610.22588](https://arxiv.org/abs/2610.22588)，2026年10月15日）。
+我读的是 X 上的那篇文章，以及它所依据的论文《SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV》（Yuchao Wu，Zleap AI，[arXiv:2610.22588v1](https://arxiv.org/abs/2610.22588v1)，2026年10月15日的第1版）。
+
+**补充（2026年12月25日）：** 这篇论文在2026年11月10日出了第2版，本文发布时没有提到。本文的引文和数字都来自第1版。[第2版](https://arxiv.org/abs/2610.22588v2)的标题改成了“…with BM25 and Decision Models”，并写道，换成两个公开权重的判定模型中的任何一个，结果仍高于 SAG 第一版。下文引用的第1版那句“无法仅靠公开发布的模型完全私有化部署”，第2版里已经没有了。默认的判定模型是不公开权重的外部服务，这一点第2版也一样。
 
 先交代我的位置。我没有运行过 SAG2，也没有用过桌面版 SAG Wiki。下文的数字，除了 7,000 倍和 4.57 小时（X 文章里的数字）之外，都来自论文的表格和正文；差值和每题平均值是我据此算出来的。没有任何一个数字是我自己测的。论文中作为对比来源引用的 SAG 第一版论文（Wu et al., 2026）和 EnterpriseRAG-Bench 论文（Sun et al., 2026），我都没有读。
 
@@ -93,7 +95,7 @@ X 文章很有热情，读起来也顺，但和论文对照，有几处说过头
 >
 > （因此，尽管检索索引在本地，目前的系统仍无法仅靠公开发布的模型完全私有化部署。）
 
-论文接着写道，问题和候选文本也必须发送给该服务。如果你处理的是不能出公司的文档，这是第一个要确认的点。换成其他判定模型后精度如何，论文没有评估。
+论文接着写道，问题和候选文本也必须发送给该服务。如果你处理的是不能出公司的文档，这是第一个要确认的点。换成其他判定模型后精度如何，第1版没有评估（第2版做了评估，见开头的补充）。
 
 ![左边小房子的服务窗口里，小黑把装着纸片的信封递到墙外（红字“流出去”）。橙色箭头（橙字“问题和原文”）通向右边的大机器（蓝字“JEV”）](/images/sag2-paper-vs-x-claims/zh/03-judge-is-outside.webp)
 
@@ -142,4 +144,4 @@ X 文章很有热情，读起来也顺，但和论文对照，有几处说过头
 
 试用 SAG2 之前，先确认问题和文档片段能不能发给外部的判定 API。如果不能，召回率表格现在还没有读的意义。
 
-出处：袋鼠帝《[RAG这次真死了！SAG2才是本地知识库的神，又快又准又便宜～](https://x.com/aikangarooking/status/2119717912546304048)》（X，2026年11月9日）。Yuchao Wu《[SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV](https://arxiv.org/abs/2610.22588)》（arXiv:2610.22588，2026年10月15日）。基准测试的复现代码在 [Zleap-AI/SAG-Benchmark](https://github.com/Zleap-AI/SAG-Benchmark)。SAG 第一版论文、EnterpriseRAG-Bench 论文和 JEV 的官方文章我都没有读，也没有运行过 SAG Wiki。
+出处：袋鼠帝《[RAG这次真死了！SAG2才是本地知识库的神，又快又准又便宜～](https://x.com/aikangarooking/status/2119717912546304048)》（X，2026年11月9日）。Yuchao Wu《[SAG2: Embedding-Free Multi-Hop Retrieval with BM25 and JEV](https://arxiv.org/abs/2610.22588v1)》（arXiv:2610.22588v1，2026年10月15日）。基准测试的复现代码在 [Zleap-AI/SAG-Benchmark](https://github.com/Zleap-AI/SAG-Benchmark)。SAG 第一版论文、EnterpriseRAG-Bench 论文和 JEV 的官方文章我都没有读，也没有运行过 SAG Wiki。

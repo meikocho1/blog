@@ -9,7 +9,7 @@ published_at: "2026-07-25"
 
 我来读一读 Anthropic 的 Thariq Shihipar 写的 [A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns)（2026 年 7 月 6 日），并整理其中的观点：**“把工作交给 AI 智能体时，质量不取决于模型的性能，而取决于你自己的 unknowns（尚未弄清的事）有多少”**，以及落地的具体做法。
 
-原文是一篇五分钟左右就能读完的短文，但里面的内容，作为“明天就能用的提示词集”相当实用。这篇文章在把原文主张讲透的同时，整理成可以直接放进实际工作流的形式。
+原文是一篇两分钟左右（按页面标注）就能读完的短文，但里面的内容，作为“明天就能用的提示词集”相当实用。这篇文章在把原文主张讲透的同时，整理成可以直接放进实际工作流的形式。
 
 ---
 
@@ -89,7 +89,7 @@ published_at: "2026-07-25"
 
 ## 3. 实现之前（Pre-implementation）
 
-从这里开始是实践部分。原文列出了四种方法。
+从这里开始是实践部分。原文为实现前阶段列出了五种方法。第一种是 Blind spot pass（让 Claude 找出你自己没注意到的地方）。下面依次看其余四种。
 
 ### 3-1. 头脑风暴与原型
 
@@ -337,7 +337,7 @@ vendor/rate-limiter 里的那个 Rust crate，正好实现了我想要的退避�
 ## 参考
 
 - 原文：[A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns) — Thariq Shihipar (Anthropic)，2026 年 7 月 6 日
-- 相关文章：[Building verification loops in Claude Code with skills](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) — 2026 年 7 月 21 日
+- 相关文章：[Building verification loops in Claude Code with skills](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) — 2026 年 7 月 22 日
 - [Claude Code 文档](https://code.claude.com/docs/en/overview)
 
 注：本文中的提示词示例，是笔者根据原文所载的英文提示词翻译而来。想确认语气和细微差别的读者，请参阅原文。

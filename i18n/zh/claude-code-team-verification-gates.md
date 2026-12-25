@@ -93,7 +93,7 @@ verify 技能就是文章所说的"冒烟测试的 harness"（测试装置），
 
 在我的 Claude Code 里，允许哪些命令，是由 `~/.claude/settings.json` 里的 allow/deny 决定的。这是 Claude Code 本体强制执行的机制，不是靠叮嘱。另外，在我所在组织的管理员设置的指示里，有这样一句话："Claude 自身が権限設定（.claude/settings.json 等の allow/deny）を緩める変更をしない"（Claude 自身不得做放宽权限设置〔.claude/settings.json 等中的 allow/deny〕的改动）。
 
-问题出在这两者的关系上。allow/deny 是强制执行的，但写着它的文件本身，就在 Claude 能通过编辑文件改写的位置。拦着不让改写的，是管理员指示里的那一句话。放置的位置在管理员那一侧，守的方式却是叮嘱。
+问题出在这两者的关系上。allow/deny 是强制执行的，但写着它的文件本身，就在 Claude 能通过编辑文件改写的位置。拦着不让改写的有两样东西。一样是 Claude Code 自身的保护。根据[权限模式的文档](https://code.claude.com/docs/en/permission-modes)，对 `.claude` 这类受保护位置的写入，每种模式都有各自的规则，就连会自动批准编辑的 acceptEdits 也不会自动批准。另一样，是管理员指示里的那一句话。前者怎么起作用取决于选了哪种模式；后者虽然放在管理员那一侧，守的方式却是叮嘱。
 
 实际上，就在这一周里，我让 Claude 改写了 `~/.claude/settings.json` 里的模型设置。我拜托的只是改默认模型和 effort，没有碰权限。即便如此，allow/deny 就在同一个文件里，Claude 处在够得着它的位置。
 

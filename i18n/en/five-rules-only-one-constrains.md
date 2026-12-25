@@ -45,11 +45,11 @@ Here's one more observation that backs this asymmetry. **Every failure story in 
 
 Victor Hunt of Zingage:
 
-> "In the early days we gave Claude full autonomy and did the AI thing: we shipped plausible code fast. The problem was that it drifted in ways that looked right but veered away from our architecture. So... we wrote down every invariant. How to frame the problem. What must always be true. How to prove behavior instead of trusting a confident answer. **How this team thinks, 567 lines.**"
+> "Early on we gave Claude full autonomy and it did what AI does. It shipped plausible code fast. The problem was it drifted from our architecture in ways that looked right but weren't. So we…wrote down every invariant. How we frame problems. What has to be true no matter what. How to prove something works instead of trusting a confident answer. **567 lines of how this team thinks.**"
 
 Uriah Israel of Cainex:
 
-> "It wasn't this clean from the start. The first version overfit. It 'fixed' things by encoding individual cases, and instead of getting smarter it piled up patches."
+> "It didn't start this clean. Our first version overfitted. It would 'fix' things by encoding the specific case, and we were accumulating patches instead of getting smarter."
 
 Both are problems that came after "we got fast," and both are what was waiting at the end of carrying out Rules 1, 2, and 4. In terms of order, if you read the permissions first and put the constraint off, you'll end up rediscovering these two yourself.
 
@@ -59,7 +59,7 @@ Both are problems that came after "we got fast," and both are what was waiting a
 
 Cainex is a medical coding company (it reads patient charts and generates the code that determines hospital billing). This section is the densest in the text.
 
-> "In medical coding, a wrong code isn't a typo. It's a billing and compliance incident. That one fact shapes everything about how we build."
+> "In medical coding, a wrong code isn't a typo. It's a billing and compliance event. That one fact governs how we build."
 
 Their loop goes like this. The agent processes a batch → auditors review the output in an internal app (looking not only at the code but at **the model's reasoning, and commenting on both**) → Claude Code reads the original predictions and all the corrections and comments directly from the DB → each correction type is tagged, so it goes straight to the relevant guidance → **it identifies the part of the instructions that produced the mistake and revises it** → it makes the change against a versioned instruction set and retests on the failed records.
 

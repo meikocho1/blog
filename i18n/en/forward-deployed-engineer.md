@@ -34,16 +34,15 @@ At Palantir the title is **Forward Deployed Software Engineer (FDSE)**, and inte
 
 Palantir's job posting says this.
 
-> At Palantir, the FDSE role is not just a job title. **It is a blueprint. We pioneered this position.**
+> At Palantir, the Forward Deployed Software Engineer (FDSE) role isn’t just a job title: **it’s the blueprint. We pioneered this unique position** (...)
 
 ### Engagements start from "questions with no answer"
 
-The examples in the job posting show the nature of the work.
+The examples in the job posting show the nature of the work (two examples from the [current posting](https://jobs.lever.co/palantir/dab396d4-2f14-4796-aac0-0d82883dccf0), checked in December 2026).
 
 ```
-「なぜ顧客が離れているのか？」
-「マネーロンダリングをどう効率的に検知するか？」
-「電力網を最適化するために山火事リスクをどう予測・軽減するか？」
+"How do we predict and mitigate wildfire risks to optimize power grids?"
+"How can we analyze and adapt a global food supply chain to deliver life-saving aid on time?"
 ```
 
 You don't get a spec. **You get a question.** You handle high-level system design, prototyping, application development, even data integration, all yourself.
@@ -52,8 +51,8 @@ You don't get a spec. **You get a question.** You handle high-level system desig
 
 This is a fact worth pinning down. The Pragmatic Engineer quotes Palantir's own explanation.
 
-> Deltas (FDSEs) deploy our software platforms to customers. **Delta is part of Business Development**, and its mandate is to achieve technical outcomes for the customer.
-> (...) Success is measured by **impact on the customer's goals**.
+> Deltas (Forward Deployed Software Engineers) deploy our software platforms to customers. **Deltas are part of Business Development**, and their mandate is to achieve technical outcomes for our customers.
+> (...) They measure success in terms of **impact on the customer’s goal**.
 
 They belong to BD, not Engineering. And the yardstick isn't "did you build it" but "did the customer's metrics move."
 
@@ -71,7 +70,7 @@ In other words, the claim is that "not building from zero every time" is where t
 
 And this is the most important fact in this article.
 
-> Until around 2016, **Palantir had more FDEs than regular software engineers.** That year Palantir Foundry launched. After that, many FDEs went back to being software engineers and brought their field experience into building Foundry.
+> Up until circa 2016, **Palantir had more FDEs than it had “normal” software engineers.** That year, a product called Palantir Foundry was launched: an integrated data platform built for commercial and civil government sectors. From then on, more FDEs went back to working as software engineers, working on Foundry and bringing their experience from the field to that core product.
 
 There was a period when FDEs were the majority, and **once the product existed, the ratio flipped.**
 
@@ -216,7 +215,7 @@ These are the four shown on the original article's cover image. I've added my in
 - The Pragmatic Engineer: created at Palantir in the **early 2010s** and named "Delta"
 - Another explainer article: around **2006**, when Shyam Sankar is said to have made this model repeatable
 
-In the X replies there was also a reaction saying "I didn't know Palantir invented the FDE role in the early 2010s." **Please avoid asserting a year.** That Palantir was founded in 2003 and that FDEs were the majority for roughly its first ten years is consistent across multiple sources.
+In the X replies there was also a reaction saying "I didn't know Palantir invented the FDE role in the early 2010s." **Please avoid asserting a year.** The Pragmatic Engineer writes that until around 2016, Palantir had more FDEs than regular software engineers.
 
 ---
 

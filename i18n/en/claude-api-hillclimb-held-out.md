@@ -28,7 +28,7 @@ The first half covers eval design principles. It lists four conditions for a goo
 > 3. There is "passable" headroom at the frontier.
 > 4. Low run-to-run variance.
 
-Points 2 and 3 together are the practical part. If a stronger model doesn't score higher, the task is ambiguous or the grader is off. A task that fails on every run isn't hard; it's broken. The post says to use "would two experts reach the same verdict?" as the test.
+Points 2 and 3 together are the practical part. If a stronger model doesn't score higher, often the task is ambiguous or the grader is off. Failing on every run is a common tell that a task is broken rather than hard. The post says to use "would two experts reach the same verdict?" as the test.
 
 The "adversarial sampling" section also lands. If you collect only the cases today's model fails, the eval ends up measuring a fingerprint of that model's weaknesses. Include a hard case only if a human can say why it's hard.
 
@@ -94,7 +94,7 @@ With 1, 2, 4 or 5 runs each, the six percentages can't all be whole numbers at o
 
 If it is 3 runs each, the held-out set is 42 runs. The skill's rule of thumb, `1/sqrt(42)`, is about ±15 points. The gap between 90.5% and 78.6% is 11.9 points, which is smaller. Section 5 of `eval-audit.md` uses this formula as the "noise floor," that is, as a rough 95% CI half-width for a paired difference between two configurations. It is the skill's own yardstick for deciding "can I trust this difference?"
 
-This run aimed to cut cost while holding performance, so the conclusion worth drawing is "at about one-fifth the cost, held-out accuracy did not drop." That is a solid claim and worth plenty. But reading the post's last line as "accuracy rose by 12 points" is exactly the reading the skill's own guide would stop.
+The post says this run was done "with the goal of reducing cost and improving performance." At this sample size, though, the conclusion you can safely draw is "at about one-fifth the cost, held-out accuracy did not drop." That is a solid claim and worth plenty. But reading the last line of this example as "accuracy rose by 12 points" is exactly the reading the skill's own guide would stop.
 
 Figure 7 (the inbox-routing results page, captioned "schematic") looks even thinner under the same lens. Of 24 cases, 8 are test, run 3 times each for 24 runs. The adopted v1 scores 0.875 on test (21/24). v2, reverted as "train went up but test was flat," scores 0.833 (20/24). The decision to revert came down to a single run. It's a schematic, so blaming it as a real measurement misses the point, but it's worth remembering that this is the granularity of the screen readers will imitate.
 
@@ -146,7 +146,7 @@ The fix was to put a "the shape I remember → the current shape" mapping table 
 
 Adding more content doesn't fix this because what's missing isn't information. It's the strength to push back against the habit the model has memorized. When I previously read a paper that verified the "skills work" numbers, it made the point that fetching a skill and following it are separate steps. This example is the field version of that. It isn't enough for a skill to be written down; it has to be placed before the spot where the habit shows up, or it doesn't work.
 
-The other thing the sorting turned up was a way the eval side was broken. A task asked for code that catches one kind of error, but the grader demanded "a chain of at least three levels." The grader's instruction contradicted the documentation, and when they actually hit the API, the documentation was right. The label on the third segment of Figure 9 (80.1% → 87.9%) is "fixing graders, plus more skill edits." The post doesn't say how much of that segment's gain came from a better skill and how much from a more correct grader. (The guide says to re-grade every version after fixing a grader, so if they followed it, the curve should be connected on a single yardstick.)
+The other thing the sorting turned up was a way the eval side was broken. In one case, a task asked for code that catches one kind of error while its grader wanted a chain of at least three; Claude reworded the task. In another, a different grader's instructions contradicted the documentation, and testing the real API showed the documentation was right. The label on the third segment of Figure 9 (80.1% → 87.9%) is "fixing graders, plus more skill edits." The post doesn't say how much of that segment's gain came from a better skill and how much from a more correct grader. (The guide says to re-grade every version after fixing a grader, so if they followed it, the curve should be connected on a single yardstick.)
 
 I don't see this as a weakness. I think it's the real use of a hillclimb. Even if you run it as a tool for raising the score, the most useful output may turn out to be a report saying "this part of the eval is broken." A stalled score is the signal that tells you so.
 

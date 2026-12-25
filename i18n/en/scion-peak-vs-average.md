@@ -25,11 +25,11 @@ The body says "about 100GB for main's history alone, over 25GB for the compresse
 
 25,000,000 × 25GB = **625 PB**. That matches "over 600 PB."
 
-The performance chart (Figure 5) allowed an even more interesting cross-check. A CI checkout takes 31s with git and 3.5s with scn, and next to it is written "≈195,000 machine hours a day." To turn the 27.5-second difference into 195,000 hours a day takes **25,527,000** checkouts. That matches the body's "on the order of 25 million." **A number in a different section turned out to be recoverable from the annotation beside the figure.**
+The performance chart (Figure 6) allowed an even more interesting cross-check. A CI checkout takes 31s with git and 3.5s with scn, and next to it is written "≈195,000 machine hours a day." To turn the 27.5-second difference into 195,000 hours a day takes **25,527,000** checkouts. That matches the body's "on the order of 25 million." **A number in a different section turned out to be recoverable from the annotation beside the figure.**
 
 The same method also yields numbers that don't appear in the body. The compute-job checkout is "≈85,000 machine hours," so dividing by 153 seconds gives **2 million jobs a day**. The agent environment's "≈11,000 agent hours," divided by 30.3 minutes, gives **21,782 change requests a day**. The latter is consistent with the daily merge count (about 18,000, measured below).
 
-I also recomputed all 12 ratios in Figure 5.
+I also recomputed all 12 ratios in Figure 6.
 
 | Operation | git | scn | Article's ratio | My calculation |
 | --- | --- | --- | --- | --- |
@@ -57,20 +57,21 @@ Right below it is Figure 1. It's a bar chart of daily merges from January to Sep
 
 > **30,401** merged on Sep 9
 
-I converted the bar heights from pixels back to numbers (calibrated at two points: the zero position, and the top of the 30,401 bar that the callout names). Here are eight days in September.
+I converted the bar heights from pixels back to numbers (calibrated at two points: the zero position, and the top of the 30,401 bar that the callout names). Here are the nine days from September 1 to 9.
 
 | Day | Measured |
 | --- | --- |
-| 1 | 16,905 |
-| 2 | 16,183 |
-| 3 | 17,310 |
-| 4 | 10,663 |
-| 5 | 10,952 |
-| 6 | 15,836 |
-| 7 | 25,055 |
-| 8 (Sep 9) | **30,401** |
+| 1 | 15,836 |
+| 2 | 16,905 |
+| 3 | 16,183 |
+| 4 | 17,310 |
+| 5 | 10,663 |
+| 6 | 10,952 |
+| 7 | 15,836 |
+| 8 | 25,055 |
+| 9 | **30,401** |
 
-**Of eight days, exactly one exceeded 30,000.** The average is 17,913.
+**Of nine days, exactly one exceeded 30,000.** The average is 17,682.
 
 As a check, I also independently picked off the black 7-day average line. At the right end it reads **18,004**. That differs by only 0.3% from the most recent 7-day average I derived from the bars, 18,057, which confirms the calibration isn't off.
 
@@ -80,7 +81,7 @@ With that, here are the ratios computed two ways.
 
 | Comparison | Ratio |
 | --- | --- |
-| May average → September average (18,057) | **8.1x** |
+| May average → average of the latest 7 days in September (18,057) | **8.1x** |
 | May average → September peak (30,401) | **13.6x** |
 
 "More than tenfold" holds only in the bottom row. And the bottom row **compares an average to a maximum**.
@@ -99,7 +100,7 @@ I found a mismatch of the same shape in one more place.
 
 CI and research job checkouts got **two orders of magnitude faster**, meaning about 100x.
 
-Here are the corresponding rows in Figure 5.
+Here are the corresponding rows in Figure 6.
 
 | Row | git | scn | Ratio |
 | --- | --- | --- | --- |
@@ -116,13 +117,13 @@ What matters here is that **the mismatch points the same direction both times**.
 
 ## 12,257 changes by seven people, 49 per person per week
 
-Figure 4 yields one more. Cumulative changes to the Scion and Antique directories since January come to **12,257**.
+Figure 5 yields one more. Cumulative changes to the Scion and Antique directories since January come to **12,257**.
 
 The body says:
 
 > **A team of seven people** built both Scion and Antique … and fully migrated to them in five months.
 
-January 1 to September 9 is about 36 weeks. 12,257 ÷ 7 people ÷ 36 weeks = **49 per person per week**. Dividing by business days gives **10 per day**.
+Suppose all of these changes were made by those seven people, over the roughly 36 weeks from January 1 to September 9. 12,257 ÷ 7 people ÷ 36 weeks = **49 per person per week**. Dividing by business days gives **10 per day**. The article doesn't say whose changes they were, so treat this as a rough estimate.
 
 The same article says:
 
@@ -130,7 +131,7 @@ The same article says:
 
 They review every change request, but they look at intent rather than reading lines.
 
-These are independent statements, but **once you do the division, the latter becomes inevitable**. Nobody can read 10 changes a day line by line, in code they didn't even write themselves. "Not reading the lines" isn't a policy; it's a result back-calculated from speed. The article explains it as a policy, but seen from the numbers, there was no room for choice.
+These are independent statements, but **once you do the division, the latter makes sense**. If the assumption above holds, reading 10 changes a day line by line, in code you didn't even write yourself, is hard. The article explains "not reading the lines" as a policy; to me it looks like the alternative would have been difficult to choose at this speed.
 
 Incidentally, the acknowledgments list eight people: "Nick G. and the source control team: S.G., R.K., Dan C., Garrett H., Ben L., Colin M., Joe P." It doesn't say which of these eight the "seven" refers to. A difference of one person doesn't change the conclusion, so I left the calculation above at seven.
 
@@ -147,13 +148,13 @@ That said, what bothered me most isn't the architecture. **It's this.**
 
 > A proper merge queue, for example, doesn't make much sense at agent scale. … we've invested in post-merge and pre-deploy automated testing. This does mean that concurrent changes can conflict, but **Claude can typically fix these conflicts faster than humans can even identify them.**
 
-They dropped the merge queue (a global repository lock). Hundreds to thousands of changes land while tests are running, so "merge after passing tests" doesn't hold. So they check **after** merging. Conflicts happen, but Claude fixes them faster than humans notice.
+The part I elided with "…" says they haven't been able to effectively replicate the industry standard, a global repository lock on the merge queue, because hundreds or even thousands of changes can merge while tests are running. Instead they invested in automated testing **after merging and before deploying**. Conflicts happen, but Claude fixes them faster than humans notice.
 
-This is **the biggest workflow change** in the article. It gives up one guarantee. They stopped guaranteeing that "main is always in a state that passed tests."
+This is **the biggest workflow change** in the article. As I read it, it gives up one guarantee: that main, in its latest combination of changes, has always passed the tests.
 
-And **only this section has no numbers.** An article that measured 87 seconds down to 3.5, 195,000 machine hours, and 30,401 changes so thoroughly stops at "typically" and "faster than humans can even identify them" at the heaviest decision. How many conflicts happen per day, how many minutes they take to resolve, and how much broken state remained on main are not stated.
+And **this section has no measured numbers.** An article that measured 87 seconds down to 3.5, 195,000 machine hours, and 30,401 changes so thoroughly stops at "typically" and "faster than humans can even identify them" at the heaviest decision. How many conflicts happen per day, how many minutes they take to resolve, and how much broken state remained on main are not stated.
 
-I think it's not written because it's hard to measure. It really is hard. But **if another company were to copy something, it would be this.** Scion can't be copied (the article itself says so). What can be copied is the decision to "drop the merge queue," and that is the one thing handed over without numbers.
+I think it's not written because it's hard to measure. It really is hard. But **if another company were to copy something, it would be this.** Scion can't be copied (the article itself says so). What can be copied is the decision to give up on a global lock before merging and to check after merging, and that is handed over without numbers.
 
 One more point, on causation. The article says Scion's development began "around the same time Claude Mythos Preview and Claude Tag became available internally." If so, **this chart can't separate** whether the September surge was because Scion removed a bottleneck or simply because the models got stronger. The article doesn't claim either, so this is a caution about my own reading.
 
@@ -168,10 +169,10 @@ One more point, on causation. The article says Scion's development began "around
 - Anthropic Engineering, ["Redesigning source control at Anthropic"](https://www.anthropic.com/engineering/redesigning-source-control), published October 13, 2026 (the JSON-LD `datePublished` is 2026-10-13, and `dateModified` is 16:27 UTC the same day). Written by Nick G. and the source control team
 - The figures are the six images on the same page. The three that carry numbers are "Changes merged per day," "Changes to the Scion and Antique codebases per week," and "Everyday source control commands on the monorepo"
 
-The values for Figure 1 were recovered by decoding the PNG and reading the pixel positions of the bar tops. Calibration used two points: the **zero position**, and the **30,401** that the chart itself indicates in a callout. One pixel corresponds to roughly 29 changes, so each value carries an error of about ±30. My measured May average is 2,237, and the body says "around 2,500." **That's within the margin of error, so I'm not saying the body is wrong.** The independent agreement between the September average of 17,913 and the right end of the 7-day average line, 18,004, is my validation of the calibration.
+The values for Figure 1 were recovered by decoding the PNG and reading the pixel positions of the bar tops. Calibration used two points: the **zero position**, and the **30,401** that the chart itself indicates in a callout. One pixel corresponds to roughly 29 changes, so each value carries an error of about ±30. My measured May average is 2,237, and the body says "around 2,500." **That's within the margin of error, so I'm not saying the body is wrong.** The latest 7-day average I derived from the bars, 18,057, agrees within 0.3% with the right end of the 7-day average line, 18,004, and that is my validation of the calibration. (Corrected December 25, 2026: at publication I had missed the September 1 bar and reported eight days with an average of 17,913.)
 
-Figures 2 and 3 (architecture diagrams) carry no numbers, so I didn't look at them.
+Figures 2 through 4 (architecture diagrams and the like) carry no numbers, so I didn't look at them.
 
 Here is what I couldn't verify. **The 200x footprint reduction against the git mirror, the cache hit rate above 99%, the 25% CI CPU reduction, "one-twentieth the memory and 4x the speed" from the rewrite by Mythos, and how Claude Tag and the superfan are operated.** All of them are internal measurements, and there's no way to verify them from outside. Where this article says "held up," it covers only **consistency that closes within the article itself**.
 
-I should also note that "more than tenfold" is wording from the meta description and summary text, not from the body. The body merely places "averaged around 2,500" and "merged over 30,000 per day" side by side, and doesn't state a ratio. I'm the one who computed the ratio two ways.
+I should also note that "more than tenfold" is wording from the meta description and summary text, not from the body. The body merely places "averaged around 2,500" and "merged over 30,000 per day" side by side. It gives no ratio for the number of merges, though elsewhere it does say "the volume of code merged per day increased by 10x." I'm the one who computed the ratio two ways.

@@ -7,7 +7,7 @@ published_at: "2026-09-06"
 
 Here's the conclusion first.
 
-> Adding a skill is **not addition. It's a tax on every skill that already exists.** There's a ceiling on the context budget for descriptions, and when you exceed it, **everyone's description gets shortened.** That very warning was showing up in my own environment, and I didn't understand what it meant until I read this article. And it's part of a bigger problem: "skills pile up and nobody deletes them." A model update may be **the one pretext from outside** to take that inventory.
+> Adding a skill is **not addition. It's a tax on every skill that already exists.** There's a ceiling on the context budget for descriptions, and when you exceed it, **descriptions get shortened, including those of skills you already had.** That very warning was showing up in my own environment, and I didn't understand what it meant until I read this article. And it's part of a bigger problem: "skills pile up and nobody deletes them." A model update may be **the one pretext from outside** to take that inventory.
 
 ## About this article
 
@@ -29,9 +29,9 @@ I skipped past it. The images were generated, so there seemed to be no real harm
 
 After reading pvncher's article, I understood what it had been saying.
 
-> Many people default to downloading lots of skills into their projects, and that's a mistake. Each skill comes with a name and a description, which get loaded into the model's context so it can judge when to use it. **Many descriptions are too long, and if you have too many skills, Codex starts shortening descriptions to make them fit.** Each description the model sees shrinks, making it harder to judge which skill to pick.
+> Many people default to downloading a lot of skills into their projects, but that’s a mistake. Each skill comes with a name and description that are loaded into the model’s context so it knows when to use them. **Many descriptions are far too long, and when you add too many skills, Codex starts shortening their descriptions to fit.** The model ends up seeing less of each description, making it harder to know which skill to pick.
 
-So that warning wasn't saying "we saved a little." It was a notice that **the material for making a choice had been trimmed.** And what gets trimmed isn't only the skills you added. **It's everyone's.**
+So that warning wasn't saying "we saved a little." It was a notice that **the material for making a choice had been trimmed.** And what gets trimmed isn't necessarily the skills you just added. The warning only says "some descriptions," so **you can't tell which ones were cut.**
 
 So I counted what's in my own environment.
 
@@ -61,13 +61,13 @@ From here on is my reading.
 
 When I added a skill, what I was thinking was "is this skill useful?" If it's useful, put it in. If it's not, just don't use it. I never thought **putting it in has a cost in itself.**
 
-But if the budget is fixed, this isn't addition. **Every time you add one, you take a little from everything already there.** And what's taken is the material the model uses to judge "which one should I use?"
+But if the budget is fixed, this isn't addition. **Every time you add one, you take a little from what is already there.** And what's taken is the material the model uses to judge "which one should I use?"
 
-That leads to a strange conclusion. **Even if every individual skill is useful, in total they weaken one another.** Each skill is written on the assumption that its own description will be read, but in reality everyone is being sorted in a trimmed-down state.
+That leads to a strange conclusion. **Even if every individual skill is useful, in total they weaken one another.** Each skill is written on the assumption that its own description will be read, but in reality the sorting happens with some of them trimmed down.
 
 The original goes one step further, and it's a nasty one.
 
-> Worse, descriptions can contradict each other, or carry too much "pick me" energy, and the model may end up loading instructions that don't actually help with the task.
+> Worse, descriptions can contradict each other or have too much “pick me” energy, leading the model to load instructions that don’t actually help the task.
 
 Trimmed, and then the fragments that remain take effect in order of how assertively they push themselves. It's a structure where whoever wrote the longer description wins. The "990 characters" in my own environment was probably a product of that kind of competition too.
 
@@ -98,7 +98,7 @@ The first five are about building mechanisms so that things don't pile up. **Onl
 
 This is the biggest thing I took away this time. The decision to delete an instruction almost never comes from the inside. Whether you can delete it depends on "will the current model be fine without it," but you can't know that without testing, testing is a pain, and leaving it in has no visible cost (or so you think).
 
-**A model update may be the one event that breaks that deadlock from outside.** The original's final sentence says exactly that.
+**A model update may be the one event that breaks that deadlock from outside.** The original's closing paragraph says exactly that.
 
 > A new model is a great time to clean house.
 
@@ -108,9 +108,9 @@ This is the biggest thing I took away this time. The decision to delete an instr
 
 One more point, a small one that landed.
 
-> If you're used to GPT-5.6 Sol taking a request and running for a long time, GPT-6 Astra may feel more careful about when to stop. When it reaches a first implementation, it may come back asking for review even though work remains.
+> If you’re used to GPT-5.6 Sol taking a request and continuing for long stretches, GPT-6 Astra can feel more tentative about when to stop. It may reach a first implementation and come back for your review while there’s still work to do.
 >
-> This is where **defining "done" before you start** pays off. (omitted) **A request to stop for review after the first implementation pulls the model toward an earlier stopping point.** Make sure that's really a decision you need to make.
+> This is where it helps to **define completion before starting**. (...) **A requirement to stop for review after the first implementation will pull the model toward an earlier stopping point**, so check whether that’s a decision you actually need to make.
 
 You write "stop for review" meaning it as a safety-side instruction. But from the model's point of view, it's **a goal to be achieved.** A condition you placed for safety becomes the target to reach, as is.
 
@@ -124,7 +124,7 @@ I'm someone who writes "don't proceed on your own" in my `CLAUDE.md`, so this on
 
 There was one more easily overlooked point.
 
-> A repo's skills also guide other contributors' agents. They **may be using a different model.** Guidance that helps Sol or Luna can over-constrain GPT-6 Astra, so think about which model will use the instructions you leave behind.
+> Repository skills also guide other contributors’ agents, which **may use different models**. Guidance that helps Sol or Luna may overconstrain GPT-6 Astra, so consider which models will use the instructions you leave behind.
 
 The `AGENTS.md` and `CLAUDE.md` you put in a repository are not tuning for your own environment. They are **shared infrastructure.** And you can't choose which model the reader is.
 

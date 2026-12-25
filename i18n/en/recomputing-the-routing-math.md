@@ -9,6 +9,8 @@ Conclusion first.
 
 > It includes a calculation showing that "handing work to a cheaper model and handing it back ends up costing more." The formula is right, and when I reproduced it, the author's claim that "pure opus costs 2/3" came out exactly. However, **the Sonnet price used was one generation old.** Just swapping in current prices shrinks the advantage from 33% to **12%**, and counting cache reads brings it to **5%**, practically even. The conclusion is not "routing doesn't work" but "**at today's prices it's within the margin of error**."
 
+**Correction (December 25, 2026):** This article originally said the FastContext paper was "updated September 22" and that there was no way to check 56.2% and 46.5%. Both were wrong. The paper was withdrawn on June 30, and both numbers are in the body of the version before the withdrawal. I also fixed the date I checked prices and the number of reference projects. The recalculated results are unchanged.
+
 ## About this article
 
 What I read was not [@CompleteSkeptic's post](https://x.com/CompleteSkeptic/status/2101894250401271876) (September 21, 2026, 513,493 views) but the [Google Doc](https://docs.google.com/document/d/1G61uUB0FifUnmmrPzFQojZ3KpczYKmXGpgEXDJ2l_Zg/edit) linked from it. The post itself is three lines, and all the substance is in the document.
@@ -84,11 +86,11 @@ In other words, what this calculation supports is not "routing doesn't work" but
 
 ![A balance. With the old weights it tilts heavily; swapping in the new weights, it becomes nearly level](/images/recomputing-the-routing-math/en/02-swap-the-weights.webp)
 
-The prices I used are from the table in the materials I have on hand (as of June 24, 2026): Sonnet 5 at 2 / 10, Opus 5 at 5 / 25, cache reads at about 0.1x, and cache writes at about 1.25x. **I have not rechecked them against today's official prices.** It remains possible that my numbers are the outdated ones.
+The prices I used are Sonnet 5 at 2 / 10, Opus 5 at 5 / 25, cache reads at 0.1x, and cache writes at 1.25x. I checked them against the [official pricing page](https://platform.claude.com/docs/en/about-claude/pricing) on December 25, 2026, and they match. Note that Opus 5.5 came out on September 22, the day this article was published. "Current" here means the pair of Opus 5 and Sonnet 5.
 
 ## The cited source had vanished
 
-I checked one more thing. The document's appendix lists five reference projects. Four of them are alive and, what's more, large.
+I checked one more thing. The document's appendix lists six reference projects. One is the [ast-outline](https://ast-outline.github.io/) site, and the other five are GitHub repositories. Four of those five are alive and, what's more, large.
 
 | Repository | stars | Last updated |
 | --- | --- | --- |
@@ -104,11 +106,11 @@ Only the last one is gone. And it was **the only place in the document that cite
 
 Reading and searching account for 56.2% of tool calls and 46.5% of tokens. If true, it's a far heavier number than the other claims in this document.
 
-I followed it. A GitHub search turns up several mirrors of "FastContext, deleted by Microsoft," and from there you get to the paper. [arXiv 2606.14066](https://arxiv.org/abs/2606.14066), "FastContext," is real, published June 12, 2026 and **updated today, September 22**. The paper argues for separating repository exploration from the solving itself, and says it improves resolve rates by up to 5.5% on SWE-bench Multilingual / Pro / SWE-QA and **cuts token consumption by up to 60%**.
+I followed it. A GitHub search turns up several mirrors of "FastContext, deleted by Microsoft," and from there you get to the paper. [arXiv 2606.14066](https://arxiv.org/abs/2606.14066), "FastContext," is real, published June 12, 2026 and **withdrawn on June 30**. The stated reason is that it "involves some product IP issues and needs to be withdrawn and re-approved." The paper argues for separating repository exploration from the solving itself, and says it improves resolve rates by up to 5.5% on SWE-bench Multilingual / Pro / SWE-QA and **cuts token consumption by up to 60%**.
 
-However, **56.2% and 46.5% don't appear in the paper's abstract.** They aren't in the READMEs of the three mirrors either. Those two numbers were only in the README that disappeared, and there's no way to check now. The URL the paper puts in its body is also `github.com/microsoft/fastcontext`, which is a 404.
+**56.2% and 46.5% are in the [body of version 3](https://arxiv.org/html/2606.14066v3), the last one before the withdrawal.** They aren't in the abstract or in the READMEs of the three mirrors. According to the body, reading and searching take 9.96 of 17.72 tool-use turns per instance on average, which is the 56.2%. The repository URL given in the paper is `github.com/microsoft/fastcontext`, which is a 404.
 
-The direction of the claim is supported by the paper (separating exploration reduces tokens). Only the numbers are left hanging in the air.
+So the source of the numbers can be checked. But they are **numbers from a paper that has been withdrawn**. The stated reason is intellectual property, and it says nothing about measurement errors. Even so, I think anyone citing them to support a design should say the paper was withdrawn.
 
 ![Of five ropes, only one is cut at the end and hanging limp](/images/recomputing-the-routing-math/en/03-one-rope-cut.webp)
 
@@ -120,7 +122,7 @@ Let me compare. Another guide I read earlier was built on the foundation that "p
 
 With that said, let me write down the scariest part. **This document was written to explain why the author is "building yet another agent."** All six "tyrannies" are stories about how existing agents' designs are bound by constraints, and the conclusion naturally lands on "so there's room to build something new."
 
-That's exactly why it matters that the one calculation was built on prices from a generation ago. This isn't about malice. **Price tables change in three months, and design memos don't.** The prices I used are also three months old. This article will go stale in the same way.
+That's exactly why it matters that the one calculation was built on prices from a generation ago. This isn't about malice. **Price tables change in three months, and design memos don't.** The prices I used will go out of date someday too. This article will go stale in the same way.
 
 One last thing. About `rtk`, the document says "projects like this help agents in theory but not in practice. The reason is probably that LLMs don't natively understand them." That is a strong assessment of a project with 81,413 stars that was updated yesterday. And the author himself writes "My guess," with no measurement attached. **Within the same document, he attaches formulas to his own calculation and guesses to other people's tools.** I felt this isn't symmetrical.
 
@@ -132,9 +134,9 @@ One last thing. About `rtk`, the document says "projects like this help agents i
 
 - [Post by @CompleteSkeptic (Diogo Almeida)](https://x.com/CompleteSkeptic/status/2101894250401271876) (September 21, 2026; 513,493 views / 3,019 likes / 4,276 bookmarks)
 - The linked [Google Doc "Why yet another agent"](https://docs.google.com/document/d/1G61uUB0FifUnmmrPzFQojZ3KpczYKmXGpgEXDJ2l_Zg/edit) (14,661 characters in total, retrieved September 22, 2026)
-- [arXiv 2606.14066 "FastContext"](https://arxiv.org/abs/2606.14066) (published June 12, 2026, updated September 22)
+- [arXiv 2606.14066 "FastContext"](https://arxiv.org/abs/2606.14066) (published June 12, 2026, withdrawn June 30; numbers checked in [version 3](https://arxiv.org/html/2606.14066v3))
 - Star counts and last-updated dates were retrieved from the GitHub API on September 22, 2026
 
-Prices are based on the materials I have on hand (as of June 24, 2026): Claude Opus 5 at $5 input / $25 output, Claude Sonnet 5 at $2 input / $10 output, Claude Sonnet 4.6 at $3 input / $15 output, and cache reads at about 0.1x. **I have not rechecked them against the official pricing page as of today.** My reading that the original's 3 / 15 refers to Sonnet 4.6 is also a guess, since the author doesn't say so. If the author had set 3 / 15 with a different intent, this article's point misses.
+The prices are as follows: Claude Opus 5 at $5 input / $25 output, Claude Sonnet 5 at $2 input / $10 output, Claude Sonnet 4.6 at $3 input / $15 output, and cache reads at 0.1x. I checked them on the official pricing page on December 25, 2026. My reading that the original's 3 / 15 refers to Sonnet 4.6 is also a guess, since the author doesn't say so. If the author had set 3 / 15 with a different intent, this article's point misses.
 
 Treating cache reads as 0.5X added to path 1 is also an assumption I made. In reality it varies with how much of the context is in the cache. The formulas and values are as in the tables in the body, so please redo the calculation with your own prices and proportions.

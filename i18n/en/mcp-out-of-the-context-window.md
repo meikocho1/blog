@@ -7,7 +7,7 @@ published_at: "2026-08-31"
 
 Here's the conclusion up front.
 
-> This post is circulating as "at Uber, 70% of PRs come from agents," but that's not what it's really about. **It's a story about driving the unit cost down while usage grew 7x, not about cutting the total**, and the biggest single lever was **pushing MCP tool definitions out of the context window**. With 100 tools, 50K to 70K tokens of schema were being resent every turn. They eliminated that with CLI resolution and tool search, then cut another 50% to 90% with code-mode.
+> This post is circulating as "at Uber, 70% of PRs come from agents," but that's not what it's really about. **It's a story about driving the unit cost down while usage grew 7x, not about cutting the total**, and one of the big levers was **pushing MCP tool definitions out of the context window**. With 100 tools, 50K to 70K tokens of schema were being resent every turn. They eliminated that with CLI resolution and tool search, then cut further with code-mode: more than 50% in an internal test of five identical SQL queries, and more than 90% when the calls were batched.
 
 ## About this article
 
@@ -35,7 +35,7 @@ As for the risk of using PR counts as a productivity metric, I covered that in a
 
 The backbone of the original is breaking agent-session cost into six multiplied terms. And what matters is that **they're not trying to reduce all of them**.
 
-> The first two terms represent adoption and engagement, which we want to keep growing across the entire user base. (...) The middle three terms provide the optimization opportunity: **the work the agent does for itself** on top of what the engineer actually asked for. This is where most of our effort goes.
+> The first two terms represent adoption & engagement, which we want to keep growing across our overall user base, whether users use it interactively or agents handle tasks on their behalf. The three middle terms provide opportunities for optimization: **the work the agent does on its own behalf**, on top of the request an engineer actually made. That is where most of our effort goes.
 
 This split is the design of the whole article.
 
@@ -45,15 +45,15 @@ This split is the design of the whole article.
 
 So the conclusion reads the same way.
 
-> Rather than relying on a lower unit price or downgrading tools, **we eliminated wasteful, zero-value token consumption**, which let us grow usage 7x while lowering unit cost on every metric and improving or maintaining output quality.
+> By **eliminating wasted, zero-value token consumption** rather than relying solely on lower unit prices or downgrading tooling, we scaled usage 7x while simultaneously reducing unit costs across all metrics and improving/maintaining output quality.
 
-What I liked was the phrase "the work the agent does for itself." The tokens when an engineer says "fix this bug" and the tokens the agent spends on "where was that file again?" look the same on the invoice. Because they built the framework for counting them separately first, what to cut became clear.
+What I liked was the phrase "the work the agent does on its own behalf." The tokens when an engineer says "fix this bug" and the tokens the agent spends on "where was that file again?" look the same on the invoice. Because they built the framework for counting them separately first, what to cut became clear.
 
 ## The figure for that equation has already been miscopied
 
 Here's what looks like a digression but isn't.
 
-**What the six terms actually are exists only inside the figure (Figure 4).** The body text only says "it can be broken down into six terms." I haven't been able to read the figure, so I can't quote it.
+**The body text never says what the six terms actually are.** It only says "it can be broken down into six terms"; the terms themselves are in the figure (Figure 4) and its alt text. I missed that at first.
 
 So I looked at two secondary sources, and this is what I found.
 
@@ -62,7 +62,7 @@ So I looked at two secondary sources, and this is what I found.
 
 **They disagree.** The number of terms matches, but the contents differ. One separates input and output tokens and the other doesn't. One has sessions per user and the other doesn't.
 
-A day or two after publication, two different equations from the same single figure were already in circulation. Which is right can only be settled by looking at the figure in the original. I haven't, so **this article doesn't list the six terms**.
+A day or two after publication, two different equations from the same single figure were already in circulation. The alt text of the original figure reads "users × sessions/user × turns/session × requests/turn × tokens/request × price/token", so **the first one is right** (checked and added on December 25, 2026).
 
 This is the same structure as what I wrote earlier about the TokenOps article (headlines survive the summary, definitions get dropped). That time, a one-step summary had swapped the control group. This time, **information that lives in an image forks when it's converted back into text**. A figure is hard to quote, so the writer puts it into words based on their own understanding. That's the fork point.
 
@@ -78,11 +78,11 @@ Uber has consolidated MCP behind **a single gateway**. Internal and third-party 
 
 The problem starts here.
 
-> But standard MCP loads **every tool schema into every session**, regardless of whether the engineer ever calls it in that session. With, say, 100+ tools installed, this preloading adds **roughly 50K to 70K tokens of schema overhead** to the initial prompt, and it **gets resent on every turn of context**.
+> However, standard MCP loads **all tool schemas directly into every session**, regardless of whether an engineer will ever invoke them in that session or not. For example, with over 100 tools installed, this pre-loading added **approximately 50K-70K tokens of schema overhead** to the initial prompt, which was subsequently **re-sent on every context turn**.
 
 50 to 70K for 100 tools. And every turn. The SaaS side is worse: in the original's examples, **a workspace suite is 49 tools at about 22K tokens**, a messaging one is 34 tools, and a project-management one is 46 tools. The original's phrasing is spot on.
 
-> Load two or three vendor servers and **the agent is carrying more schema overhead than the files it's editing, before the user has typed a prompt**.
+> Loading two or three vendor servers makes **the agent carry more schema overhead than the file being edited before a user even enters a prompt**.
 
 The fix comes in three layers.
 
@@ -92,13 +92,13 @@ The fix comes in three layers.
 
 **3. code-mode.** This was the most interesting one. If tools can be called directly as shell commands, the model can **bundle multiple actions into a single script**. The chattier the protocol, the better it works.
 
-> For example, running a single SQL query takes sending the request, polling the status 2 to 5 times, and fetching the output. code-mode turns this entire flow into an automated Python loop and **keeps the intermediate polling outside the model's active context**.
+> For instance, executing a single SQL query requires submitting the request, polling status 2 to 5 times, and retrieving the output. Code-mode streamlines this entire flow into an automated Python loop, **keeping intermediate polling out of the model’s active context**.
 
 And then the measurements.
 
-> The first three rows show the key finding: **even for the smallest result sets, well under the response-size cap, code-mode cuts token usage by more than 50%.** These efficiencies don't come from avoiding large data payloads; they come from **eliminating unnecessary overhead** such as schema initialization, multi-turn polling, and redundant step-by-step reasoning.
+> The initial three rows highlight the main finding: **even for minimal result sets far below response-size limits, code-mode reduces token usage by more than 50%.** Rather than bypassing large data payloads, these efficiencies stem from **eliminating unnecessary overhead**, including schema initialization, multi-turn polling, and redundant step-by-step reasoning.
 >
-> Bulk workflows compound the effect. A loop that would have been N model turns becomes a single script, so the savings compound to **more than 90%**.
+> Bulk workflows compound the effect, because the loop that would have been N model turns becomes one script and the savings compound to **more than 90%**.
 
 (The per-query reduction rates are in the original's table, which is an image. I haven't been able to read it, so I don't quote the figures.)
 
@@ -132,7 +132,7 @@ This is where I stopped. This number points the same direction as Maurice Heuman
 
 **3. Prompt-cache TTL of 1 hour (interactive only).** Cache reads cost 0.1x the normal input rate. The write premium differs, though: 1.25x for 5-minute entries and 2x for 1-hour entries. Anthropic offers 5 minutes and 1 hour; OpenAI offers 30 minutes.
 
-> Engineers often leave interactive sessions idle for more than five minutes, so we moved from the default 5-minute TTL to a 1-hour window. These frequent idle gaps used to invalidate the prefix cache and force a full context rebuild.
+> Because engineers often leave interactive sessions idle for more than 5 minutes, we transitioned from the default 5-minute TTL to a 1-hour window. These frequent idle gaps previously invalidated the prefix cache, forcing costly full-price context rebuilds.
 
 Keeping **subagents at 5 minutes** is a nice detail. Their runs are short-lived, so there's no reason to pay the 2x write premium.
 
@@ -175,7 +175,7 @@ All four of these are things **you can count in your own logs**. The full list o
 
 **Count the spend that's already fixed before you type a prompt.**
 
-I think Uber's biggest finding is that the room to cut wasn't inside the prompt but **before the prompt**. 50 to 70K of tool definitions, 100K tokens of system instructions, and the resend on every turn. "Write a good prompt" doesn't remove a single token from that.
+I think Uber's biggest finding is that the room to cut wasn't inside the prompt but **before the prompt**. 50 to 70K of definitions for 100 tools, 100K tokens of system instructions and tool definitions preloaded, and the resend on every turn. "Write a good prompt" doesn't remove a single token from that.
 
 Counting it in your own environment is easy. Open a session without doing anything and look at the input tokens of the first turn. That's the constant that's about to be multiplied across dozens of turns.
 
