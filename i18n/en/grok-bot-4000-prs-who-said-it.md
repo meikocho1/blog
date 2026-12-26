@@ -9,7 +9,7 @@ I came across a Japanese headline: 「Grok Bot のローレン・タン氏、月
 
 Here's the conclusion up front.
 
-> The "4,000 a month" figure is a number the host stated ("now you're like over 4,000") and Lauren Tan answered "Yeah." The one who said "the bottleneck is deciding what to build" was Roman Ugarte, who was on the show with her. And what the show described was a split into two kinds of work. Lauren Tan's agents are pointed at maintenance such as bug fixes and performance improvements, and those changes are merged automatically. Changes to screens that users touch every day only ship if they've been used internally for a while and won. The "what to build" jam is on the latter side, and the headline merges the two into one.
+> The "4,000 a month" figure is a number the host stated ("now you're like over 4,000") and Lauren Tan answered "Yeah." The one who said "the bottleneck is deciding what to build" was Roman Ugarte, who was on the show with Tan. And what the show described was a split into two kinds of work. Lauren Tan's agents are pointed at maintenance such as bug fixes and performance improvements, and those changes are merged automatically. Changes to screens that users touch every day only ship if they've been used internally for a while and won. The "what to build" jam is on the latter side, and the headline merges the two into one.
 
 ---
 
@@ -33,11 +33,11 @@ Around the 22-minute mark of the show, the host asks Lauren Tan this.
 
 > I think when you did that presentation that had over four million views on your dev process, you were pushing about 2,000 plus PRs per month and now you're like over 4,000.
 
-The reply is just "Yeah," and she moves straight on to demoing her own workflow. Later, Roman Ugarte also says "Lauren is putting up 4,000 PRs a month." She didn't deny it, so I think it's fair to treat it as a claim, but it isn't a number she counted and showed.
+The reply is just "Yeah," and Tan moves straight on to demoing their own workflow. Later, Roman Ugarte also says "Lauren is putting up 4,000 PRs a month." Tan didn't deny it, so I think it's fair to treat it as a claim, but it isn't a number they counted and showed.
 
 Counts have been mentioned before. In a September 1, 2026 article from the Chinese-language outlet 新智元, it was "over 1,000 last month, with a goal of doubling in August." I can't tell from the captions when the presentation with four million views was given. None of these numbers comes with the size of the PRs or the rate at which they were sent back.
 
-![A huge old cash-register-style counter machine shows a blue "4,000 PRs" in its display window. A blank paper speech balloon is clipped to the side of the machine with a red label "The host said it". Sumi stands on a small step stool peering at the balloon through a magnifying glass. A small tag on the left side of the machine reads, in orange, "Her reply: "Yeah""](/images/grok-bot-4000-prs-who-said-it/en/01-host-number.webp)
+![A huge old cash-register-style counter machine shows a blue "4,000 PRs" in its display window. A blank paper speech balloon is clipped to the side of the machine with a red label "The host said it". Sumi stands on a small step stool peering at the balloon through a magnifying glass. A small tag on the left side of the machine reads, in orange, "reply: "Yeah""](/images/grok-bot-4000-prs-who-said-it/en/01-host-number.webp)
 
 ## "What to build is the bottleneck" is Ugarte's word
 
@@ -45,43 +45,43 @@ The remark in the second half of the headline is from Roman Ugarte, around the 5
 
 > And I think what we've started to see be the bottleneck is less the time or engineering resourcing going into developing these ideas and features. And actually it's more alignment among us as a team of like what do we want the product roadmap to be?
 
-He goes on to say that, in the middle of a discussion, someone often says "well, I have a PR I made over the weekend."
+Ugarte goes on to say that, in the middle of a discussion, someone often says "well, I have a PR I made over the weekend."
 
 > So, the stuff is built, but we don't want to merge all of that because it's going to lead to a bit of a Frankensteiny product with like random side projects.
 
 In its headline and lead, the BigGo article attributes this claim to Lauren Tan (the lead says "according to Lauren Tan"). In a different paragraph of the body it writes this as Ugarte's argument, and says the team narrows what it ships to protect the coherence of the product. The mismatch is in the headline and the lead.
 
-Lauren Tan herself says something close in spirit. Around the 55-minute mark, she says that even if you can build fast, you shouldn't ship every feature you think of, and that this is where human judgment and taste come in. But she doesn't use the word "bottleneck."
+Lauren Tan also says something close in spirit. Around the 55-minute mark, Tan says that even if you can build fast, you shouldn't ship every feature you think of, and that this is where human judgment and taste come in. But they don't use the word "bottleneck."
 
 ## Two kinds of work
 
 What fell out of the headline is the concrete example given in between.
 
-Asked by the host how they decide what to ship and what not to, Ugarte first points to the system Lauren Tan built. It takes in thousands of pieces of user feedback a day, from inside the product, from the support channel, and from X. Many are small bugs, and her agent setup reproduces them, fixes them, and merges.
+Asked by the host how they decide what to ship and what not to, Ugarte first points to the system Lauren Tan built. It takes in thousands of pieces of user feedback a day, from inside the product, from the support channel, and from X. Many are small bugs, and Tan's agent setup reproduces them, fixes them, and merges.
 
 > And so in a lot of cases, Lauren's factory just fixes it like repros, fixes, merges. No one thinks about it.
 
-He then goes on to say that there are also changes that can't be handled that way. That's when you change a screen users see every day. If the button moved every time something happened, users would hate it. So they use it internally for a good while, and they don't ship anything the team doesn't support internally. They don't ship it even when opinions are split.
+Ugarte then goes on to say that there are also changes that can't be handled that way. That's when you change a screen users see every day. If the button moved every time something happened, users would hate it. So they use it internally for a good while, and they don't ship anything the team doesn't support internally. They don't ship it even when opinions are split.
 
-Lauren Tan also says she doesn't point her agent setup at building new features. She points it at the maintenance side: performance, bugs, and small annoyances for users.
+Lauren Tan also says they don't point their agent setup at building new features. They point it at the maintenance side: performance, bugs, and small annoyances for users.
 
 So the example given of work that goes all the way to merge with no one thinking about it is maintenance, where what needs fixing is clear. The line isn't a clean one, though. In the part about agents merging their own PRs, which I quote below, there is also an example of a change requested in a Slack thread that went through without the PR being read. How many of the 4,000 are maintenance isn't stated in the show either. The place where "what to build" has become the bottleneck is new features and screen changes. The headline turns these two into one story: "a person who handles 4,000 a month is stuck on what to build."
 
 ![In the top lane, many identical small boxes with a bug doodle ride a conveyor belt along an orange arrow, pass through a stamping machine labelled "Auto-merge" (a black cat sits on top) and pile up in a bin (blue "Maintenance"). In the bottom lane, a large screen-shaped box labelled "UI change" in red has stopped in front of a gate labelled "Used in-house" in blue, and sumi crouches to inspect it with a magnifying glass](/images/grok-bot-4000-prs-who-said-it/en/02-two-lanes.webp)
 
-## What Lauren Tan spent her time on
+## What Lauren Tan spent time on
 
 What Lauren Tan spent the most time on in the show was the preparation needed before letting agents merge their own PRs.
 
 > I've gotten to a point where I essentially have my agents merge their own pull requests
 
-Just before that, she says that getting there overnight is quite hard, that you need to set up the right skills, put good guardrails and constraints into the codebase, and embed the time you would have spent on human code review into the codebase, static analysis, and tooling.
+Just before that, Tan says that getting there overnight is quite hard, that you need to set up the right skills, put good guardrails and constraints into the codebase, and embed the time you would have spent on human code review into the codebase, static analysis, and tooling.
 
-What she showed on screen was an inverted triangle. The largest investment goes to the codebase and static analysis, rules and skills sit on top of that, and a small amount of human review sits at the very top. Her example was Grok Bot's desktop app (Electron). Heavy work on the rendering thread makes the screen stutter, so rather than catching that in review, they turned it into a lint rule that forbids imports between the main thread and the rendering thread.
+What Tan showed on screen was an inverted triangle. The largest investment goes to the codebase and static analysis, rules and skills sit on top of that, and a small amount of human review sits at the very top. Tan's example was Grok Bot's desktop app (Electron). Heavy work on the rendering thread makes the screen stutter, so rather than catching that in review, they turned it into a lint rule that forbids imports between the main thread and the rendering thread.
 
 > We don't want to have to catch it in code review. We'll actually build it as like a lint rule.
 
-She also said she has moved a little away from the approach of having models review each other. The reason: a reviewing agent doesn't know the product's goals or future direction and can't fully tell good comments from bad ones, so there's a risk of over-fitting.
+Tan also said they have moved a little away from the approach of having models review each other. The reason: a reviewing agent doesn't know the product's goals or future direction and can't fully tell good comments from bad ones, so there's a risk of over-fitting.
 
 ## My view
 

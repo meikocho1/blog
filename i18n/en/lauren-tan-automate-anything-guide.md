@@ -7,7 +7,7 @@ published_at: "2026-11-24"
 
 Here's the conclusion up front.
 
-> The skeleton of the article is: separate the goal from the process, tell the bot the process out loud, teach it how to check the work and where the information comes from, and run it on a set trigger. The two places I found most effective were quiet ones. One is the definition of done, "a booking isn't finished just because an email was sent," and the other is the paragraph saying it helps to have the same ID across apps. Both are about getting closer to a form in which an outside check can decide whether the work is done, and they point the same way as the lint rules Lauren Tan invested in for her own development. On the other hand, the item on how to check is presented as something you tell the bot by talking, and the article never gets to building a mechanism that decides whether the work is done. That's where I would add something.
+> The skeleton of the article is: separate the goal from the process, tell the bot the process out loud, teach it how to check the work and where the information comes from, and run it on a set trigger. The two places I found most effective were quiet ones. One is the definition of done, "a booking isn't finished just because an email was sent," and the other is the paragraph saying it helps to have the same ID across apps. Both are about getting closer to a form in which an outside check can decide whether the work is done, and they point the same way as the lint rules Lauren Tan invested in for their own development. On the other hand, the item on how to check is presented as something you tell the bot by talking, and the article never gets to building a mechanism that decides whether the work is done. That's where I would add something.
 
 ---
 
@@ -25,7 +25,7 @@ What I read was an X article by Lauren Tan (@poteto), who builds Grok Bot, "Auto
 
 > I think a lot of people aren't using Grok Bot to its full potential, because knowing how to automate things is actually quite a difficult skill to learn.
 
-The audience is people who don't write code. A little while ago I wrote a post about how the same Lauren Tan described her own way of developing on a podcast, so I read the two side by side.
+The audience is people who don't write code. A little while ago I wrote a post about how the same Lauren Tan described their own way of developing on a podcast, so I read the two side by side.
 
 Let me also state where I stand. I have never used Grok Bot. I haven't installed Dr Eggbot (the bot that designs bots), which the article recommends at the end. What I automate with is Claude Code, and what I use is rule files and hooks. Lauren Tan is on the Grok Bot team, so the article is also a how-to for the product.
 
@@ -72,11 +72,11 @@ The article puts it as "the more data and connections, the more helpful," but I 
 
 ## My view
 
-In my earlier post, I covered how Lauren Tan described her own way of developing on a podcast. The point was that, to let an agent merge her PRs, she moves the problems she used to catch in human review into lint rules and static analysis.
+In my earlier post, I covered how Lauren Tan described their own way of developing on a podcast. The point was that, to let an agent merge their PRs, Tan moves the problems they used to catch in human review into lint rules and static analysis.
 
 > We don't want to have to catch it in code review. We'll actually build it as like a lint rule.
 
-This article reads to me like the same person saying the same thing to people who don't write code. What differs is the tool. In development, she wrote the check in a form a machine could judge, a lint rule. In this article, how you check is one of the six items of the process (How you check that the work was done right), and it is to be conveyed by talking.
+This article reads to me like the same person saying the same thing to people who don't write code. What differs is the tool. In development, Tan wrote the check in a form a machine could judge, a lint rule. In this article, how you check is one of the six items of the process (How you check that the work was done right), and it is to be conveyed by talking.
 
 A check you convey by talking is something the bot remembers and keeps to. The article also shows a route where the bot looks at email, social media, Yelp reviews, and that day's records and ties them to improvement, but that is a means of noticing after the fact. The booking example and the ID paragraph are clues for making the check something that can be judged from the outside, and the article doesn't go that far.
 
