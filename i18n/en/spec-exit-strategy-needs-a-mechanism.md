@@ -209,7 +209,7 @@ The value of Eisele's article isn't "make your specs thinner." That's been said 
 
 On top of that, there's one line I'd like to add. What an exit strategy needs isn't the resolve to throw things away but **a place where things don't remain even if you don't throw them away**. The pull request body is that place, already provided by Git.
 
-One word on the primary sources too. I think the strongest number in this article is the TLA+ 8.6%, which Eisele placed modestly third. If the probability that translation from natural language to a formal spec preserves meaning is under 10%, the return on investment of writing a thick spec is already bad before it rots.
+One word on the primary sources too. I think the strongest number in this article is the TLA+ 8.6%, which Eisele placed modestly third. When LLMs were asked to write TLA+ specifications, the meaning was right in 8.6% at best. That number doesn't measure the return on investment of prose specs. Still, the expectation that writing thicker prose carries your intent straight into machine-readable form fails before the document even starts to rot.
 
 ---
 

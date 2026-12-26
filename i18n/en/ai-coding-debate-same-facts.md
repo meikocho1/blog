@@ -79,11 +79,11 @@ From here is the main part. The original essay also says that your position "dep
 
 ### The difference in positions is not a difference in philosophy but in how much has been invested in guardrails
 
-Rearrange the six writers' "differences in interpretation," and you notice a strange correlation. Line them up from most optimistic, and that's exactly the order of how much they've already invested in guardrails.
+Take the three of the six whose positions differ most clearly, and you notice a strange correlation. Line them up from most optimistic, and it looks like the order of how far along they are in investing in guardrails. I haven't measured the amounts; this is my reading.
 
 Gaivoronsky is calm because he built the safety nets first: unit tests, linters, type checks, CI gates, pre-commit hooks. Osmani is cautious because he stands in the position of preaching spec-driven development, three-layer boundaries, and LLM-as-a-judge as safety nets "everyone should build from now on." And Ronacher is angry because he sits where other people's lack of guardrails gets billed to him: the OSS maintainer's seat.
 
-In other words, they don't hold different opinions about the same phenomenon; **they're reporting different accounting periods of the same phenomenon**. The person who finished investing first sees profit, the person who preaches investing sees an estimate, and the person who receives the bills of others who don't invest sees a loss. Read it as "optimism and pessimism about AI," and the discussion never meshes. Read it as an accounting question, "who is paying the review cost in your environment?", and the six positions line up on a single line.
+In other words, they don't hold different opinions about the same phenomenon; **they're reporting different accounting periods of the same phenomenon**. The person who finished investing first sees profit, the person who preaches investing sees an estimate, and the person who receives the bills of others who don't invest sees a loss. Read it as "optimism and pessimism about AI," and the discussion never meshes. Read it as an accounting question, "who is paying the review cost in your environment?", and these three positions line up on a single line.
 
 So I think this debate will have no "winner." It doesn't need one. Whether you have the Gaivoronsky-side experience or the Ronacher-side experience is decided not by the AI's performance but by your team's safety nets first.
 

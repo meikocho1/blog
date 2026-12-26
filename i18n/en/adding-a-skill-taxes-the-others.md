@@ -7,7 +7,7 @@ published_at: "2026-09-06"
 
 Here's the conclusion first.
 
-> Adding a skill is **not addition. It's a tax on every skill that already exists.** There's a ceiling on the context budget for descriptions, and when you exceed it, **descriptions get shortened, including those of skills you already had.** That very warning was showing up in my own environment, and I didn't understand what it meant until I read this article. And it's part of a bigger problem: "skills pile up and nobody deletes them." A model update may be **the one pretext from outside** to take that inventory.
+> My reading is that adding a skill is **not addition but a tax on the skills you already have.** There's a ceiling on the context budget for descriptions, and when you exceed it, **some descriptions get shortened.** You aren't told which, so they may belong to skills you already had. That very warning was showing up in my own environment, and I didn't understand what it meant until I read this article. And it's part of a bigger problem: "skills pile up and nobody deletes them." A model update may be **the one pretext from outside** to take that inventory.
 
 ## In plain words
 

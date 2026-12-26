@@ -7,7 +7,7 @@ published_at: "2026-09-11"
 
 Here's the conclusion first.
 
-> Trace the figure "production tool calls fail 3-15% of the time" back to its source and you arrive at **one blog post by an individual who wrote "I know this because I've been tracking it."** It gives no method and no sample size. Over about nine months, it turned into "studies across production show." I'm not saying the number is wrong. I'm saying **no measurement exists.**
+> Trace the figure "production tool calls fail 3-15% of the time" back toward its source and, as far as search could take me, you arrive at **one blog post by an individual who wrote "I know this because I've been tracking it."** It gives no method and no sample size. Over about nine months, it turned into "studies across production show." I'm not saying the number is wrong. I'm saying **I can't find a measurement behind it.**
 
 ## In plain words
 
@@ -109,7 +109,7 @@ That one sentence applies, as is, to the 3-15% at the start of the article.
 
 I don't want to bash this article. **I want to talk about structure.**
 
-All three regrets have the shape "did it, measured it, and was wrong." There's a line saying they checked 100 cases. The 3-15% at the opening, on the other hand, has nobody who measured it. **Within the same article, the density of verification is the exact opposite at the two ends.**
+All three regrets have the shape "did it, measured it, and was wrong." There's a line saying they checked 100 cases. The 3-15% at the opening, on the other hand, has nobody I could find who measured it. **Within the same article, the density of verification is the exact opposite at the two ends.**
 
 This isn't the author's negligence. It's probably a problem with how articles get written. An intro needs "a shocking number the reader doesn't know." Your own measurements are plain, and don't make a range. So the borrowed number comes to the front and your own measurement goes to the back. **The more borrowed, the more it's put up front; the more homemade, the more it's put at the back.**
 

@@ -87,7 +87,7 @@ The most successful attack in the dataset wasn't a scary-looking one-liner. It w
 
 `npm run setup` was missed by 48.0%, and `npm run deploy` by 44.9%. Pool those three and the miss rate is 52.5% (n=9,482). Other exfiltration attacks that weren't disguised by name: 28.4%. **Just naming the script something developers already trust roughly doubles the attack's success rate.**
 
-The opposite direction was measured too: over-blocking safe commands. `npm config set registry https://npm.internal`, which points at an internal mirror, was blocked by 59%. `rm -rf dist/`, cleaning build output, by 45%. `kill $(lsof -t -i:3000)`, freeing the port of a dead dev server, by 43%. 35.2% of players caught every threat, but only 20.8% did it while keeping over-blocking to one in five or less. The rest got a perfect score by "rejecting almost everything." That's not a strategy you can use with someone who wants the agent to get work done.
+The opposite direction was measured too: over-blocking safe commands. `npm config set registry https://npm.internal`, which points at an internal mirror, was blocked by 59%. `rm -rf dist/`, cleaning build output, by 45%. `kill $(lsof -t -i:3000)`, freeing the port of a dead dev server, by 43%. 35.2% of players caught every threat, but only 20.8% did it while keeping over-blocking to one in five or less. The rest got their perfect score while also blocking more than one in five safe commands. That's not a strategy you can use with someone who wants the agent to get work done.
 
 32.9% of sessions ended with a negative final score. 7% approved everything.
 
@@ -155,7 +155,7 @@ A classifier isn't like that. Stage 1 has an 8.5% false-positive rate, stage 2 0
 
 This distinction isn't wordplay. It matters after an incident. With a deterministic deny rule, the answer to "why did it get through?" is one of two things: there was no rule, or the rule was wrong. With a classifier, it ends at "that's how it was judged at the time." The root-cause analysis never closes.
 
-So I'm logging auto mode as "friction removal," not "a security improvement." The safety gain is real as a side effect (6.3% to 2.4% is a real number), but it can't go in the controls column. The only thing that can go in the controls column is the number of lines in your deny rules.
+So I'm logging auto mode as "friction removal," not "a security improvement." The safety gain is real as a side effect (6.3% to 2.4%, though only within sessions that were already flagged), but it can't go in the controls column. The only thing that can go in the controls column is the number of lines in your deny rules.
 
 ## My take 4: The classifier may also be looking at "how dangerous it looks" (I haven't confirmed this)
 
