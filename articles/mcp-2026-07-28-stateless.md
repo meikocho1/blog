@@ -19,7 +19,7 @@ audience: engineer
 
 ## この記事について
 
-2026年7月28日、Model Context Protocol（MCP）の5回目の仕様改訂 **MCP 2026-07-28** が公開されました。Anthropic のアナウンス記事 [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude) と、[仕様本体の変更履歴](https://modelcontextprotocol.io/specification/2026-07-28/changelog) をもとに、
+2026年7月28日、Model Context Protocol（MCP）の5つ目の仕様バージョン **MCP 2026-07-28** が公開されました。Anthropic のアナウンス記事 [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude) と、[仕様本体の変更履歴](https://modelcontextprotocol.io/specification/2026-07-28/changelog) をもとに、
 
 - **そもそも MCP は何を解決するために生まれたのか**（これまでの意味）
 - **今回の改訂で何が根本的に変わるのか**（ステートレス化・拡張機能・認証）
@@ -67,7 +67,7 @@ Anthropic の発表によると、MCP の SDK ダウンロード数は **月間 
 
 ---
 
-## 第2部 — 5回の改訂で、MCP はどこへ向かっていたのか
+## 第2部 — 5つの版で、MCP はどこへ向かっていたのか
 
 MCP のバージョンは `YYYY-MM-DD` 形式で、**後方互換性を壊す変更が入った日付**が名前になります。互換性を保つ改善では番号は上がりません。つまりバージョンが増えたということは、毎回「壊してでも直す価値がある」と判断されたということです。
 

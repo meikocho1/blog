@@ -50,7 +50,7 @@ Do you want to proceed?
 
 ![命令を「見るだけ」の籠と「変える」鍵付きの箱に仕分ける](/images/claude-code-words-for-beginners/06-look-or-change.png)
 
-これだけで、判断の8割が終わります。以降の用語は、この区別をつけるための道具です。
+この区別がつくだけで、判断はかなり楽になります。以降の用語は、この区別をつけるための道具です。
 
 ---
 
@@ -123,7 +123,7 @@ rm -rf node_modules
 
 ## その7: `git commit` = セーブポイント
 
-ゲームのセーブと同じです。**コミットしておけば、その時点に丸ごと戻せます。**
+ゲームのセーブと同じです。**コミットしておけば、コミットに入れたファイルはその時点に戻せます。** まだ Git に加えていない新しいファイルは対象外です。
 
 逆に言うと、**コミットしていない変更は戻せません**。
 
@@ -185,8 +185,9 @@ Cowork なら「設定 > Cowork」の Global instructions に、Claude Code な�
 | 見たら | 判断 |
 | --- | --- |
 | `ls` `pwd` `cat` `grep` `rg` `find`（`-delete` `-exec` なし） `git status` `git diff` | 🟢 **Yes** |
-| `mkdir` `git add` `git commit` `npm install` | 🟢 Yes（増えるだけ） |
+| `mkdir` `git add` `git commit` | 🟢 Yes（増えるだけ） |
 | `cp` `mv` `>` `chmod` | 🟡 対象を確認（`cp` と `mv` は同じ名前のファイルを上書きする） |
+| `npm install` | 🟡 何を入れるのか確認（既存の部品の版や記録ファイルが変わることがある。部品に付いたスクリプトが動くこともある） |
 | `rm -rf` `git reset --hard` `git push` `sudo` `deploy` `DROP` | 🔴 **止める** |
 
 そして、**分からないときの正解はいつも同じ**です。

@@ -175,7 +175,7 @@ GitHub リポジトリにこう書かれています。
 
 > 提供されるコードはデモンストレーションとして機能するものであり、**Microsoft が公式にサポートする提供物ではない。**
 
-「Microsoft で RAG を置き換えた」という主張との距離は、ここで測れます。Microsoft は今も Azure AI Search などでベクトル検索を主力として提供しています。
+「Microsoft で RAG を置き換えた」という主張との距離は、ここで測れます。Microsoft は今も [Azure AI Search でベクトル検索を提供しています](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)。
 
 ---
 
@@ -276,7 +276,7 @@ Stanford CS（Jure Leskovec 教授のグループ他）と Amazon による **ST
 
 この記事で検証したのは**タイトルの主張とカバー画像**です。この2つは単独で検証可能で、そこに示された「Anthropic で RAG がグラフに置き換わった」は事実と異なります。ただし**本文がもっと慎重な書き方をしている可能性は残ります**（たとえば本文では「置き換えた」ではなく「別のアプローチを取った」と書いているかもしれません）。
 
-一方、この記事で提示した3社の実態は、すべて一次情報および本人の発言で確認済みです。
+一方、この記事で書いた3社の実態は、末尾の参考に挙げた資料で確かめた範囲のものです（Azure AI Search の点は2026年12月26日に確認し、出典を追加しました）。
 
 ---
 
@@ -302,6 +302,7 @@ Stanford CS（Jure Leskovec 教授のグループ他）と Amazon による **ST
 - Microsoft Research — [GraphRAG 公式ドキュメント](https://microsoft.github.io/graphrag/) / [GitHub](https://github.com/microsoft/GraphRAG)
 - Microsoft Research — [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/)（2024年4月）
 - Microsoft Research — [GraphRAG: New tool for complex data discovery now on GitHub](https://www.microsoft.com/en-us/research/blog/graphrag-new-tool-for-complex-data-discovery-now-on-github/)（2024年7月2日）
+- Microsoft Learn — [Vector search in Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)（2026年12月26日に確認）
 - Stanford — [STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases](https://stark.stanford.edu/)（NeurIPS 2024、[arXiv](https://arxiv.org/html/2404.13207v2)）
 - Stanford — [RAGNET: End-to-end Training for Neural Graph Retrieval](https://purl.stanford.edu/wc013kk1260)（2025）
 - Boris Cherny 氏の発言について — Latent Space ポッドキャストおよび複数メディアの引用

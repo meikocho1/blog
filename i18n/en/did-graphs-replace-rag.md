@@ -170,7 +170,7 @@ The GitHub repository says this.
 
 > Please note that the provided code serves as a demonstration and is **not an officially supported Microsoft offering.**
 
-That tells you how far this is from the claim that "Microsoft replaced RAG." Microsoft still offers vector search as a mainstay in products such as Azure AI Search.
+That tells you how far this is from the claim that "Microsoft replaced RAG." Microsoft still [offers vector search in Azure AI Search](https://learn.microsoft.com/en-us/azure/search/vector-search-overview).
 
 ---
 
@@ -271,7 +271,7 @@ I'll be honest about this.
 
 What I checked in this article is **the claim in the title and the cover image.** Those two can be verified on their own, and the claim they present, that "RAG was replaced by graphs at Anthropic," is not true. However, **it's possible the body is written more cautiously** (for example, it might say "took a different approach" rather than "replaced").
 
-On the other hand, everything I've laid out about what the three organizations actually did has been confirmed against primary sources and their own statements.
+On the other hand, what I've written about the three organizations goes only as far as I could check in the sources listed at the end (I checked the Azure AI Search point and added its source on December 26, 2026).
 
 ---
 
@@ -297,6 +297,7 @@ If you run into the line "RAG is over," there is one question to ask back.
 - Microsoft Research — [GraphRAG official documentation](https://microsoft.github.io/graphrag/) / [GitHub](https://github.com/microsoft/GraphRAG)
 - Microsoft Research — [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/) (April 2024)
 - Microsoft Research — [GraphRAG: New tool for complex data discovery now on GitHub](https://www.microsoft.com/en-us/research/blog/graphrag-new-tool-for-complex-data-discovery-now-on-github/) (July 2, 2024)
+- Microsoft Learn — [Vector search in Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/vector-search-overview) (checked December 26, 2026)
 - Stanford — [STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases](https://stark.stanford.edu/) (NeurIPS 2024, [arXiv](https://arxiv.org/html/2404.13207v2))
 - Stanford — [RAGNET: End-to-end Training for Neural Graph Retrieval](https://purl.stanford.edu/wc013kk1260) (2025)
 - On Boris Cherny's statements — the Latent Space podcast and quotations in multiple outlets

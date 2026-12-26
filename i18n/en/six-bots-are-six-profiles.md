@@ -53,7 +53,7 @@ In other words, the "six-bot team" is **six profile directories, a sqlite board,
 
 ![Lifting a sign labeled "Bot" reveals six folders lined up underneath](/images/six-bots-are-six-profiles/en/01-lift-the-sign.webp)
 
-## The article lists four things you need, and the product hands out one of them
+## The article lists four things you need, and the product hands out none of them
 
 Here I'll quote the article's own best sentence.
 
@@ -132,6 +132,6 @@ One more thing. This article instructs you to write the role contract in Hermes'
 - [@VibeMarketer_, "How to Build a One-Person Media Company With Hermes Bots"](https://x.com/vibemarketer_/status/2093330541177352217), X Article, August 28, 2026
 - [Bot Mode — Hermes Agent official documentation](https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode)
 - [NousResearch/hermes-agent release v0.20.3 (v2026.8.16.2)](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.16.2) (August 16, 2026)
-- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/), MarkTechPost, August 18, 2026
+- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/), MarkTechPost, August 17, 2026
 
 I haven't installed Hermes and haven't run the six-bot setup. The CLI equivalent commands, and the profile paths are from the official documentation and release notes; the group chat's two-to-six bots and three-round cap are quoted from MarkTechPost. I haven't confirmed them myself. The 5.8 million impressions figure is the author's self-report, and there's no means of verifying it.

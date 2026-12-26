@@ -55,7 +55,7 @@ Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。
 
 ![举起写着“Bot”的招牌，下面排着六个文件夹](/images/six-bots-are-six-profiles/zh/01-lift-the-sign.webp)
 
-## 文章列了四样需要的东西，产品只发放了其中一样
+## 文章列了四样需要的东西，产品一样都没发放
 
 这里引用文章本身最好的一句。
 
@@ -136,6 +136,6 @@ Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。
 - [@VibeMarketer_, "How to Build a One-Person Media Company With Hermes Bots"](https://x.com/vibemarketer_/status/2093330541177352217)，X Article，2026 年 8 月 28 日
 - [Bot Mode — Hermes Agent 官方文档](https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode)
 - [NousResearch/hermes-agent 发布 v0.20.3（v2026.8.16.2）](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.16.2)（2026 年 8 月 16 日）
-- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)，MarkTechPost，2026 年 8 月 18 日
+- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)，MarkTechPost，2026 年 8 月 17 日
 
 我没有安装 Hermes，也没有运行六 Bot 架构。CLI 的等价命令、profile 的路径是官方文档和发布说明里的记述，群聊的 2 到 6 个 Bot 与 3 轮上限引自 MarkTechPost，都并非我自己确认过的。580 万次曝光这个数字是作者自己报的，没有验证手段。

@@ -155,7 +155,7 @@ I quoted this part because I hadn't seen the point that **an agent degrades by u
 
 **After you read a summary, go back to the primary source and look for the constraint.**
 
-What was missing this time wasn't an item. The seven items are summarized accurately. What was missing was the constraint that decided "why these seven" (zero hand-written lines) and the condition under which fewer merge gates are acceptable (a high-throughput environment).
+What was missing this time wasn't an item. In the text I could read, I found no conflict between the seven items and OpenAI's article. What was missing was the constraint that decided "why these seven" (zero hand-written lines) and the condition under which fewer merge gates are acceptable (a high-throughput environment).
 
 If you take the items without the constraint, you get a checklist. A checklist isn't bad, but **you can't tell which of the seven comes first.** I noticed that item 1 of the seven has no measurements only because I lined up the primary sources.
 

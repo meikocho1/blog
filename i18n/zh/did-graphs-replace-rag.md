@@ -171,7 +171,7 @@ GitHub 仓库里写着这样一句。
 
 > 所提供的代码仅作演示之用，**并非微软官方支持的产品。**
 
-“微软用它取代了 RAG”这个说法离事实有多远，从这里就能量出来。微软现在依然在 Azure AI Search 等产品里把向量检索作为主力提供。
+“微软用它取代了 RAG”这个说法离事实有多远，从这里就能量出来。微软现在依然[在 Azure AI Search 里提供向量检索](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)。
 
 ---
 
@@ -272,7 +272,7 @@ GitHub 仓库里写着这样一句。
 
 这篇文章核实的是**标题里的说法和封面图**。这两样可以单独验证，而它们给出的“在 Anthropic，RAG 被图取代了”与事实不符。不过，**正文有可能写得更谨慎**（比如正文里写的也许不是“取代”，而是“采取了另一种做法”）。
 
-另一方面，这篇文章里给出的三家的实际情况，全部都已经用一手信息和本人发言核实过。
+另一方面，这篇文章里写到的三家的实际情况，仅限于我用文末参考资料核实过的范围（Azure AI Search 这一点于 2026 年 12 月 26 日核对并补充了出处）。
 
 ---
 
@@ -298,6 +298,7 @@ GitHub 仓库里写着这样一句。
 - Microsoft Research — [GraphRAG 官方文档](https://microsoft.github.io/graphrag/) / [GitHub](https://github.com/microsoft/GraphRAG)
 - Microsoft Research — [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/)（2024 年 4 月）
 - Microsoft Research — [GraphRAG: New tool for complex data discovery now on GitHub](https://www.microsoft.com/en-us/research/blog/graphrag-new-tool-for-complex-data-discovery-now-on-github/)（2024 年 7 月 2 日）
+- Microsoft Learn — [Vector search in Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)（2026 年 12 月 26 日核对）
 - Stanford — [STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases](https://stark.stanford.edu/)（NeurIPS 2024，[arXiv](https://arxiv.org/html/2404.13207v2)）
 - Stanford — [RAGNET: End-to-end Training for Neural Graph Retrieval](https://purl.stanford.edu/wc013kk1260)（2025）
 - 关于 Boris Cherny 的发言 — Latent Space 播客及多家媒体的引用

@@ -15,7 +15,7 @@ published_at: "2026-07-30"
 
 ## 关于这篇文章
 
-2026 年 7 月 28 日，Model Context Protocol（MCP）发布了第 5 次规范修订 **MCP 2026-07-28**。本文依据 Anthropic 的发布文章 [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude) 和[规范本身的变更记录](https://modelcontextprotocol.io/specification/2026-07-28/changelog)，梳理以下内容：
+2026 年 7 月 28 日，Model Context Protocol（MCP）发布了第 5 个规范版本 **MCP 2026-07-28**。本文依据 Anthropic 的发布文章 [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude) 和[规范本身的变更记录](https://modelcontextprotocol.io/specification/2026-07-28/changelog)，梳理以下内容：
 
 - **MCP 当初是为了解决什么问题而诞生的**（它过去的意义）
 - **这次修订从根本上改变了什么**（无状态化、扩展机制、认证）
@@ -63,7 +63,7 @@ MCP 做的事，是在中间放上**一个通用插口**。工具那边只需写
 
 ---
 
-## 第 2 部分：经过 5 次修订，MCP 走向了哪里
+## 第 2 部分：历经 5 个版本，MCP 走向了哪里
 
 MCP 的版本号采用 `YYYY-MM-DD` 格式，**取的是引入了向后不兼容变更的那一天**。保持兼容的改进不会更新版本号。也就是说，版本每多一个，就意味着每次都有人判断过：“哪怕打破兼容，这个问题也值得修。”
 

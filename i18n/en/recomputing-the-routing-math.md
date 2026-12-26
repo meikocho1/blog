@@ -31,7 +31,7 @@ And the author himself writes this.
 
 He's written that he wants to be made to look like an idiot. So I rechecked. What follows is the record.
 
-**An honest disclosure.** I haven't touched TypeSafe's product. I read the whole document (14,661 characters). The prices are based on the materials I have on hand, as described below, and I state the date.
+**An honest disclosure.** I haven't touched TypeSafe's product. I read the whole document (14,661 characters). As described below, I checked the prices against the official pricing page on December 25, 2026.
 
 ## The question "what if there were no KV cache?"
 

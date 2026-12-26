@@ -7,7 +7,7 @@ published_at: "2026-08-31"
 
 Here's the conclusion up front.
 
-> This post is circulating as "at Uber, 70% of PRs come from agents," but that's not what it's really about. **It's a story about driving the unit cost down while usage grew 7x, not about cutting the total**, and one of the big levers was **pushing MCP tool definitions out of the context window**. With 100 tools, 50K to 70K tokens of schema were being resent every turn. They eliminated that with CLI resolution and tool search, then cut further with code-mode: more than 50% in an internal test of five identical SQL queries, and more than 90% when the calls were batched.
+> This post is circulating as "at Uber, 70% of PRs come from agents," but that's not what it's really about. **It's a story about driving the unit cost down while usage grew 7x, not about cutting the total**, and one of the big levers was **pushing MCP tool definitions out of the context window**. With 100 tools, 50K to 70K tokens of schema were being resent every turn. They eliminated that with CLI resolution and tool search, then cut further with code-mode: more than 50% in an internal test that ran the same five SQL queries both ways, and more than 90% when the calls were batched.
 
 ## In plain words
 
@@ -15,7 +15,7 @@ When AI is connected to tools through a shared standard (MCP) in the usual way, 
 
 So Uber changed things so the AI calls the tools it needs through commands typed to the computer. They also let it search for a tool before loading it, and pack many round trips into one small program. According to the company, cutting this kind of waste lowered unit costs while usage grew sevenfold.
 
-I read the full text posted on X, but not the figures in the original. Still, the step I'd take away is to count how much gets loaded before you even type an instruction.
+When I published this, I had read the full text posted on X, but not the figures. Still, the step I'd take away is to count how much gets loaded before you even type an instruction.
 
 ## About this article
 
@@ -23,7 +23,7 @@ I read the full text posted on X, but not the figures in the original. Still, th
 - Full text posted on X: [@UberEng](https://x.com/ubereng/status/2093444169037762840) (August 28, 2026, posted by @udaykiran)
 - Related talk: [The Software Factory vision at AI Engineer 2026](https://youtu.be/17-YSUHo6Lk)
 
-An honest disclosure first. **I haven't been able to read the figures in the original.** I read this piece from the full-text post on X, and the main figures in the body (the four layers, the six-term cost equation, the table of weekly and monthly metrics, the uReview Pareto chart, the code-mode measurement table) are inside images and weren't carried over as text. I haven't watched the talk either. So for what's inside the figures, as I'll explain below, I either **don't quote it** or I mark it clearly as secondhand.
+An honest disclosure first. **When I published this, I hadn't been able to read the figures in the original.** I read this piece from the full-text post on X, and the main figures in the body (the four layers, the six-term cost equation, the table of weekly and monthly metrics, the uReview Pareto chart, the code-mode measurement table) were inside images in the X post and weren't carried over as text. On December 25 and 26, 2026, I opened the original page and checked just two of them: the alt text of the equation figure and the code-mode measurement table. The other figures remain unchecked. I haven't watched the talk either. So for what's inside the remaining figures, as I'll explain below, I either **don't quote it** or I mark it clearly as secondhand.
 
 ## Let me get the numbers out of the way first
 
@@ -108,7 +108,7 @@ And then the measurements.
 >
 > Bulk workflows compound the effect, because the loop that would have been N model turns becomes one script and the savings compound to **more than 90%**.
 
-(The per-query reduction rates are in the original's table, which is an image. I haven't been able to read it, so I don't quote the figures.)
+The measurement table on the original page lists the results of running five SQL queries both ways. The savings are 55%, 58%, 71%, 59%, and about 100%, in that order (checked and added on December 26, 2026).
 
 And the final move is **making the cheaper path the default**. They've prepared **25+ code-mode skills in advance** for commonly used MCP servers, so that standard workflows automatically take the cheapest route.
 
@@ -193,4 +193,4 @@ Counting it in your own environment is easy. Open a session without doing anythi
 - [Full-text post by @UberEng](https://x.com/ubereng/status/2093444169037762840) (August 28, 2026). This is the text I read
 - [Talk at AI Engineer 2026](https://youtu.be/17-YSUHo6Lk) (not watched)
 
-All quotations are from the body text of the original. **I haven't been able to read the original's figures and tables (the four layers, the six-term cost equation, the metrics list, the uReview Pareto chart, the code-mode measurement table), so I don't quote any numbers from them.** The two write-ups mentioned in the section "The figure for that equation has already been miscopied" deliberately aren't cited (I can't judge which one is right, and naming only one of them as wrong wouldn't be fair). The analysis from the section "I think this is a story about design, not about how to use MCP" onward is my reading, not a claim made in the original.
+Quotations are from the body text of the original. The exceptions are the alt text of the equation figure and the code-mode measurement table, which I checked later on the original page. **I haven't been able to read the other figures and tables (the four layers, the metrics list, the uReview Pareto chart), so I don't quote any numbers from them.** The two write-ups mentioned in the section "The figure for that equation has already been miscopied" deliberately aren't cited (when I published this, I couldn't judge which one was right). The analysis from the section "I think this is a story about design, not about how to use MCP" onward is my reading, not a claim made in the original.

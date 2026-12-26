@@ -59,7 +59,7 @@ Bot Mode のドキュメントに、こう書いてあります。
 
 ![「ボット」と書かれた看板を持ち上げると、下にフォルダが6つ並んでいる](/images/six-bots-are-six-profiles/01-lift-the-sign.png)
 
-## 記事は必要なものを4つ挙げ、製品はそのうち1つを配っている
+## 記事は必要なものを4つ挙げ、製品はそのどれも配っていない
 
 ここで、記事自身の一番良い一文を引きます。
 
@@ -140,6 +140,6 @@ Bot Mode のドキュメントに、こう書いてあります。
 - [@VibeMarketer_, "How to Build a One-Person Media Company With Hermes Bots"](https://x.com/vibemarketer_/status/2093330541177352217), X Article、2026年8月28日
 - [Bot Mode — Hermes Agent 公式ドキュメント](https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode)
 - [NousResearch/hermes-agent リリース v0.20.3（v2026.8.16.2）](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.16.2)（2026年8月16日）
-- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/), MarkTechPost、2026年8月18日
+- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/), MarkTechPost、2026年8月17日
 
 私は Hermes をインストールしておらず、6体構成を実行していません。CLI の等価コマンド、プロファイルのパスは公式ドキュメントとリリースノートの記述で、グループチャットの2〜6体・3ラウンド上限は MarkTechPost から引きました。自分で確認したものではありません。580万インプレッションの数字は著者の自己申告で、検証手段がありません。

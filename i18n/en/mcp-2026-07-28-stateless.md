@@ -15,7 +15,7 @@ I read this as MCP going from a standard for connecting things to plumbing you c
 
 ## About this article
 
-On July 28, 2026, the fifth revision of the Model Context Protocol (MCP), **MCP 2026-07-28**, was published. Based on Anthropic's announcement, [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude), and the [spec's changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), I'll walk through:
+On July 28, 2026, the fifth version of the Model Context Protocol (MCP), **MCP 2026-07-28**, was published. Based on Anthropic's announcement, [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude), and the [spec's changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), I'll walk through:
 
 - **What problem MCP was created to solve in the first place** (what it has meant so far)
 - **What fundamentally changes in this revision** (going stateless, extensions, auth)
@@ -63,7 +63,7 @@ That fact, that it has become a standard, is the very background of this revisio
 
 ---
 
-## Part 2: Where was MCP heading across five revisions?
+## Part 2: Where was MCP heading across five versions?
 
 MCP versions use the `YYYY-MM-DD` format, and the name is **the date a backward-incompatible change landed**. Compatible improvements don't bump the number. So every new version means someone judged, each time, that the fix was worth breaking things for.
 
