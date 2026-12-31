@@ -1,12 +1,21 @@
 ---
-title: "Learning Without Gradients Turns Out to Be About the Maintenance Cost Curve: Reading Jiayi Weng's Heuristic Learning Through the Source and the Logs"
+title: "Checking Jiayi Weng's Learning Without Gradients Against the Source and the Logs"
 emoji: "🧱"
 topics: ["ai", "llm", "codex", "エージェント", "評価"]
+published_at: "2026-12-31"
 ---
 
 Here's the conclusion up front.
 
 > Jiayi Weng's "Heuristic Learning" is **learning that updates code instead of neural network weights**. Codex grew a rule-based Atari Breakout policy from 387 points to 864, the game's theoretical maximum. But the core of the story isn't "if-else beat a neural net." The claim is that **hand-written rules didn't fall out of use because they were weak, but because they were expensive to maintain, and coding agents changed that cost curve.** Reading the public logs shows one more thing: the approach is cheap because it runs in **an environment where the same failure can be replayed the same way, as many times as you like**. My reading is that there are two conditions to take away: clear feedback, and deterministic replay.
+
+## In plain words
+
+The usual way to make an AI good at a game is to have a "neural network" practice it an enormous number of times. Jiayi Weng, reported to be an engineer at OpenAI, tried something else: having a code-writing AI write the way to play as an ordinary program (a set of rules like "if the ball is on the left, move left"), then showing it recordings of where it failed and having it rewrite the program. In Breakout, this reached a perfect score.
+
+Weng's argument: hand-written rules didn't fall out of use because they were weak. They fell out of use because keeping them fixed took too much work, and AI can now take on that work. I read Weng's blog and the published experiment records (I didn't run the programs).
+
+What the records show is that this approach moves fast because it runs inside a game where the same failure can be replayed exactly the same way as many times as you like. Even the record of checking the perfect score three times was the same game traced three times. To use it somewhere like a web service, where results shift a little every time, I think you first need a way to reproduce failures in the same form.
 
 ## About this article
 
@@ -19,13 +28,13 @@ Honest disclosure first: **I wasn't able to watch the video itself.** Douyin wou
 
 I also read the experiment logs in the repository (`trials.jsonl` and `summary.csv`) and the Breakout evaluation script (`heuristic_breakout.py`). **I didn't run the code, so I haven't reproduced the 864.** When I write "the logs show" below, I mean what I read in the published CSV and JSONL files and the script.
 
-Press coverage describes the author as a post-training engineer at OpenAI ([36Kr](https://eu.36kr.com/en/p/3804063094841088), among others; the posts themselves don't state his affiliation). The posts carry a disclaimer that they are personal views, unrelated to the company's positions or work.
+Press coverage describes the author as a post-training engineer at OpenAI ([36Kr](https://eu.36kr.com/en/p/3804063094841088), among others; the posts themselves don't state an affiliation). The posts carry a disclaimer that they are personal views, unrelated to the company's positions or work.
 
 ## What happened
 
-It started with something mundane. In his spare time, the author maintains [EnvPool](https://github.com/sail-sg/envpool), a library of reinforcement-learning environments. Running a neural net on every CI run is heavy, so he wanted a **cheap policy** to check that the environments behave correctly. He had Codex (gpt-5.4) write a rule-based policy that uses no neural net.
+It started with something mundane. Outside of work, the author maintains [EnvPool](https://github.com/sail-sg/envpool), a library of reinforcement-learning environments. Running a neural net on every CI run is heavy, so the author wanted a **cheap policy** to check that the environments behave correctly. The author had Codex (gpt-5.4) write a rule-based policy that uses no neural net.
 
-The results went far beyond what he expected. Here are the source's numbers.
+The results went far beyond what the author expected. Here are the source's numbers.
 
 | Task | Result (numbers from the source) |
 | --- | --- |
@@ -80,7 +89,7 @@ Anyone who works on the web has seen this somewhere. The author's conclusion:
 
 > Many heuristics were not useless; they were simply too expensive to maintain. Coding agents change that maintenance curve.
 
-He uses a textile analogy. Before the industrial revolution, hand spinning collapsed under stability and upkeep costs once it scaled up. The spinning machine changed the production-capacity curve; coding agents change the maintenance curve for heuristics.
+The source uses a textile analogy. Before the industrial revolution, hand spinning collapsed under stability and upkeep costs once it scaled up. The spinning machine changed the production-capacity curve; coding agents change the maintenance curve for heuristics.
 
 Then comes the line the source puts both at its opening and in its conclusion.
 
@@ -90,11 +99,11 @@ It's a play on the RLVR-era slogan "anything verifiable starts to be solvable."
 
 ## Turning forgetting into an engineering process
 
-The wall Continual Learning keeps hitting is catastrophic forgetting in neural nets: learn something new, and old abilities get overwritten. The author doesn't claim HL never forgets. He states plainly that **HL forgets too**. A new rule breaks an old scenario. A new test is too narrow and the policy learns to game it. Rules pile up until the agent itself can't maintain them.
+The wall Continual Learning keeps hitting is catastrophic forgetting in neural nets: learn something new, and old abilities get overwritten. The author doesn't claim HL never forgets. The source states plainly that **HL forgets too**. A new rule breaks an old scenario. A new test is too narrow and the policy learns to game it. Rules pile up until the agent itself can't maintain them.
 
 The difference is that the defense against forgetting **becomes an engineering process**. Old abilities can be pinned down as regression tests, fixed-seed replays, golden traces, failure videos, version diffs, and explicitly written-down "directions that failed."
 
-On top of that, he says a healthy HS needs two operations.
+On top of that, the source says a healthy HS needs two operations.
 
 1. **Absorb feedback**: write new failures, logs and rewards back into the system
 2. **Compress history**: fold a pile of local patches into a simpler, more maintainable form
@@ -109,11 +118,11 @@ The author adds one more concept. **Coupling complexity** is how many interlinke
 
 You can't measure it in lines of code. A 500-line policy with clear boundaries and full tests may be easy to maintain; 80 lines that all pull on each other can be a time bomb. Modularity and tests **move part of that complexity into the environment**. The stronger the model, the longer the context, and the better the memory and tools, the more the agent can carry.
 
-He is honest about the limits, too. In Montezuma's Revenge, one unattended run reached 400 points. But what it contained was an open-loop route that simply plays 86 macro actions in order. Some environments can't be solved with ordinary `if else`. On ImageNet, Source 1 wrote:
+The source is honest about the limits, too. In Montezuma's Revenge, one unattended run reached 400 points. But what it contained was an open-loop route that simply plays 86 macro actions in order. Some environments can't be solved with ordinary `if else`. On ImageNet, Source 1 wrote:
 
 > With what I know today, I cannot imagine an agent writing pure Python code, without a neural network, to solve ImageNet.
 
-Six months later, in the follow-up, the author returned to both of these "limits." Montezuma now averages 389,348 points over 31 openings. And a classifier using no neural net and no gradient descent reached 66.0% Top-1 on ImageNet, beating AlexNet's 56.5%. He also withdraws the reason Source 1 gave for the limit, "bounded by what code can express," noting that Python's expressiveness hasn't changed in six months. I haven't checked the follow-up's experiments. But it's worth recording the question he now asks himself: **was what he measured six months ago the limit of HL, or the limit of the coding agents of that time?**
+Six months later, in the follow-up, the author returned to both of these "limits." Montezuma now averages 389,348 points over 31 openings. And a classifier using no neural net and no gradient descent reached 66.0% Top-1 on ImageNet, beating AlexNet's 56.5%. The author also withdraws the reason Source 1 gave for the limit, "bounded by what code can express," noting that Python's expressiveness hasn't changed in six months. I haven't checked the follow-up's experiments. But it's worth recording the question the author now raises: **was what was measured six months ago the limit of HL, or the limit of the coding agents of that time?**
 
 ## What the logs show
 
@@ -156,7 +165,7 @@ From here on, this is further inference. Most real systems aren't deterministic.
 
 ### 3. "Sample efficiency" flips depending on which cost you count
 
-On the Atari57 comparison, the author himself adds this caveat.
+On the Atari57 comparison, the author adds this caveat.
 
 > This comparison is about environment interaction efficiency. It does not convert the cost of the coding agent reading logs, writing code, and watching videos into the total compute budget.
 
