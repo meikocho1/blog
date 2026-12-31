@@ -9,6 +9,14 @@ Here's the conclusion first.
 
 > **Everything I could verify checked out.** The GitHub repositories exist, and even the star counts match the time of writing. Where the author hadn't tried something, the article says "I haven't tried it." On top of that, **one prescription that can't possibly be disproved** is mixed into the article. Readers can't see the boundary. **Accuracy carries over to the parts that aren't accurate.**
 
+## In plain words
+
+Pluvio9yte wrote a guide in Chinese on how to use a model called ChatGPT Pro. I checked how much of it holds up.
+
+The programs it introduces exist, and the number of "stars" users have given them also matched what was true when it was written, as far as I checked. Where the author hadn't tried something, the guide says so. But it also gives one prescription: if answers come fast and poor, you have been routed to a downgraded (weaker) model, so chat on your phone (and on the web version, wait for it to recover). There is no situation that would show the prescription was wrong. Whether things get better or you end up waiting, it never counts as a miss. Note that I don't subscribe to Pro, and I haven't confirmed that this routing happens.
+
+When true statements sit side by side, readers can't see where they end and the uncheckable ones begin. When you write down a procedure, add one line saying what you would see if it didn't work.
+
 ## About this article
 
 The original is [an X Article by @Pluvio9yte (雪踏乌云)](https://x.com/Pluvio9yte/status/2097627175193366621), "万字长文如何百分百榨干ChatGPT Pro，发挥超出1000美金价值" ("A ten-thousand-character guide to squeezing 100% out of ChatGPT Pro and getting more than $1,000 of value," September 9, 2026, in Chinese). It explains how to use the ChatGPT Pro model across five sections.
@@ -66,7 +74,7 @@ Let me look at it in three parts.
 
 ![Looking at a thermometer with no scale. The needle is moving but there are no numbers anywhere](/images/the-star-count-was-right/en/02-a-gauge-with-no-scale.webp)
 
-While I'm at it, the number in the title also has no basis in the body. "人们对 ChatGPT Pro 的开发程度不足 10%" (people use less than 10% of ChatGPT Pro's potential). What counts as 100%? It isn't written anywhere. This doesn't affect the substance of the article, so I think it's the kind of number you can let pass as a headline figure.
+While I'm at it, the number in the opening line also has no basis in the rest of the article. "人们对 ChatGPT Pro 的开发程度不足 10%" (people use less than 10% of ChatGPT Pro's potential). What counts as 100%? It isn't written anywhere. This doesn't affect the substance of the article, so I think it's the kind of number you can let pass as a headline figure.
 
 ## Accuracy carries over to the parts that aren't accurate
 
@@ -86,7 +94,7 @@ I do the same thing on this blog myself. The section where I counted primary sou
 
 I think the most usable part of this article is actually neither the OSS nor the downgrade workaround, but **section 3**.
 
-> 在 Codex 里面，其实也能够进行 ChatGPT 类似于网页端的对话。但与直接在网页端对话不同的是，**Codex 里的对话具有当前项目的上下文**。
+> 在 Codex 里面，其实也能够进行 ChatGPT 类似于网页端的对话。但与直接在网页端对话不同的是，**Codex 里的对话具有当前项目的上下文**(...)。
 >
 > （Inside Codex, you can actually have a conversation with ChatGPT similar to the web version. But unlike chatting directly on the web, **the conversation in Codex has the context of the current project**.）
 

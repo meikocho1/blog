@@ -1,5 +1,5 @@
 ---
-title: "「RAGはグラフに置き換わった」は本当か — Microsoft・Stanford・Anthropic が選んだのは3つの別の道だった"
+title: "「RAGはグラフに置き換わった」の出典を辿る"
 emoji: "🔍"
 type: "idea"
 topics: ["rag", "ai", "llm", "claudecode", "検索"]
@@ -8,6 +8,14 @@ published_at: "2026-08-02"
 source: x-article
 audience: engineer
 ---
+
+## ざっくり言うと
+
+RAG（検索してから答える方式）は、関係する資料を探して人工知能（AI）に渡してから答えさせるやり方です。これが Microsoft、Stanford、Anthropic では「グラフ」（知識を点と線で結んだ図）に置き換わった、と題する投稿が X で120万回表示されました。確かめてみると、3者のしていることは別々でした。投稿の本文は読めず、調べたのは題名と表紙画像の主張です。
+
+開発責任者の Cherny さんの発言によると、Anthropic の開発用 AI「Claude Code」は、事前の索引も図も作らず、その場でファイルを文字検索して読みます。一方で Anthropic は、RAG の改良手法も公開しています。Microsoft の GraphRAG は実在しますが RAG の一種で、資料全体の主なテーマを問うような質問向けです。Stanford の研究は、文章と、ものどうしの関係が混ざった資料の検索がまだ難しいことを測る試験と、グラフを使って RAG を広げる研究でした。
+
+つまり、問いの形で向く道具が変わります。答えがどこか1か所にあるなら、探せば足ります。全体の姿を問うなら、費用をかけて前もって図を作る価値が出てきます。
 
 ## この記事について
 
@@ -43,9 +51,11 @@ Claude Code の作者であり Anthropic で Claude Code を率いる Boris Cher
 
 ### agentic search とは何か
 
-Cherny 氏の説明はこうです。
+Latent Space のポッドキャストでのやり取りはこうです。前半は聞き手の Swyx 氏の言い換えで、Cherny 氏が後半を補っています。
 
-> エージェントに、必要なだけの検索サイクルで情報を探させること。**glob や grep のような普通のコード検索ツールを使って。**
+> Swyx: エージェントに、必要なだけの検索サイクルで調べさせるということですね。
+>
+> Cherny: **普通のコード検索を使うだけです。glob や grep のような。**
 
 つまり中身はこうです。
 
@@ -165,7 +175,7 @@ GitHub リポジトリにこう書かれています。
 
 > 提供されるコードはデモンストレーションとして機能するものであり、**Microsoft が公式にサポートする提供物ではない。**
 
-「Microsoft で RAG を置き換えた」という主張との距離は、ここで測れます。Microsoft は今も Azure AI Search などでベクトル検索を主力として提供しています。
+「Microsoft で RAG を置き換えた」という主張との距離は、ここで測れます。Microsoft は今も [Azure AI Search でベクトル検索を提供しています](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)。
 
 ---
 
@@ -179,13 +189,13 @@ Stanford CS（Jure Leskovec 教授のグループ他）と Amazon による **ST
 
 そして、その結論がこれです。
 
-> 我々の実験は、STaRK が**現在の検索システムおよび LLM システムにとって重大な課題を提示する**ことを示しており、**より能力の高い検索システムを構築する必要性**を示している。
+> 我々の実験は、STaRK が**現在の検索システムおよび LLM システムにとって重大な課題を提示する**ことを示唆しており、**より能力の高い検索システムを構築する必要性**を示している。
 
 つまり Stanford の貢献は「グラフで解決した」ではなく、**「これは難しく、まだ解けていない」を測定可能にしたこと**です。
 
 ### RAGNET — 「RAG を拡張した」と書いてある
 
-もう1つ、Stanford の関連研究（Sinha, Halal, Pondoc, Potts, Kiela, 2025）の要旨にこうあります。
+もう1つ、Stanford の関連研究（Kunal Sinha 氏の学位論文、2025。協力者は Halal・Pondoc の両氏、指導教員は Potts・Kiela の両氏）の要旨にこうあります。
 
 > GraphRAG における近年の研究は、グラフからデータを検索するように **RAG を拡張（extended RAG）**し、グラフ構造が伝える情報の豊かさと簡潔さから利益を得てきた。
 
@@ -266,7 +276,7 @@ Stanford CS（Jure Leskovec 教授のグループ他）と Amazon による **ST
 
 この記事で検証したのは**タイトルの主張とカバー画像**です。この2つは単独で検証可能で、そこに示された「Anthropic で RAG がグラフに置き換わった」は事実と異なります。ただし**本文がもっと慎重な書き方をしている可能性は残ります**（たとえば本文では「置き換えた」ではなく「別のアプローチを取った」と書いているかもしれません）。
 
-一方、この記事で提示した3社の実態は、すべて一次情報および本人の発言で確認済みです。
+一方、この記事で書いた3社の実態は、末尾の参考に挙げた資料で確かめた範囲のものです（Azure AI Search の点は2026年12月26日に確認し、出典を追加しました）。
 
 ---
 
@@ -292,6 +302,7 @@ Stanford CS（Jure Leskovec 教授のグループ他）と Amazon による **ST
 - Microsoft Research — [GraphRAG 公式ドキュメント](https://microsoft.github.io/graphrag/) / [GitHub](https://github.com/microsoft/GraphRAG)
 - Microsoft Research — [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/)（2024年4月）
 - Microsoft Research — [GraphRAG: New tool for complex data discovery now on GitHub](https://www.microsoft.com/en-us/research/blog/graphrag-new-tool-for-complex-data-discovery-now-on-github/)（2024年7月2日）
+- Microsoft Learn — [Vector search in Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)（2026年12月26日に確認）
 - Stanford — [STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases](https://stark.stanford.edu/)（NeurIPS 2024、[arXiv](https://arxiv.org/html/2404.13207v2)）
 - Stanford — [RAGNET: End-to-end Training for Neural Graph Retrieval](https://purl.stanford.edu/wc013kk1260)（2025）
 - Boris Cherny 氏の発言について — Latent Space ポッドキャストおよび複数メディアの引用

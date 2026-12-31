@@ -7,7 +7,7 @@ published_at: "2026-12-17"
 
 Here is the conclusion up front.
 
-> A usage guide for GPT-6.3 Astra that spread on X builds on the official OpenAI guide's "remove old rules one at a time and test". Its numbers matched the official announcement. But when I went over my own Codex config the same way, only one formatting rule was a candidate for removal, and I kept it. What I changed were the model names I had written into the instructions file (`gpt-6-astra`, `gpt-5.6-sol`) and the default reasoning effort.
+> A usage guide for GPT-6.3 Astra that spread on X builds on the official OpenAI guide's "remove old rules one at a time and test". The numbers I could check matched the official announcement. But when I went over my own Codex config the same way, only one formatting rule was a candidate for removal, and I kept it. What I changed were the model names I had written into the instructions file (`gpt-6-astra`, `gpt-5.6-sol`) and the default reasoning effort.
 >
 > I have two views. First, before "delete rules", it is faster to look at the model names and effort written into your config. Second, the conditions the official guide attaches get thinner in the steps the guide recommends. "Remove rules one at a time and compare on the same tasks" is in the body but not in the first night's steps, and the condition "if your app displays progress updates, specify how often" has been replaced by a different condition. For the latter, I also put the line into my config without checking.
 
@@ -41,7 +41,7 @@ Its basis is the first instruction in OpenAI's official guide. The official sent
 
 > Start with your existing prompt. Try removing broad instructions about formatting, coding style, and frontend design one at a time.
 
-The guide turns this into a table of what to delete, in order. First to go are formatting rules such as "always write a summary and next steps at the end" and "use bullet points". Next is the rule, in tasks that have tests, of "stop and confirm after every change". What to keep are design conventions, security boundaries, and the output formats that an app reads. After deleting, it lists three lines to add: how to respond to pushback, not stopping at obstacles, and progress reporting. They come from five excerpts of Codex's system prompt that the official guide quotes as "a starting point when you want to tune specific behavior", and the three were pulled out by a post from Vox that the guide introduces.
+The guide turns this into a table of what to delete, in order. First to go are formatting rules such as "always write a summary and next steps at the end" and "use bullet points". Generic lectures on code style and long lists of frontend taste rules are also on the delete side. Next is the rule, in tasks that have tests, of "stop and confirm after every change". What to keep are design conventions, the design tokens of an existing product (its fixed values for color, spacing and so on), security boundaries, and the output formats that an app reads. After deleting, it lists three lines to add: how to respond to pushback, not stopping at obstacles, and progress reporting. They come from five excerpts of Codex's system prompt that the official guide quotes as "a starting point when you want to tune specific behavior", and the three were pulled out by a post from Vox that the guide introduces.
 
 The other pillars are that Pro mode and Ultrafast can't be used with 6.3, that Persistent mode, which keeps running for a long time, eats your usage allowance if it can't measure "done", and that you should start with medium effort.
 
@@ -49,7 +49,7 @@ The other pillars are that Pro mode and Ultrafast can't be used with 6.3, that P
 
 The guide's numbers that I could check against the official announcement were correct. Terminal-Bench 4.1 at 67.3% ($4.40 per task); usage limits on Plus, Pro and Business at three times those of GPT-6.2 Astra; sites built from 855 prompts preferred nearly four times out of five against the GPT-6.2 Astra versions; and, with Persistent mode, the correct-answer rate on research-level math problems that were unresolved when first posed going from 67.3% at max effort to 78.5%, and KernelGen 1P going from 60.8% at max effort to 76.5%. The migration steps for Pro mode and Ultrafast are also almost the same wording as the official guide.
 
-The recommendation on effort is in the official material too.
+On effort, what the official material has is not a recommendation to use medium but a benchmark result measured at medium.
 
 > At medium effort, a setting people more commonly use for day-to-day work, GPT‑6.3 Astra achieves the highest scores and the lowest cost per task across key benchmarks.
 
@@ -69,7 +69,7 @@ This is what I most want to write about in this article. Following the guide, I 
 
 The model in `~/.codex/config.toml` was already `gpt-6.3-astra`. I use neither Pro mode nor Ultrafast anywhere. The settings the guide says will "break" were not in my setup.
 
-The shared instructions file `~/.codex/AGENTS.md` was 24 lines before the change. Searching for the formatting rules the guide says to remove first, the hit is one line: "Report results, changed locations, verification results and remaining constraints concisely in Japanese" (my translation). The official guide also gives, as an example, removing an instruction to "always attach a summary and next steps" if your app only needs a one-line status update, so by the guide's standard this is the first thing to remove and test. I kept it. It is the report shape I read every time, and I haven't compared it against a version without it.
+The shared instructions file `~/.codex/AGENTS.md` was 24 lines before the change. Searching for the formatting rules the guide says to remove first, the hit is one line: "Report results, changed locations, verification results and remaining constraints concisely in Japanese" (my translation). I counted only formatting rules here, not rules about code style or appearance. The official guide also gives, as an example, removing an instruction to "always attach a summary and next steps" if your app only needs a one-line status update, so by the guide's standard this is the first thing to remove and test. I kept it. It is the report shape I read every time, and I haven't compared it against a version without it.
 
 What had gone stale was somewhere else.
 
@@ -85,7 +85,7 @@ Here is what I changed. I changed the parent (`config.toml`) effort from `high` 
 
 ### Look at the names before "delete"
 
-The guide pictures half of its readers as people who pasted in an old 400-line `AGENTS.md`. For them, "delete" works, I think. But in my 24 lines, there was one candidate to remove, and what needed fixing was names.
+The guide pictures half of its readers as people who pasted in an old 400-line `AGENTS.md`. For them, "delete" works, I think. But in my 24 lines, there was one formatting rule that was a candidate to remove, and what needed fixing was names.
 
 My view is that what to look at first on a model update is the model names and effort written into your config and instructions file. The reason is that I think the harm of a rule is about "makes the new model slightly duller" (I haven't compared), while an outdated name points the division of labor itself at an old model. My setup, in principle, left implementation to a `gpt-5.6-sol` worker. I thought I had moved the parent to 6.3, but the side doing the work was still on 5.6. Both the guide and the official material cover migration steps that rewrite `model` in an API call. What they don't cover is the model names written into the prose of the instructions file or into subagent definitions.
 

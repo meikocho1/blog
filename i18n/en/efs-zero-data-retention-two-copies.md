@@ -17,6 +17,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+A company using AI may not want its internal text kept by the AI provider. Yet misuse split across many requests can only be spotted by looking at them together. Anthropic's Enterprise Frontier Safeguards (EFS), a misuse-monitoring arrangement for businesses, puts the records needed for that in storage on the customer's own cloud. The aim is to use the top models while the provider retains no data.
+
+According to the documentation, there is a sealed copy that the customer cannot read (kept up to 28 days) and a copy the customer's team can read (up to 30 days). On Anthropic's developer service, excluding the AWS version and the like, you can choose not to save the readable one. When monitoring flags a suspicious case, the customer's team, not Anthropic's staff, investigates it. Cases are expected to be rare, but the reply is due in seven days, and no notification arrives automatically.
+
+As I read it, the copies do not disappear; who owns them and who investigates moves to the customer. I have not tried it, but before adopting it you need to decide who may see the readable copy and who checks each business day for new cases.
+
 ## About this post
 
 What I read: the announcement (the English version; the body at the Japanese URL was also in English), and these pages of the developer documentation: the EFS overview, customer-owned storage, Safety Case review, the Safety Case file format, the FAQ, and the data retention page. I have not read the security whitepaper, the September threat intelligence report, or the Safety Cases API page.
@@ -31,9 +39,9 @@ What catches this is "automated safety monitoring", which looks at patterns span
 
 The data retention page gave a more direct reason.
 
-> These models require 30-day data retention and are not available under ZDR unless expressly authorized by Anthropic.
+> Covered Models require 30-day data retention unless your organization qualifies to use them with zero data retention.
 
-"These models" are the six models: Claude Fable and Mythos at 5, 5.1, and 5.2. A company under a ZDR contract can't use the top-tier models as is, without Anthropic's individual authorization. The paths until now were to set 30-day retention for specific workspaces only, or to use Anthropic-managed storage. EFS is a third path, where the data stays on the customer's side.
+The quote is the wording as of December 25, 2026, when I rechecked it. At publication it said the models were "not available under ZDR unless expressly authorized by Anthropic." The "Covered Models" are seven: Claude Fable and Mythos at 5, 5.1, and 5.2, plus Claude Opus 5.6 (at publication, the six without Opus 5.6). A company under a ZDR contract can't use the top-tier models as is unless it qualifies. The paths until now were to set 30-day retention for specific workspaces only, or to use Anthropic-managed storage. EFS is a third path, where the data stays on the customer's side.
 
 ## The data stays in the customer's bucket
 

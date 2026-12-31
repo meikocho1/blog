@@ -1,9 +1,17 @@
 ---
-title: "Stop Building AI Agents as a Queue: Design Them as Graphs, Not Chains"
+title: "Checking \"Graph Engineering\" Against Anthropic's Documentation"
 emoji: "🕸️"
 topics: ["claudecode", "ai", "claude", "llm", "設計"]
 published_at: "2026-08-01"
 ---
+
+## In plain words
+
+When you ask an AI to do a somewhat complex job, it tends to become a single line of steps, such as "read → summarize → compare → write a report." MIKE's article argues for rebuilding this into a shape that branches and merges (a graph), using a feature of Claude Code, Anthropic's AI coding tool, as the example. I read it while checking the facts against Anthropic's official information.
+
+According to Anthropic, when one AI keeps working for a long time within a single working memory, it may quit partway and say "done," go easy when grading its own results, or drift from the original request. Adding more steps to the single line does not fix this. So the article advises cutting the job into pieces and handing each to a fresh AI, running unrelated pieces at the same time, and having a separate AI try to disprove each finding before accepting it.
+
+The article's argument is that how the work is connected affects speed, cost, and reliability more than how smart the AI is. For short jobs, though, a single line is enough. Anthropic also says that this mechanism, which runs several AIs according to a plan, can use much more AI capacity and suits complex, high-value work.
 
 ## About this article
 
@@ -299,7 +307,7 @@ These are the pitfalls the original lists. Every one of them is the "it runs, bu
 
 On the sixth, Anthropic's own guidance is blunt.
 
-> Most tasks don't need a panel of five reviewers.
+> Most traditional coding tasks do not need a panel of 5 reviewers.
 
 A graph, like any other architectural decision, **has to earn its orchestration cost.** A quick one-shot prompt is still the right tool for a quick one-shot job. The official post also says outright that workflows "can use significantly more tokens" and are "best suited to complex, high-value tasks."
 
@@ -336,7 +344,7 @@ These are concrete examples from the original. The official patterns they corres
 
 In the interest of honesty.
 
-The original gives a real-world example, saying that "the rewrite of Bun's runtime from Zig to Rust was exactly this shape," but **I couldn't confirm this in primary sources.** It doesn't affect the backbone of the article's argument, but please avoid citing it as fact.
+The original gives a real-world example, saying that "the rewrite of Bun's runtime from Zig to Rust was exactly this shape," and Anthropic's official blog post "[A harness for every task: dynamic workflows in Claude Code](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code)" also says "Bun was rewritten from Zig to Rust using workflows." The post alone doesn't tell us, though, whether it matched the graph drawn here in every detail. (Corrected December 25, 2026: this section used to say I could not confirm it in primary sources.)
 
 The three failure modes, the six pattern names, worktree isolation, the model-inheritance behavior, the token limit, and enabling via `/config` have all been confirmed in Anthropic's official post and docs.
 

@@ -1,9 +1,17 @@
 ---
-title: "Did Graphs Really Replace RAG? Microsoft, Stanford, and Anthropic Went Three Different Ways"
+title: "Tracing the Source of \"Graphs Replaced RAG\""
 emoji: "🔍"
 topics: ["rag", "ai", "llm", "claudecode", "検索"]
 published_at: "2026-08-02"
 ---
+
+## In plain words
+
+RAG (retrieval-augmented generation) means searching for relevant material and handing it to an AI before it answers. A post on X with a title claiming that at Microsoft, Stanford, and Anthropic it had been replaced by "graphs" (diagrams linking pieces of knowledge as dots and lines) was viewed 1.2 million times. When I checked, the three were doing different things. I could not read the post's body, so what I examined is the claim in its title and cover image.
+
+According to Cherny, who leads the development of Claude Code, Anthropic's AI for software development, it builds no index or graph in advance; it searches files for text on the spot and reads them. Anthropic has also published a way to improve RAG. Microsoft's GraphRAG is real, but it is a kind of RAG, meant for questions such as what the main themes of a whole body of material are. Stanford's work was a test showing that searching material that mixes text with relationships between items is still hard, and research that extends RAG with graphs.
+
+So the shape of the question decides which tool fits. If the answer sits in one place, searching is enough. If you are asking about the big picture, paying to build a graph beforehand starts to be worth it.
 
 ## About this article
 
@@ -38,9 +46,11 @@ On the Latent Space podcast he goes further. Agentic search beat RAG "**by a lot
 
 ### What is agentic search?
 
-Here is how Cherny describes it.
+Here is the exchange on the Latent Space podcast. The first half is the host Swyx paraphrasing, and Cherny adds the second half.
 
-> Letting the agent search for information through as many search cycles as it needs, **using ordinary code-search tools like glob and grep.**
+> Swyx: And agentic RAG, meaning you just let it look up in however many search cycles it needs.
+>
+> Cherny: **Just using regular code searching, you know, glob, grep, just regular code search.**
 
 So in practice it looks like this.
 
@@ -144,7 +154,7 @@ The key is **the pre-generation in step 4.** You build ahead of time a structure
 
 The GraphRAG GitHub repository carries an explicit warning.
 
-> ⚠️ **Warning: GraphRAG indexing can be an expensive operation.** Read all of the documentation to understand the process and costs involved, and start small.
+> ⚠️ **Warning: GraphRAG indexing can be an expensive operation**, please read all of the documentation to understand the process and costs involved, and start small.
 
 Microsoft Research's own summary is frank, too.
 
@@ -158,9 +168,9 @@ In other words, it's a **scale.** It is not unconditionally good.
 
 The GitHub repository says this.
 
-> The code provided serves as a demonstration, and is **not an officially supported Microsoft offering.**
+> Please note that the provided code serves as a demonstration and is **not an officially supported Microsoft offering.**
 
-That tells you how far this is from the claim that "Microsoft replaced RAG." Microsoft still offers vector search as a mainstay in products such as Azure AI Search.
+That tells you how far this is from the claim that "Microsoft replaced RAG." Microsoft still [offers vector search in Azure AI Search](https://learn.microsoft.com/en-us/azure/search/vector-search-overview).
 
 ---
 
@@ -174,15 +184,15 @@ The third organization. This is where the claim drifts furthest from reality.
 
 And this is its conclusion.
 
-> Our experiments show that STaRK **presents significant challenges for current retrieval and LLM systems**, indicating the **need for more capable retrieval systems.**
+> Our experiments suggest that STaRK **presents significant challenges to the current retrieval and LLM systems**, highlighting the **need for more capable semi-structured retrieval systems.**
 
 So Stanford's contribution is not "we solved it with graphs." It is that **they made "this is hard and still unsolved" measurable.**
 
 ### RAGNET — it says "extended RAG"
 
-There is another piece of related Stanford work (Sinha, Halal, Pondoc, Potts, Kiela, 2025). Its abstract says this.
+There is another piece of related Stanford work (Kunal Sinha's thesis, 2025, with Halal and Pondoc as contributors and Potts and Kiela as advisors). Its abstract says this.
 
-> Recent work on GraphRAG has **extended RAG** to retrieve data from graphs, benefiting from the richness and conciseness of the information the graph structure conveys.
+> Recent work in GraphRAG has **extended RAG** to retrieve data from graphs and thereby benefit from the richness and compactness of information communicated by the graph structure.
 
 **Extended RAG.** An extension. Not "replaced."
 
@@ -261,7 +271,7 @@ I'll be honest about this.
 
 What I checked in this article is **the claim in the title and the cover image.** Those two can be verified on their own, and the claim they present, that "RAG was replaced by graphs at Anthropic," is not true. However, **it's possible the body is written more cautiously** (for example, it might say "took a different approach" rather than "replaced").
 
-On the other hand, everything I've laid out about what the three organizations actually did has been confirmed against primary sources and their own statements.
+On the other hand, what I've written about the three organizations goes only as far as I could check in the sources listed at the end (I checked the Azure AI Search point and added its source on December 26, 2026).
 
 ---
 
@@ -287,6 +297,7 @@ If you run into the line "RAG is over," there is one question to ask back.
 - Microsoft Research — [GraphRAG official documentation](https://microsoft.github.io/graphrag/) / [GitHub](https://github.com/microsoft/GraphRAG)
 - Microsoft Research — [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/) (April 2024)
 - Microsoft Research — [GraphRAG: New tool for complex data discovery now on GitHub](https://www.microsoft.com/en-us/research/blog/graphrag-new-tool-for-complex-data-discovery-now-on-github/) (July 2, 2024)
+- Microsoft Learn — [Vector search in Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/vector-search-overview) (checked December 26, 2026)
 - Stanford — [STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases](https://stark.stanford.edu/) (NeurIPS 2024, [arXiv](https://arxiv.org/html/2404.13207v2))
 - Stanford — [RAGNET: End-to-end Training for Neural Graph Retrieval](https://purl.stanford.edu/wc013kk1260) (2025)
 - On Boris Cherny's statements — the Latent Space podcast and quotations in multiple outlets

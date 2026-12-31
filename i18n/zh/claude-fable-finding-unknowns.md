@@ -1,15 +1,23 @@
 ---
-title: "AI 编程的质量，取决于“你不知道的事”：Claude Fable 5 实战指南解读"
+title: "整理 Claude Fable 5 的官方指南"
 emoji: "🗺️"
 topics: ["claudecode", "ai", "llm", "claude", "生成ai"]
 published_at: "2026-07-25"
 ---
 
+## 用大白话说
+
+明明是按要求做的，成品却总觉得哪里不对。Anthropic 的 Thariq Shihipar 写道，对公司的人工智能（AI）"Claude Fable 5"，自己感到限制工作质量的，是能不能把自己"还不清楚的事（包括还没决定的事）"弄明白。
+
+指示是地图，实际干活的地方是现地。AI 碰到地图上没有的地方，只能猜你想要什么来做决定，交给它的活越大，猜的次数越多。所以动手之前，Shihipar 让 AI 一次问一个问题，或者让 AI 做出几种不同方案的样品，摆在一起，自己看了再给出反应；做完之后，据其所说，会让 AI 就改动内容出小测验，自己通过了才把改动合并进去。
+
+我读下来的意思是：与其打磨措辞，不如把自己还没决定的事挖出来。我认为，只要在让它动手之前加一句"针对接下来要做的东西，问问我还没决定的事"，体验就会不一样。
+
 ## 关于这篇文章
 
 我来读一读 Anthropic 的 Thariq Shihipar 写的 [A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns)（2026 年 7 月 6 日），并整理其中的观点：**“把工作交给 AI 智能体时，质量不取决于模型的性能，而取决于你自己的 unknowns（尚未弄清的事）有多少”**，以及落地的具体做法。
 
-原文是一篇五分钟左右就能读完的短文，但里面的内容，作为“明天就能用的提示词集”相当实用。这篇文章在把原文主张讲透的同时，整理成可以直接放进实际工作流的形式。
+原文是一篇两分钟左右（按页面标注）就能读完的短文，但里面的内容，作为“明天就能用的提示词集”相当实用。这篇文章在把原文主张讲透的同时，整理成可以直接放进实际工作流的形式。
 
 ---
 
@@ -89,7 +97,7 @@ published_at: "2026-07-25"
 
 ## 3. 实现之前（Pre-implementation）
 
-从这里开始是实践部分。原文列出了四种方法。
+从这里开始是实践部分。原文为实现前阶段列出了五种方法。第一种是 Blind spot pass（让 Claude 找出你自己没注意到的地方）。下面依次看其余四种。
 
 ### 3-1. 头脑风暴与原型
 
@@ -337,7 +345,7 @@ vendor/rate-limiter 里的那个 Rust crate，正好实现了我想要的退避�
 ## 参考
 
 - 原文：[A field guide to Claude Fable 5: Finding your unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns) — Thariq Shihipar (Anthropic)，2026 年 7 月 6 日
-- 相关文章：[Building verification loops in Claude Code with skills](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) — 2026 年 7 月 21 日
+- 相关文章：[Building verification loops in Claude Code with skills](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills) — 2026 年 7 月 22 日
 - [Claude Code 文档](https://code.claude.com/docs/en/overview)
 
 注：本文中的提示词示例，是笔者根据原文所载的英文提示词翻译而来。想确认语气和细微差别的读者，请参阅原文。

@@ -1,13 +1,21 @@
 ---
-title: "MCP Went from a Standard for Connecting to Plumbing You Can Leave Running: What It Meant, and What Changes on 2026-07-28"
+title: "What Changes in the MCP 2026-07-28 Specification"
 emoji: "🔌"
 topics: ["mcp", "claude", "ai", "llm", "設計"]
 published_at: "2026-07-30"
 ---
 
+## In plain words
+
+There is a shared rule for the socket through which AI uses outside tools and data. It is called MCP (Model Context Protocol), and the revision of July 28, 2026 changed its foundations.
+
+Until now it worked like a phone call: first you opened a line and introduced yourselves, and the other side remembered who it was talking to. From now on it works like a letter: every single request states the version in use and what the sender can do. The receiving side (the server) no longer has to remember earlier exchanges, so you can line up many of them and any one can take the request. It can also be placed in environments that run only when called.
+
+I read this as MCP going from a standard for connecting things to plumbing you can leave running in your production setup. If you only use it, there is nothing to do right now, and support in Claude products is rolling out in stages. Deprecated features do not stop working right away, but people who build servers would do well to add the newly required reply that tells clients which versions and features the server supports, and to check whether they use any deprecated features.
+
 ## About this article
 
-On July 28, 2026, the fifth revision of the Model Context Protocol (MCP), **MCP 2026-07-28**, was published. Based on Anthropic's announcement, [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude), and the [spec's changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), I'll walk through:
+On July 28, 2026, the fifth version of the Model Context Protocol (MCP), **MCP 2026-07-28**, was published. Based on Anthropic's announcement, [Bringing MCP 2026-07-28 to Claude](https://claude.com/blog/bringing-mcp-2026-07-28-to-claude), and the [spec's changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), I'll walk through:
 
 - **What problem MCP was created to solve in the first place** (what it has meant so far)
 - **What fundamentally changes in this revision** (going stateless, extensions, auth)
@@ -55,7 +63,7 @@ That fact, that it has become a standard, is the very background of this revisio
 
 ---
 
-## Part 2: Where was MCP heading across five revisions?
+## Part 2: Where was MCP heading across five versions?
 
 MCP versions use the `YYYY-MM-DD` format, and the name is **the date a backward-incompatible change landed**. Compatible improvements don't bump the number. So every new version means someone judged, each time, that the fix was worth breaking things for.
 
@@ -67,7 +75,7 @@ MCP versions use the `YYYY-MM-DD` format, and the name is **the date a backward-
 | **2025-11-25** | OIDC Discovery support, metadata such as icons, incremental scope consent, URL-mode elicitation, Client ID Metadata Documents, **tasks added experimentally** | Fill in the details of real-world operation |
 | **2026-07-28** | **Going stateless**, formalizing extensions, production-grade authorization, a feature deprecation policy | Make it hold up as production infrastructure |
 
-Lined up like this, the direction is clear. It is **five years of movement from "works in a demo" to "can be operated in production."** And 2026-07-28 is the version that finally went after the biggest obstacle left at the end of that journey: **the assumption that you keep a connection open.**
+Lined up like this, the direction is clear. It is **about 20 months of movement from "works in a demo" to "can be operated in production."** And 2026-07-28 is the version that finally went after the biggest obstacle left at the end of that journey: **the assumption that you keep a connection open.**
 
 ---
 
@@ -110,8 +118,7 @@ This translates directly into **running on serverless and at the edge**. For env
 
 In Anthropic's announcement, Figma's VP of Engineering said this:
 
-> 利用が増えていくなかで、我々のステートレスなアーキテクチャは一緒にスケールできる。
-> (As usage grows, our stateless architecture can scale along with it.)
+> As that usage grows, our stateless architecture can scale with it (...)
 
 From the user's side, the effect is lower running costs for MCP servers. You no longer need to stand up and maintain an always-on server, which lowers the bar for individuals and small teams to keep an MCP server published.
 
@@ -156,7 +163,7 @@ The most symbolic piece is the **deprecation of Dynamic Client Registration (DCR
 
 The finer points are also settling in a direction that helps production operation.
 
-- The authorization response should include `iss` (the issuer), and clients **must validate it** (RFC 9207)
+- The authorization response should include `iss` (the issuer), and clients **must validate it when it is present** (RFC 9207)
 - Client credentials are **bound to the authorization server that issued them**. Store them keyed by issuer, never reuse them with a different authorization server, and re-register when the authorization server changes
 
 In short, it's a tightening from "it's fine as long as it works" to "it runs safely in someone else's environment."
@@ -226,7 +233,7 @@ Two things you can reasonably expect in the medium term:
 
 The authorization work this time is effectively a change for admins. On Anthropic's side, **Enterprise-managed auth** is provided, a mechanism where admins distribute connectors organization-wide through the identity provider. Once an admin approves, users inherit access through their existing IdP groups and are already connected at first login, so there is zero setup work for end users.
 
-If you want to connect servers inside your internal network without exposing them, there are **MCP tunnels** (research preview). The positioning is that you need no inbound firewall rules, no public endpoint, and no origin IP allowlist.
+If you want to connect servers inside your internal network without exposing them, there are **MCP tunnels** (generally available on Claude Enterprise). The positioning is that you need no inbound firewall rules, no public endpoint, and no origin IP allowlist.
 
 ---
 
@@ -269,7 +276,7 @@ Having a feature lifecycle policy and a deprecation registry may matter more tha
 | Retiring features | Decided case by case | An official rule with a 12-month grace period |
 | Position | A standard for connecting | Plumbing you can leave running |
 
-MCP's first five years were a search for the answer to "how do we connect AI and tools?" What 2026-07-28 answers is the next question: **"how do we make what we've connected hold up in production?"**
+From its first version in November 2024 until now, MCP was a search for the answer to "how do we connect AI and tools?" What 2026-07-28 answers is the next question: **"how do we make what we've connected hold up in production?"**
 
 The quickest way to start is to look at the [spec](https://modelcontextprotocol.io/specification/2026-07-28/) and the [SDKs](https://modelcontextprotocol.io/docs/sdk). If you plan to put your own MCP server in Claude's [connector directory](https://claude.ai/directory/connectors), check the [submission steps](https://claude.com/docs/connectors/building/submission) as well.
 

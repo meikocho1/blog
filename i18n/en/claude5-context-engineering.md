@@ -1,9 +1,17 @@
 ---
-title: "Claude Code Threw Out 80% of Its System Prompt: The New Rules of Context Engineering for the Claude 5 Generation"
+title: "Context Engineering Rules for the Claude 5 Generation"
 emoji: "✂️"
 topics: ["claudecode", "claude", "ai", "llm", "プロンプトエンジニアリング"]
 published_at: "2026-08-04"
 ---
+
+## In plain words
+
+An artificial intelligence (AI) has a base set of instructions that it reads before a user's request even arrives. Thariq of Anthropic announced that they cut about 80% of these instructions in Claude Code, the company's AI for programming, for the latest models. According to the announcement, internal coding tests showed no measurable drop in scores.
+
+Behind the cut were instructions colliding with each other. When "leave explanations" and "don't write comments (notes inside a program)" arrive together, the AI spends extra effort sorting out the contradiction. So Anthropic dropped the blanket ban in favor of a basis for judgment: match the way the surrounding program is written.
+
+I think rules like "don't write comments" are a kind of debt that assumes how capable the AI was when they were written, and should be reviewed when you switch to a new AI. Still, where a team wants less variation in the output, keeping explicit rules is reasonable too.
 
 ## About This Article
 
@@ -62,15 +70,11 @@ The thread lists six Then / Now pairs. I think the first three (rules, examples,
 
 The old system prompt had a sentence like this.
 
-> コードでは原則コメントを書くな。複数段落の docstring や複数行コメントブロックは絶対に書くな——最大でも短い1行。
->
-> (As a rule, don't write comments in code. Never write multi-paragraph docstrings or multi-line comment blocks; a short single line at most.)
+> In code: default to writing no comments. Never write multi-paragraph docstrings or multi-line comment blocks — one short line max.
 
 This instruction is right in many situations, but **it's wrong when complex code needs a multi-line explanation**. With older models you just had to accept that trade-off. The new system prompt changed it to this.
 
-> 周囲のコードと同じように読めるコードを書け。コメントの密度・命名・イディオムを周囲に合わせろ。
->
-> (Write code that reads like the code around it. Match the comment density, naming, and idioms of the surroundings.)
+> Write code that reads like the surrounding code: match its comment density, naming, and idiom.
 
 It hands over a **criterion for judgment**, not a prohibition. Not "what not to do" but "what to match."
 
@@ -110,7 +114,7 @@ Plans and specs from plan mode used to be saved as Markdown files as a matter of
 - A detailed test suite or a source function from another codebase to port, instead of a written spec
 - Instead of putting preferences into words, handing over a rubric (an evaluation criteria table) and having a verification agent score against it
 
-It states outright that "an HTML mockup produces better results than a design description or a screenshot." The point is that **handing it over in the language Claude knows best, code, makes the highest-fidelity spec document**.
+It states outright that "a HTML mockup of a design will generally produce better results than a description of the design or a screenshot." The point is that **handing it over in the language Claude knows best, code, makes the highest-fidelity spec document**.
 
 ![Sumi sets aside a scribbled memo and places a small house model on the workbench](/images/claude5-context-engineering/en/05-mockup-on-bench.webp)
 
@@ -121,7 +125,7 @@ It states outright that "an HTML mockup produces better results than a design de
 The latter half of the thread lays out how to write for each layer.
 
 **System prompt**
-The product context itself. The place to tell Claude "what product it's in and what it's doing." If you only use Claude Code you'll never touch it, but if you build your own agent, this is where you spend the most time.
+The product context itself. The place to tell Claude "what product it's in and what it's doing." If you only use Claude Code you'll never touch it, but if you build your own agent, this is where you should spend a lot of time.
 
 **CLAUDE.md**
 Keep it lightweight. Write the repository's purpose briefly, and spend most of the tokens on **the "snags" in the codebase** (e.g., "type definitions are consolidated in this one file; don't write them anywhere else"). Don't write "obvious things" you can tell by looking at the file system. Split details out into verification skills and the like, and have CLAUDE.md only reference them.

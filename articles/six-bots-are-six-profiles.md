@@ -13,6 +13,14 @@ audience: engineer
 
 > 製品は実在します。Bot Mode も記事が言う8月16日リリースで合っています。ただし公式ドキュメント自身が「**新しいプリミティブはない。ボットとは Hermes のプロファイルのことだ**」と書いています。記事が価値として書いている6つの役割契約と受け渡し記録は、**Bot Mode がなくても成立する**設計のほうです。移植できるのはそちらです。
 
+## ざっくり言うと
+
+6体の人工知能（AI）に調査、執筆、編集などの役を割り振り、一人でメディア会社を回す方法を解説した記事が、X に出ました。使うのは Hermes という公開の AI ソフトです。公式の説明書によると（私は入れて動かしてはいません）、ここでいう「ボット」は、記憶や設定を分けて持つ以前からの機能そのものです。8月16日の更新で増えたのは、それが画面で見えるようになったことと、ボット同士のやり取りです。
+
+その記事が必要だと挙げる、責任の分担、情報の共有、決まった形の引き継ぎ、結果を次に生かす流れは、どれも記事の書き手が自分で設計したものです。だから別の道具にも持ち運べます。肝は、各役に「してはいけないこと」と「どうなれば終わりか」を書くことです。これが無いと、どの役も同じ大ざっぱな指示で動きます。
+
+私がいちばん面白いと思ったのは、編集役は承認も却下もできるのに、公開だけはできない点です。取り返しのつかない操作は、6体のどれにも任せていません。
+
 ## この記事について
 
 元記事は [@VibeMarketer_ の X Article](https://x.com/vibemarketer_/status/2093330541177352217)「How to Build a One-Person Media Company With Hermes Bots」（2026年8月28日）。6体のボットで一人メディア企業を作る、という構成の解説です。
@@ -47,11 +55,11 @@ Bot Mode のドキュメントに、こう書いてあります。
 
 ボット同士のメッセージも、MarkTechPost によれば実体は CLI の受け渡しです。`hermes -p <name> chat -c "Agent Inbox" -q "..."` が飛んでいる。
 
-つまり「6体のボットチーム」は、**6つのプロファイルディレクトリと、sqlite のボードと、その上に載った顔つきの UI**です。記事はこれを「bot mode / profiles / kanban の3層が必要なピースを揃えた」と書きますが、profiles は前からありました。8月16日に増えたのは**見えるようになったこと**です。
+つまり「6体のボットチーム」は、**6つのプロファイルディレクトリと、sqlite のボードと、その上に載った顔つきの UI**です。記事はこれを「bot mode / profiles / kanban の3層が必要なピースを揃えた」と書きますが、profiles は前からありました。8月16日に増えたのは**見えるようになったこと**と、ボット同士のやり取りです。
 
 ![「ボット」と書かれた看板を持ち上げると、下にフォルダが6つ並んでいる](/images/six-bots-are-six-profiles/01-lift-the-sign.png)
 
-## 記事は必要なものを4つ挙げ、製品はそのうち1つを配っている
+## 記事は必要なものを4つ挙げ、製品はそのどれも配っていない
 
 ここで、記事自身の一番良い一文を引きます。
 
@@ -69,7 +77,7 @@ Bot Mode のドキュメントに、こう書いてあります。
 | 1つのフィードバックループ | 著者が引いた performance → playbook の線 |
 | （見えること） | **Bot Mode** |
 
-4つとも著者の設計です。Bot Mode が足しているのは5行目、可視性だけ。kanban は受け渡しを**運ぶ**入れ物ですが、何を運ぶかを決めているのは著者のフィールド定義です。
+4つとも著者の設計です。この表の中で Bot Mode が足しているのは、5行目の可視性だけです（表の外では、ボット間のやり取りも足しています）。kanban は受け渡しを**運ぶ**入れ物ですが、何を運ぶかを決めているのは著者のフィールド定義です。
 
 だから移植できます。プロファイルを分けられる仕組みなら何でもいい。Claude Code の設定ディレクトリでも、別々のリポジトリでも、フォルダ6つでも。**役割契約のフォーマットが本体です。**
 
@@ -85,7 +93,7 @@ Bot Mode のドキュメントに、こう書いてあります。
 
 ## 記事が触れていない上限が1つある
 
-リリースノートとドキュメントを読んでいて見つけました。グループチャットには制限があります。
+グループチャットには制限があります。[MarkTechPost の記事](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)の説明が分かりやすいので引きます。
 
 > Group chats open a shared room for **two to six bots**. Your message triggers up to **three serial rounds** of member turns.
 
@@ -132,6 +140,6 @@ Bot Mode のドキュメントに、こう書いてあります。
 - [@VibeMarketer_, "How to Build a One-Person Media Company With Hermes Bots"](https://x.com/vibemarketer_/status/2093330541177352217), X Article、2026年8月28日
 - [Bot Mode — Hermes Agent 公式ドキュメント](https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode)
 - [NousResearch/hermes-agent リリース v0.20.3（v2026.8.16.2）](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.16.2)（2026年8月16日）
-- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/), MarkTechPost、2026年8月18日
+- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/), MarkTechPost、2026年8月17日
 
-私は Hermes をインストールしておらず、6体構成を実行していません。CLI の等価コマンド、グループチャットの2〜6体・3ラウンド上限、プロファイルのパスは、いずれも公式ドキュメントとリリースノートの記述です。自分で確認したものではありません。580万インプレッションの数字は著者の自己申告で、検証手段がありません。
+私は Hermes をインストールしておらず、6体構成を実行していません。CLI の等価コマンド、プロファイルのパスは公式ドキュメントとリリースノートの記述で、グループチャットの2〜6体・3ラウンド上限は MarkTechPost から引きました。自分で確認したものではありません。580万インプレッションの数字は著者の自己申告で、検証手段がありません。

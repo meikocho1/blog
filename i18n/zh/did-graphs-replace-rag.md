@@ -1,9 +1,17 @@
 ---
-title: "“RAG 已被图取代”是真的吗？微软、斯坦福、Anthropic 选的是三条不同的路"
+title: "追查“RAG 已被图取代”的出处"
 emoji: "🔍"
 topics: ["rag", "ai", "llm", "claudecode", "検索"]
 published_at: "2026-08-02"
 ---
+
+## 用大白话说
+
+RAG（先检索再回答的方式），是先找出相关资料交给人工智能（AI），再让它回答。X 上一篇浏览 120 万次的帖子，标题称在微软、斯坦福和 Anthropic，它已经被“图”（把知识用点和线连起来的结构）取代。我查下来发现，三家做的是不同的事。帖子正文我读不到，查的是标题和封面图上的主张。
+
+据开发负责人 Cherny 的发言，Anthropic 的开发用 AI“Claude Code”不事先建索引，也不建图，而是当场在文件里做文字检索、阅读内容。同时，Anthropic 也公开过改进 RAG 的方法。微软的 GraphRAG 确实存在，但它是 RAG 的一种，面向“整批资料的主要主题是什么”这类问题。斯坦福的研究，一项是测试，显示在文字与事物间关系混在一起的资料里检索仍然很难；另一项是用图来扩展 RAG。
+
+也就是说，问题的形状决定了适合的工具。答案在某一处的话，检索就够了。如果问的是整体面貌，花成本事先建图才开始划算。
 
 ## 关于这篇文章
 
@@ -39,9 +47,11 @@ published_at: "2026-08-02"
 
 ### agentic search 是什么
 
-Cherny 的解释是这样的。
+Latent Space 播客里的对话是这样的。前半句是主持人 Swyx 的转述，后半句是 Cherny 的补充。
 
-> 让智能体用它需要的任意多轮检索循环去查找信息，**用的是 glob、grep 这类普通的代码检索工具。**
+> Swyx：就是让它按需要进行任意多轮检索去查找。
+>
+> Cherny：**只是用普通的代码搜索，比如 glob、grep。**
 
 也就是说，实际内容如下。
 
@@ -161,7 +171,7 @@ GitHub 仓库里写着这样一句。
 
 > 所提供的代码仅作演示之用，**并非微软官方支持的产品。**
 
-“微软用它取代了 RAG”这个说法离事实有多远，从这里就能量出来。微软现在依然在 Azure AI Search 等产品里把向量检索作为主力提供。
+“微软用它取代了 RAG”这个说法离事实有多远，从这里就能量出来。微软现在依然[在 Azure AI Search 里提供向量检索](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)。
 
 ---
 
@@ -175,13 +185,13 @@ GitHub 仓库里写着这样一句。
 
 而它的结论是这样的。
 
-> 我们的实验表明，STaRK **对当前的检索系统和 LLM 系统构成了重大挑战**，说明**需要构建能力更强的检索系统。**
+> 我们的实验提示，STaRK **对当前的检索系统和 LLM 系统构成了重大挑战**，说明**需要构建能力更强的检索系统。**
 
 也就是说，斯坦福的贡献不是“用图解决了”，而是**把“这很难，还没解决”变成了可以测量的东西。**
 
 ### RAGNET — 写的是“扩展了 RAG”
 
-斯坦福还有一项相关研究（Sinha, Halal, Pondoc, Potts, Kiela, 2025），摘要里有这么一句。
+斯坦福还有一项相关研究（Kunal Sinha 的学位论文，2025；协作者为 Halal、Pondoc，指导教师为 Potts、Kiela），摘要里有这么一句。
 
 > 近年来 GraphRAG 方面的工作**扩展了 RAG（extended RAG）**，使其能从图中检索数据，从图结构所传达信息的丰富性与简洁性中获益。
 
@@ -262,7 +272,7 @@ GitHub 仓库里写着这样一句。
 
 这篇文章核实的是**标题里的说法和封面图**。这两样可以单独验证，而它们给出的“在 Anthropic，RAG 被图取代了”与事实不符。不过，**正文有可能写得更谨慎**（比如正文里写的也许不是“取代”，而是“采取了另一种做法”）。
 
-另一方面，这篇文章里给出的三家的实际情况，全部都已经用一手信息和本人发言核实过。
+另一方面，这篇文章里写到的三家的实际情况，仅限于我用文末参考资料核实过的范围（Azure AI Search 这一点于 2026 年 12 月 26 日核对并补充了出处）。
 
 ---
 
@@ -288,6 +298,7 @@ GitHub 仓库里写着这样一句。
 - Microsoft Research — [GraphRAG 官方文档](https://microsoft.github.io/graphrag/) / [GitHub](https://github.com/microsoft/GraphRAG)
 - Microsoft Research — [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/)（2024 年 4 月）
 - Microsoft Research — [GraphRAG: New tool for complex data discovery now on GitHub](https://www.microsoft.com/en-us/research/blog/graphrag-new-tool-for-complex-data-discovery-now-on-github/)（2024 年 7 月 2 日）
+- Microsoft Learn — [Vector search in Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)（2026 年 12 月 26 日核对）
 - Stanford — [STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases](https://stark.stanford.edu/)（NeurIPS 2024，[arXiv](https://arxiv.org/html/2404.13207v2)）
 - Stanford — [RAGNET: End-to-end Training for Neural Graph Retrieval](https://purl.stanford.edu/wc013kk1260)（2025）
 - 关于 Boris Cherny 的发言 — Latent Space 播客及多家媒体的引用

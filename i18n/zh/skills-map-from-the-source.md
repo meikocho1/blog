@@ -7,7 +7,15 @@ published_at: "2026-09-21"
 
 先说结论。
 
-> 在 X 上流传的，是**一个五篇系列的最后一篇**，而且只展开了四项技能中的一项。更关键的是，让这项技能成为必要的**那句前提，X 版里没有**。“智能体有了 spec 就能把东西做出来。所以工作要转向决定 spec 里写什么”，这才是原本的论证，而 X 版是从“角色的边界变得模糊了”开始的。结论一样，依据却被调换了。
+> 在 X 上流传的，是**一个五篇系列的最后一篇**，而且只展开了四项技能中的一项。更关键的是，让这项技能成为必要的**那句前提，X 版里没有**。“智能体有了 spec 就能把东西做出来。所以工作要转向决定 spec 里写什么”，这才是原本的论证，而 X 版说的是“AI 工具扩大了一个开发者能做的事，角色的边界变得模糊了”。结论一样，依据却被调换了。
+
+## 用大白话说
+
+Andrew Ng 把用人工智能（AI）做产品的工程师所需的能力归为4项，分5期连载介绍。在 X 上传开的是最后一期，讲的是决定做什么、与周围沟通、负起责任推进的能力。只读这一篇，会觉得需要的是技术以外的能力。其实4项里有3项讲的是技术。
+
+不仅如此，第1期里说明过为什么需要这项能力：只要规格说明（要做什么的描述）写得清楚，AI 已经越来越能照着做出来，所以人的工作转向决定规格里写什么。在最后一期连载版（和 X 版几乎相同）的正文里搜索，找不到这句话。说法变成了职位角色之间的界线越来越模糊。
+
+原来的理由带着一个条件：如果 AI 做不出来，它就不成立。我认为，正因为有条件，这个主张反而更有力。连载里的某一篇传到眼前时，不妨去找第1期；就这次而言，全貌地图和调查方法都在那里。
 
 ## 关于这篇文章
 
@@ -59,13 +67,13 @@ published_at: "2026-09-21"
 
 从技术性的前提，推出了非技术性的结论。先有“智能体的实现能力提高了”这一观察，然后才引出“那么人要做什么”。
 
-X 版（issue-370）的开头是这样的。
+X 版（issue-370）里与此对应的段落是这样的。
 
-> Before modern AI tools accelerated and expanded what a single developer could do, tech companies established the practice of having product managers (PMs) and designers specify what should be built and then developers build it. However, these roles are blurring.
+> Before modern AI tools accelerated and expanded what a single developer could do, tech companies established the practice of having product managers (PMs) and designers specify what should be built and then developers build it. (...) However, these roles are blurring.
 
 角色的边界变得模糊了。
 
-**我搜索了 issue-370 的正文，`clear spec` 和 `deciding what should be in the spec` 都没有出现。** 前提没了，只剩下结论。
+**我搜索了 issue-370 的正文，`clear spec` 和 `deciding what should be in the spec` 都没有出现。** “AI 工具扩大了开发者的工作范围”这个前提还在，但关于 spec 的前提没了。
 
 差别看似很小，却很要紧。“角色变模糊了”是对社会的观察，谁都能说，也谁都能反对。“智能体已经能实现 spec 了，所以人要转到决定 spec 的一侧”是技术上的话，**如果智能体的实现能力不再提高，它就不成立**。一个是对潮流的描述，一个是带条件的主张。
 
@@ -81,7 +89,7 @@ X 版（issue-370）的开头是这样的。
 
 即便如此，我觉得有三点需要留意。
 
-**10,000 是 job posting 的数量，不是人数。** 实际问过的人是 “dozens”，几十次。如果脑子里只留下 10,000 这个数字，样本量会被搞错一个甚至两个数量级。
+**10,000 是 job posting 的数量，不是人数。** 访谈是 “dozens”，几十次（另外还有没写人数的问卷调查）。如果脑子里只留下 10,000 这个数字，样本量会被搞错一个甚至两个数量级。
 
 **作者自己写的是“informal”。** “You can informally think of our process as akin to clustering on a massive dataset”。说的是“可以类比为聚类”，并没有写做了聚类。
 

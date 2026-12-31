@@ -17,6 +17,14 @@ AI 圈的人每次看到惊艳的用法，都会说“大家的野心不够”�
 
 ---
 
+## 用大白话说
+
+要把更大的活儿交给人工智能（AI），该怎么做？在 Anthropic 担任工程经理的 Felix Rieseberg，在自己的博客里写出了步骤：要的是成果而不是操作，让 AI 按一流人士的做法去干，把其他领域的视角带进来。
+
+我把它套到给自己博客写草稿的那套做法上，在我看来，打底的是一个检查“是不是真的做完了”的裁判。也就是不让 AI 给自己打分，而是交给外部工具或另一个读者判定。没有这一层就把目标提高，AI 说的“做好了”还得由人重新核对。
+
+于是我做了一个把引文和原文对照的程序，又安排一个拿不到我写作笔记的 AI 重读文章。用在一篇已经发布的文章上，另一个 AI 查出了数错的地方和译得过重的地方。不过只试过这一次，这个裁判到底有多严，我还没有测过。
+
 ## 写到“如何判定结束”的只有一条
 
 Rieseberg 的划分是这样的。
@@ -41,7 +49,7 @@ Rieseberg 的划分是这样的。
 >
 > （请用外部裁判：不要让模型给自己打分。我猜想随着模型变聪明，这个问题终究会被解决，但在 2026 年 10 月这个时间点，我恳请你坚持要求外部验证。理想情况是一个模型能自己运行、并立刻拿到反馈的工具。）
 
-![](/images/rieseberg-four-ambitions/zh/01-only-one-is-a-procedure.webp)
+![速度、高度、广度、深度四个模型中，只有深度连接外部评判的图](/images/rieseberg-four-ambitions/zh/01-only-one-is-a-procedure.webp)
 
 ## “高度”的例子，讲的是建造裁判
 
@@ -63,7 +71,7 @@ Rieseberg 的划分是这样的。
 
 文中有这样的例子：想把耗时 10 秒的页面降到 5 秒，就去要 200 毫秒。如果有测量工具，这是好建议。如果没有工具，模型就可能写一句“已经是 200 毫秒了”然后收工。我的理解是，这两条建议只有成对才能成立。Rieseberg 把它们写成了各自独立的条目，但没有裁判的话，离谱的目标就只是一句“请你说你做到了”的请求。
 
-![](/images/rieseberg-four-ambitions/zh/02-crash-free-needs-three-witnesses.webp)
+![用崩溃记录、版本与提交的对应关系和三个操作系统的复现来支撑“无崩溃”的图](/images/rieseberg-four-ambitions/zh/02-crash-free-needs-three-witnesses.webp)
 
 ## 套到我的 harness 上，能选的只有裁判
 
@@ -101,7 +109,7 @@ Rieseberg 的划分是这样的。
 
 写这篇文章的时候，这 8 条还没有反映到已发布的文章里。
 
-![](/images/rieseberg-four-ambitions/zh/03-reviewer-reads-the-source-itself.webp)
+![审阅者对照草稿与原文，找出段落数和措辞差异的图](/images/rieseberg-four-ambitions/zh/03-reviewer-reads-the-source-itself.webp)
 
 ---
 
@@ -135,7 +143,7 @@ Rieseberg 的四个维度是横向并列的，但在我看来它们是上下叠�
 
 所以我认为接下来要做的，不是去想高度的目标，而是把停滞草稿的原因一篇一篇记录下来。攒起来之后，就能做出“可以发布”的裁判了。
 
-![](/images/rieseberg-four-ambitions/zh/04-altitude-stacked-on-judges.webp)
+![把引文核对、另一位审阅者和与原文一致层层叠起，接近能否发布这一判断的图](/images/rieseberg-four-ambitions/zh/04-altitude-stacked-on-judges.webp)
 
 ### 如果我错了
 

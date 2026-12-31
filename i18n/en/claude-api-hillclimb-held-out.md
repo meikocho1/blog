@@ -19,6 +19,14 @@ A caveat first. I did not run `/claude-api build-eval` or `hillclimb`. What I re
 
 ---
 
+## In plain words
+
+There is a kind of work where you fix the instructions and settings given to an AI bit by bit, measuring a test score as you go. Anthropic described a way to hand this work to its own AI, Claude. I read that post and the guide that goes with it (I did not actually run anything).
+
+In the post's customer-support example, Anthropic reports that on 14 tickets (support requests) never shown during the fixing, the share of correct answers was 78.6% with the original setup and 90.5% with the revised one. The gap is 11.9 points, or 5 out of 42 tries if each ticket was tried three times. That is smaller than the rough margin of error from the guide's formula (about 15 points for this many tries), so we can't say for sure it went up. What can safely be read is that the correct rate did not drop, at about one fifth of the cost.
+
+I also think that splitting the test cases into a practice set and a checking set won't expose changes that help only on the test when the whole test differs from production (real use). Suppose every test case needs a tool that reads text in images, but production rarely does: adding that tool raises both scores. When the AI adds a tool or a processing step, compare how often it runs in the test with how often it runs in your production logs.
+
 ## What the post says
 
 The first half covers eval design principles. It lists four conditions for a good eval.
@@ -28,7 +36,7 @@ The first half covers eval design principles. It lists four conditions for a goo
 > 3. There is "passable" headroom at the frontier.
 > 4. Low run-to-run variance.
 
-Points 2 and 3 together are the practical part. If a stronger model doesn't score higher, the task is ambiguous or the grader is off. A task that fails on every run isn't hard; it's broken. The post says to use "would two experts reach the same verdict?" as the test.
+Points 2 and 3 together are the practical part. If a stronger model doesn't score higher, often the task is ambiguous or the grader is off. Failing on every run is a common tell that a task is broken rather than hard. The post says to use "would two experts reach the same verdict?" as the test.
 
 The "adversarial sampling" section also lands. If you collect only the cases today's model fails, the eval ends up measuring a fingerprint of that model's weaknesses. Include a hard case only if a human can say why it's hard.
 
@@ -94,7 +102,7 @@ With 1, 2, 4 or 5 runs each, the six percentages can't all be whole numbers at o
 
 If it is 3 runs each, the held-out set is 42 runs. The skill's rule of thumb, `1/sqrt(42)`, is about ±15 points. The gap between 90.5% and 78.6% is 11.9 points, which is smaller. Section 5 of `eval-audit.md` uses this formula as the "noise floor," that is, as a rough 95% CI half-width for a paired difference between two configurations. It is the skill's own yardstick for deciding "can I trust this difference?"
 
-This run aimed to cut cost while holding performance, so the conclusion worth drawing is "at about one-fifth the cost, held-out accuracy did not drop." That is a solid claim and worth plenty. But reading the post's last line as "accuracy rose by 12 points" is exactly the reading the skill's own guide would stop.
+The post says this run was done "with the goal of reducing cost and improving performance." At this sample size, though, the conclusion you can safely draw is "at about one-fifth the cost, held-out accuracy did not drop." That is a solid claim and worth plenty. But reading the last line of this example as "accuracy rose by 12 points" is exactly the reading the skill's own guide would stop.
 
 Figure 7 (the inbox-routing results page, captioned "schematic") looks even thinner under the same lens. Of 24 cases, 8 are test, run 3 times each for 24 runs. The adopted v1 scores 0.875 on test (21/24). v2, reverted as "train went up but test was flat," scores 0.833 (20/24). The decision to revert came down to a single run. It's a schematic, so blaming it as a real measurement misses the point, but it's worth remembering that this is the granularity of the screen readers will imitate.
 
@@ -146,7 +154,7 @@ The fix was to put a "the shape I remember → the current shape" mapping table 
 
 Adding more content doesn't fix this because what's missing isn't information. It's the strength to push back against the habit the model has memorized. When I previously read a paper that verified the "skills work" numbers, it made the point that fetching a skill and following it are separate steps. This example is the field version of that. It isn't enough for a skill to be written down; it has to be placed before the spot where the habit shows up, or it doesn't work.
 
-The other thing the sorting turned up was a way the eval side was broken. A task asked for code that catches one kind of error, but the grader demanded "a chain of at least three levels." The grader's instruction contradicted the documentation, and when they actually hit the API, the documentation was right. The label on the third segment of Figure 9 (80.1% → 87.9%) is "fixing graders, plus more skill edits." The post doesn't say how much of that segment's gain came from a better skill and how much from a more correct grader. (The guide says to re-grade every version after fixing a grader, so if they followed it, the curve should be connected on a single yardstick.)
+The other thing the sorting turned up was a way the eval side was broken. In one case, a task asked for code that catches one kind of error while its grader wanted a chain of at least three; Claude reworded the task. In another, a different grader's instructions contradicted the documentation, and testing the real API showed the documentation was right. The label on the third segment of Figure 9 (80.1% → 87.9%) is "fixing graders, plus more skill edits." The post doesn't say how much of that segment's gain came from a better skill and how much from a more correct grader. (The guide says to re-grade every version after fixing a grader, so if they followed it, the curve should be connected on a single yardstick.)
 
 I don't see this as a weakness. I think it's the real use of a hillclimb. Even if you run it as a tool for raising the score, the most useful output may turn out to be a report saying "this part of the eval is broken." A stalled score is the signal that tells you so.
 
@@ -168,7 +176,7 @@ When `/claude-api hillclimb` adds a tool or a branch, line up how many times it 
 
 - Lance Martin, ["Automating eval design and hillclimbing with Claude"](https://claude.dev/blog/automating-eval-design-and-hillclimbing/), claude.dev Blog, September 28, 2026
 - The [claude-api skill](https://github.com/anthropics/skills/tree/main/skills/claude-api) in anthropics/skills: `build-eval.md`, `eval-hillclimb.md`, `cost-hillclimb.md` and `eval-audit.md` under `shared/evals/`. Fetched through the GitHub API as of the September 29, 2026 commit "Update claude-api skill: Claude Opus 5.5 default, Claude Sonnet 5.5, build-eval and hillclimb guides (#1930)"
-- Something I wrote earlier on a related topic: [Claude's official cost-cutting tips](/articles/claude-official-cost-down) (my read of the cost-reduction post that the blog links to)
+- Something I wrote earlier on a related topic: [Reading Claude's Official Post on Cutting Costs](/articles/claude-official-cost-down) (my read of the cost-reduction post that the blog links to)
 
 For the back-calculation of the percentages, I brute-forced 1 to 6 runs each for the 30-case and 14-case sets and checked whether the post's percentages (to one decimal place) could come from whole-number counts. Only 3 and 6 runs each make everything fit. For the noise rule of thumb I used `1/sqrt(n·reps)` from `eval-hillclimb.md` and `eval-audit.md` as is. Section 5 of `eval-audit.md` also uses it as a rough confidence interval for a difference. Per-ticket results aren't published, so I did not run an exact paired test.
 

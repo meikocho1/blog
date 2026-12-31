@@ -13,6 +13,14 @@ When I finished reading, I copied just one line into my notes.
 
 ---
 
+## In plain words
+
+When artificial intelligence (AI) writes programs, the question is how to check that they are right. Addy Osmani described in an article how the team behind Claude Code, Anthropic's AI for programming, has the AI verify its own work and show evidence. I read only that article, not the material it links to.
+
+The idea I find weightiest is that a change must not be able to rewrite the check that decides whether it passes. In the team's review, the rules are read from a place the change cannot reach. But the same article recommends keeping the instructions for trying out the program in the same storage as the program, where a change can rewrite them. Other mechanisms in the article may make up for this.
+
+If you have rules you want an AI to follow, ask of each one: would it stop working if the AI rewrote it? The ones that would are rules you are only asking the AI to obey.
+
 ## About this post
 
 I read only the body of the article. I have not read "Solving code review at Anthropic," which the article links to, or the Code Review and hooks documentation.
@@ -87,7 +95,7 @@ I tried applying this principle to my own environment.
 
 In my Claude Code, which commands are allowed is decided by allow/deny in `~/.claude/settings.json`. That is enforced by Claude Code itself; it isn't something I'm just telling Claude. Separately, the instructions set by my organization's administrator include one sentence: "Claude 自身が権限設定（.claude/settings.json 等の allow/deny）を緩める変更をしない" (Claude itself must not make changes that loosen permission settings such as allow/deny in .claude/settings.json).
 
-The problem is the relationship between the two. allow/deny is enforced, but the file it's written in is in a place Claude can rewrite by editing files. What stops the rewriting is that one sentence in the administrator's instructions. The location is on the administrator's side, but the way it's enforced is by telling.
+The problem is the relationship between the two. allow/deny is enforced, but the file it's written in is in a place Claude can rewrite by editing files. Two things stand in the way of the rewriting. One is Claude Code's own protection. According to [the permission modes documentation](https://code.claude.com/docs/en/permission-modes), each mode has its own rule for writes to protected locations such as `.claude`, and even acceptEdits, which approves edits automatically, does not auto-approve them. The other is that one sentence in the administrator's instructions. How the first works depends on the mode you pick. The second sits on the administrator's side, but the way it's enforced is by telling.
 
 In fact, within the past week I had Claude rewrite the model settings in `~/.claude/settings.json`. I asked only for a change to the default model and effort, and didn't touch permissions. Even so, allow/deny is in the same file, and Claude was in a position to reach it.
 

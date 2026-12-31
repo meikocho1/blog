@@ -1,9 +1,17 @@
 ---
-title: "You Can't Keep a “Safe Pattern” Alive Through Review: Copilot and GHAS Let the Injection Through, and zizmor Found It in One Command"
+title: "An Injection Case in Snowflake's CI"
 emoji: "🔓"
 topics: ["security", "githubactions", "ci", "ai", "devsecops"]
 published_at: "2026-08-20"
 ---
+
+## In plain words
+
+Snowflake, a company, has a public repository of program code, and it had a hole: anyone could file a single request post there and get commands of their choosing run behind the scenes. The post's title was pasted straight into the commands of an automated job. According to the security company Wiz, its automated investigation program used the hole and got far enough to read Snowflake's internal issue tracker. The hole was open for five days.
+
+The code had once been written in a safe form, but the reason for that form was written down nowhere and nothing enforced the form, so a rewrite removed it. Wiz writes that neither a security scanning product for companies nor an AI reviewer flagged the problem. When I ran zizmor, a free tool that checks how such automated jobs are written, on the vulnerable version, a one-line command pointed at the very line that was exploited. This was with the latest version as of August 2026, so I cannot say it would have prevented the incident back then.
+
+My conclusion: a rule you want kept should be put in a form a machine can judge, rather than left to people paying attention.
 
 ## About this article
 
@@ -59,10 +67,11 @@ What's interesting about Red Agent's behavior is that its first attempt failed w
 The workflow carried a condition that looked very much like a defense.
 
 ```yaml
+# In the real line, a condition for issue_comment (limited to one specific user) comes first, joined with ||. Omitted here
 if: (github.event_name == 'issues' && github.event.pull_request.user.login != 'whitesource-for-github-com[bot]')
 ```
 
-On an `issues` event, `github.event.pull_request` is always `null`. So the condition degenerates into `null != 'whitesource-for-github-com[bot]'`, which is always true. Anyone gets through.
+On an `issues` event, `github.event.pull_request` is always `null`. So the `issues` side of the condition degenerates into `null != 'whitesource-for-github-com[bot]'`, which is always true. Anyone gets through.
 
 Here I'll add one thing I learned by reading the diff. **This broken gate was not introduced by PR #1218.** In #1218's diff, this `if:` line appears with identical content on both the removed (`-`) and added (`+`) sides. Only the indentation changed. In other words, the always-true condition had been in place before this incident. Wiz's blog explains how the gate is broken, but doesn't say the PR introduced it. The regression this time is purely the swap from `env:` + `jq --arg` to direct expansion.
 
@@ -128,7 +137,7 @@ Where they ended up was "convention." A convention survives in inverse proportio
 
 So the problem is not that AI doesn't understand safety. **AI raised the rewrite rate in areas not protected by tests.** Those were places protected only by human memory to begin with.
 
-In an earlier article, "Review isn't clogged; the instrument is broken," I wrote about how AI code burned out "ugliness" as a signal for judging. This one isn't a sequel to that; it's a different failure. That was a story about a judging signal that broke. This is a story about **an area where the judging signal never existed in the first place**. CI YAML never had a warning light for "ugliness."
+In an earlier article, "Four Sets of 2026 Code Review Statistics, Side by Side," I wrote about how AI code burned out "ugliness" as a signal for judging. This one isn't a sequel to that; it's a different failure. That was a story about a judging signal that broke. This is a story about **an area where the judging signal never existed in the first place**. CI YAML never had a warning light for "ugliness."
 
 ### The visual size of a diff and its semantic danger are uncorrelated
 
@@ -146,11 +155,11 @@ The visual size of a diff tells you nothing about semantic risk. A one-character
 
 The last is the part I most want to say.
 
-Wiz's lessons section says "the discovery window is shrinking; speed up your patch cycle." I half agree. But if "patch faster" is the main countermeasure, you're entering a race you'll lose.
+Wiz's lessons section says "the discovery window is shrinking; speed up your patch cycle." It also calls for short-lived credentials and for explicitly enforcing safer code patterns. I agree with those two. But if "patch faster" is the main countermeasure, you're entering a race you'll lose.
 
-Five days is the time it took an autonomous agent to continuously scan an organization's GitHub, find the flaw, recover from a failure, and carry it through to exploitation. This number can only move toward **getting shorter**. A patch cycle that involves human approval and deployment will never catch up with this curve. As long as you compete on speed, the other side is always faster.
+Five days is the time from when the vulnerability went live to when an autonomous agent found it. This number can only move toward **getting shorter**. A patch cycle that involves human approval and deployment will never catch up with this curve. As long as you compete on speed, the other side is always faster.
 
-I think there are two structural answers.
+I think the structural answer is to carry through the two things Wiz also names.
 
 The first is to **make secrets that are worthless when stolen**. What was taken this time was a long-lived Jira API token. From exposure to revocation it actually took six days (exposed June 18, rotated June 24). If discovery had taken 50 days instead of five, it would have stayed valid the whole time. What works here is not detection speed but a design that doesn't put long-lived credentials in `secrets` in the first place. Get short-lived tokens through OIDC, narrow permissions to one project, minimize `permissions:`. The `excessive-permissions` and `secrets-outside-env` that zizmor raised at Medium were pointing at exactly this layer.
 

@@ -142,7 +142,7 @@ CLI は逆です。CLI は境界そのものです。引数と標準出力とい
 
 私はこれを軽い注記だとは思いません。ここが主張の適用範囲を決めています。
 
-このブログでは以前、[「安くなったのはコードではない、他人への義務だ」](/articles/software-for-one-cost-of-users)という記事を書きました。Adam Waxman 氏の "Software for One" を扱ったもので、要点は、個人アプリのコストの大半は最初からコードではなく、消えたのは「他人に対して負う義務」のほうだった、というものです。Robin Sloan 氏が2020年に家族4人向けのメッセージアプリを作ったとき、制作1週間のうち半分がコード署名の地獄に溶けています。
+このブログでは以前、[「Waxman の Software for One を考える」](/articles/software-for-one-cost-of-users)という記事を書きました。Adam Waxman 氏の "Software for One" を扱ったもので、要点は、個人アプリのコストの大半は最初からコードではなく、消えたのは「他人に対して負う義務」のほうだった、というものです。Robin Sloan 氏が2020年に家族4人向けのメッセージアプリを作ったとき、制作1週間のうち半分がコード署名の地獄に溶けています。
 
 同じ構図がここにあります。エージェントが崩したのは「動く初版までの距離」です。崩していないものを並べると、こうなります。
 
@@ -204,4 +204,4 @@ TUI が要るかどうかは、その次に考えれば間に合います。
 - Simon Willison, "Stop Making TUIs"（リンク記事）, 2026年8月21日 — https://simonwillison.net/2026/Aug/21/stop-making-tuis/
 - Neal Stephenson, "In The Beginning Was The Command Line", 1999年
 - 原文中で参照されているリソース: [macos-design-skill](https://github.com/ceorkm/macos-design-skill) / [swiftui-agent-skill](https://github.com/twostraws/swiftui-agent-skill) / [Airbnb Swift skill](https://swift.airbnb.tech/skill) / [tqbf/swiftui-app](https://github.com/tqbf/swiftui-app) / [tqbf/mdv](https://github.com/tqbf/mdv)
-- 関連する当ブログの記事: [安くなったのはコードではない、他人への義務だ](/articles/software-for-one-cost-of-users)
+- 関連する当ブログの記事: [Waxman の Software for One を考える](/articles/software-for-one-cost-of-users)

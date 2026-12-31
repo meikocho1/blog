@@ -17,6 +17,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+In 2019, Sam Altman, who had watched many founders, set out in 13 points what it takes to be extraordinarily successful. It was written before ChatGPT, the AI you can chat with, existed. I reread it today and sorted the points into those that got stronger, those that stayed the same, and those that got weaker.
+
+The line I think was shaken most is the advice to avoid work where someone two years in can do as well as someone twenty years in. As I see it, a second-year person using AI can now turn out programs like the ones a twenty-year person used to write, though not in every case. Even so, I expect a gap to remain in telling good results from bad.
+
+As I read it, what gained weight is narrowing down what to work on, and writing your thinking clearly. "Work hard" has become less about long hours and more about keeping going for a long time. It is worth writing down once, for your own job, where your experience makes the difference: in how much you have produced, or in what you choose and what you judge to be right.
+
 ## What the 13 Points Say
 
 I'll just list the names. They're the headings from the original, as is.
@@ -39,7 +47,7 @@ Altman opens by saying this is for people who have already reached some degree o
 
 You can read plenty of summaries of the content elsewhere, so from here I'll only talk about the sorting.
 
-![](/images/altman-how-to-be-successful-sorted/en/01-thirteen-cards-three-bins.webp)
+![Thirteen numbered cards sorted into three groups: stronger, unchanged and weaker](/images/altman-how-to-be-successful-sorted/en/01-thirteen-cards-three-bins.webp)
 
 ## The Sentence That Shook: Two Years vs. Twenty
 
@@ -55,7 +63,7 @@ Apply Altman's yardstick as is, and software engineer is drifting toward the "ca
 
 Write that, and someone will say, "But the twenty-year person can tell whether the AI's output is any good." That's true, and I think a gap remains there. But that's compounding on "experience verifying output," not "experience writing code." Even with the same twenty years, the value after AI splits depending on what the compounding was riding on. Altman's essay doesn't split it that finely, but read today, it needs to be split.
 
-![](/images/altman-how-to-be-successful-sorted/en/02-two-years-and-twenty.webp)
+![AI raises writing output in year two toward year twenty, while judgment remains distinct](/images/altman-how-to-be-successful-sorted/en/02-two-years-and-twenty.webp)
 
 ## Stronger: Focus and Writing
 
@@ -67,7 +75,7 @@ The first is "6. Focus."
 
 Once you have an agent do the work, the time spent moving your hands becomes nearly free. What's left is the time spent deciding what to have it do. I have Claude Code write the drafts for this blog too, but choosing the topic is still something a human decides. Pick the wrong one and the agent just produces the wrong thing, fast and in bulk. Altman's Focus applies, in a literal sense, even more now than before AI.
 
-![](/images/altman-how-to-be-successful-sorted/en/03-tiller-on-the-machine.webp)
+![A person sets direction while a many-armed machine works fast and in bulk, leaving many mistakes too](/images/altman-how-to-be-successful-sorted/en/03-tiller-on-the-machine.webp)
 
 The second is the paragraph on writing inside "4. Get good at 'sales'."
 
@@ -85,7 +93,7 @@ If "hard" means working hours, then now that agents can run several tasks in par
 
 So my reading is that Work hard has shifted in meaning from "long hours" to "a long period."
 
-![](/images/altman-how-to-be-successful-sorted/en/04-long-road-not-long-hours.webp)
+![A long-hours stopwatch crossed out beside a long path built from daily reviews](/images/altman-how-to-be-successful-sorted/en/04-long-road-not-long-hours.webp)
 
 ## Unchanged: Points 10 and 12
 

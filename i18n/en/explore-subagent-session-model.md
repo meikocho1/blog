@@ -17,6 +17,14 @@ I have written my own rules about subagent models and have Claude Code read them
 
 ---
 
+## In plain words
+
+Claude Code, an AI tool for software development, has a built-in helper AI named "Explore" that takes on the job of finding files. According to Osmani's article, in current versions this helper is not fixed to Haiku, the cheap small model, but runs on the model you are using in your conversation (up to a limit). To keep costs low, you create your own helper with the same name and set it to Haiku.
+
+I think that setting is worth adding, but I would choose which jobs go to it. An answer of "it is here" can be checked by opening the file. If "it is used in three places" is missing a fourth, or "it is nowhere" is an oversight, nothing prompts anyone to notice.
+
+If you only want to know one location, a small model is enough. If you want every case listed with none missed, it is safer to have the parent AI (the one handing out the job) read the raw text-search results itself, or do the searching.
+
 ## The article's test is "can you spot a wrong answer cheaply"
 
 The article tabulates a starting point for each model. The subagent row says this.

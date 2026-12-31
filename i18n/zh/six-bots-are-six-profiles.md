@@ -9,6 +9,14 @@ published_at: "2026-09-11"
 
 > 产品是真实存在的。Bot Mode 也确实如文章所说，在 8 月 16 日发布。不过官方文档自己就写着：“**没有需要学习的新原语。Bot 就是 Hermes 的 profile。**” 文章当作价值来写的六份角色契约和交接记录，是**即使没有 Bot Mode 也成立**的设计。能移植的是这一部分。
 
+## 用大白话说
+
+给6个人工智能（AI）分派调查、写作、编辑等角色，一个人就能运转一家媒体公司——X 上出现了一篇讲这种搭法的文章。用的是公开的 AI 软件 Hermes。据官方文档（我没有安装运行过），这里说的“机器人”，就是原先已有的、把记忆和设置分开保存的功能。8月16日的更新新增的是：它们能在界面上看得见了，机器人之间也能相互往来。
+
+那篇文章认为必需的几样东西——责任分工、信息共享、固定格式的交接、把结果用到下一轮——全是作者自己设计的。所以它们可以搬到别的工具上。关键是给每个角色写清“不许做什么”和“做到什么算完”。没有这两条，各个角色就都照着同一条笼统的指示干活。
+
+我觉得最有意思的是：编辑这个角色能批准也能否决，唯独不能发布。无法撤回的那一步，6个里哪一个都没有交给。
+
 ## 关于这篇文章
 
 原文是 [@VibeMarketer_ 的 X Article](https://x.com/vibemarketer_/status/2093330541177352217)《How to Build a One-Person Media Company With Hermes Bots》（2026 年 8 月 28 日）。讲的是用六个 Bot 搭建一人媒体公司的架构。
@@ -43,11 +51,11 @@ Bot Mode 的文档里是这么写的。
 
 Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。飞出去的是 `hermes -p <name> chat -c "Agent Inbox" -q "..."`。
 
-也就是说，“六个 Bot 的团队”是**六个 profile 目录，加一个 sqlite 看板，再加架在上面的有脸面的 UI。** 文章说“bot mode / profiles / kanban 这三层把需要的部件凑齐了”，但 profiles 以前就有。8 月 16 日多出来的，是**变得看得见了。**
+也就是说，“六个 Bot 的团队”是**六个 profile 目录，加一个 sqlite 看板，再加架在上面的有脸面的 UI。** 文章说“bot mode / profiles / kanban 这三层把需要的部件凑齐了”，但 profiles 以前就有。8 月 16 日多出来的，是**变得看得见了**，以及 Bot 之间的通信。
 
 ![举起写着“Bot”的招牌，下面排着六个文件夹](/images/six-bots-are-six-profiles/zh/01-lift-the-sign.webp)
 
-## 文章列了四样需要的东西，产品只发放了其中一样
+## 文章列了四样需要的东西，产品一样都没发放
 
 这里引用文章本身最好的一句。
 
@@ -65,7 +73,7 @@ Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。
 | 一个反馈闭环 | 作者画的 performance → playbook 那条线 |
 | （看得见） | **Bot Mode** |
 
-四样都是作者的设计。Bot Mode 添上的只有第五行，可见性。kanban 是**搬运**交接的容器，但搬运什么，是由作者的字段定义决定的。
+四样都是作者的设计。在这张表里，Bot Mode 添上的只有第五行，可见性（表之外，它还添上了 Bot 之间的通信）。kanban 是**搬运**交接的容器，但搬运什么，是由作者的字段定义决定的。
 
 所以是可以移植的。只要能分开 profile 的机制，什么都行。Claude Code 的配置目录、分开的仓库、六个文件夹都可以。**角色契约的格式才是本体。**
 
@@ -81,7 +89,7 @@ Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。
 
 ## 文章没有提到的一个上限
 
-这是我读发布说明和文档时发现的。群聊有限制。
+群聊有限制。[MarkTechPost 的文章](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)说得很清楚，这里引用它。
 
 > Group chats open a shared room for **two to six bots**. Your message triggers up to **three serial rounds** of member turns.
 
@@ -128,6 +136,6 @@ Bot 之间的消息，据 MarkTechPost 报道，实质上也是 CLI 的交接。
 - [@VibeMarketer_, "How to Build a One-Person Media Company With Hermes Bots"](https://x.com/vibemarketer_/status/2093330541177352217)，X Article，2026 年 8 月 28 日
 - [Bot Mode — Hermes Agent 官方文档](https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode)
 - [NousResearch/hermes-agent 发布 v0.20.3（v2026.8.16.2）](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.16.2)（2026 年 8 月 16 日）
-- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)，MarkTechPost，2026 年 8 月 18 日
+- Michal Sutter, ["Nous Research Ships Bot Mode for Hermes Agent"](https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode/)，MarkTechPost，2026 年 8 月 17 日
 
-我没有安装 Hermes，也没有运行六 Bot 架构。CLI 的等价命令、群聊的 2 到 6 个 Bot 与 3 轮上限、profile 的路径，都是官方文档和发布说明里的记述，并非我自己确认过的。580 万次曝光这个数字是作者自己报的，没有验证手段。
+我没有安装 Hermes，也没有运行六 Bot 架构。CLI 的等价命令、profile 的路径是官方文档和发布说明里的记述，群聊的 2 到 6 个 Bot 与 3 轮上限引自 MarkTechPost，都并非我自己确认过的。580 万次曝光这个数字是作者自己报的，没有验证手段。

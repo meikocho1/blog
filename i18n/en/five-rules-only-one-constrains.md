@@ -1,5 +1,5 @@
 ---
-title: "Of the Five Rules, Only One Is a Constraint: How to Read Anthropic's Guide for Startups"
+title: "The Five Rules in Anthropic's Guide for Startups"
 emoji: "🧭"
 topics: ["ai", "claudecode", "エージェント", "スタートアップ", "開発プロセス"]
 published_at: "2026-08-25"
@@ -8,6 +8,14 @@ published_at: "2026-08-25"
 Here is the conclusion up front.
 
 > Of this guide's five rules, **four say "do more," and only one is a constraint**. And accidents always happen on the latter side. A vendor's guide, by structure, is thick on the permission side. So the right way to read it is to read only the constraints chapter (Rule 3) twice. And I think the most practical sentence in the whole text isn't a heading but something buried in the middle: Cainex's **"fix the principle, not the example."**
+
+## In plain words
+
+Anthropic summed up how startups use its coding AI, Claude Code, in a guide with five rules. By my count, four are permissions, saying you may do more, and only one is a constraint: you can't automate a task unless you have a reliable way to monitor and check the result.
+
+Every failure story in the guide happened on the side of that constraint. These are problems that came after teams could ship fast, such as code that looked right while drifting away from the design. In my view, a company writing about its own product leans toward permission because of how such guides are made, not out of bad intent. So I think readers should restore the balance by reading the chapter on the constraint twice.
+
+If you take one thing from the content, take the rule of Cainex, one of the companies in the guide: fix the principle, not the example. I think it can serve as a cue to stop adding one more warning line to the instruction file each time the AI makes a mistake, and to correct the underlying idea instead.
 
 ## About this article
 
@@ -45,11 +53,11 @@ Here's one more observation that backs this asymmetry. **Every failure story in 
 
 Victor Hunt of Zingage:
 
-> "In the early days we gave Claude full autonomy and did the AI thing: we shipped plausible code fast. The problem was that it drifted in ways that looked right but veered away from our architecture. So... we wrote down every invariant. How to frame the problem. What must always be true. How to prove behavior instead of trusting a confident answer. **How this team thinks, 567 lines.**"
+> "Early on we gave Claude full autonomy and it did what AI does. It shipped plausible code fast. The problem was it drifted from our architecture in ways that looked right but weren't. So we…wrote down every invariant. How we frame problems. What has to be true no matter what. How to prove something works instead of trusting a confident answer. **567 lines of how this team thinks.**"
 
 Uriah Israel of Cainex:
 
-> "It wasn't this clean from the start. The first version overfit. It 'fixed' things by encoding individual cases, and instead of getting smarter it piled up patches."
+> "It didn't start this clean. Our first version overfitted. It would 'fix' things by encoding the specific case, and we were accumulating patches instead of getting smarter."
 
 Both are problems that came after "we got fast," and both are what was waiting at the end of carrying out Rules 1, 2, and 4. In terms of order, if you read the permissions first and put the constraint off, you'll end up rediscovering these two yourself.
 
@@ -59,7 +67,7 @@ Both are problems that came after "we got fast," and both are what was waiting a
 
 Cainex is a medical coding company (it reads patient charts and generates the code that determines hospital billing). This section is the densest in the text.
 
-> "In medical coding, a wrong code isn't a typo. It's a billing and compliance incident. That one fact shapes everything about how we build."
+> "In medical coding, a wrong code isn't a typo. It's a billing and compliance event. That one fact governs how we build."
 
 Their loop goes like this. The agent processes a batch → auditors review the output in an internal app (looking not only at the code but at **the model's reasoning, and commenting on both**) → Claude Code reads the original predictions and all the corrections and comments directly from the DB → each correction type is tagged, so it goes straight to the relevant guidance → **it identifies the part of the instructions that produced the mistake and revises it** → it makes the change against a versioned instruction set and retests on the failed records.
 

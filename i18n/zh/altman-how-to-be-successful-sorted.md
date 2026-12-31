@@ -17,6 +17,14 @@ published_at: "2026-10-26"
 
 ---
 
+## 用大白话说
+
+见过许多创业者的 Sam Altman，在 2019 年把取得非凡成功所需要的东西归纳成 13 条。那时能和人对话的人工智能（AI）ChatGPT 还没有出现。我用今天的眼光重读了一遍，把各条分成变得更重要的、没变的、分量减轻的。
+
+我认为动摇最大的是这样一句：要避开那种干两年的人能和干二十年的人做得一样好的工作。在我看来，用上 AI 的第二年新人，能写出以往要有二十年经验的老手才写得出的那种程序，虽然并非全部如此。即便这样，辨别成果好坏的能力，差距应该还在。
+
+按我的读法，反过来分量变重的，是收窄要做的事，以及把想法清楚地写出来。"努力工作"说的不再主要是时间长，而是能长久坚持。不妨针对自己的工作写下来：经验的差距，究竟是在写出的数量上，还是在选什么、认定什么正确上。
+
 ## 13 条的内容
 
 这里只列出条目名，都是原文的标题，原样照搬。
@@ -39,7 +47,7 @@ Altman 在开头先声明，这篇文章是写给已经取得了一定成功（�
 
 内容摘要别处已经有很多可以读，所以接下来我只讲分类这件事。
 
-![](/images/altman-how-to-be-successful-sorted/zh/01-thirteen-cards-three-bins.webp)
+![把13张编号卡片分成变强、不变和变弱三组的图](/images/altman-how-to-be-successful-sorted/zh/01-thirteen-cards-three-bins.webp)
 
 ## 动摇的那句话：两年和二十年
 
@@ -57,7 +65,7 @@ Altman 在开头先声明，这篇文章是写给已经取得了一定成功（�
 
 我这么一写，大概有人会说"可是干了二十年的人能分辨 AI 输出的好坏"。确实如此，我也认为差距会留在那里。但那已经不是"写代码的经验"，而是"验证输出的经验"在产生复利。同样是二十年，复利压在什么上面，决定了 AI 之后的价值走向。Altman 的文章没有分得这么细，但今天来读，就得这样分开读。
 
-![](/images/altman-how-to-be-successful-sorted/zh/02-two-years-and-twenty.webp)
+![AI让第2年的写作量接近第20年，而辨别能力仍然独立存在的图](/images/altman-how-to-be-successful-sorted/zh/02-two-years-and-twenty.webp)
 
 ## 更强了：Focus 和写作能力
 
@@ -71,7 +79,7 @@ Altman 在开头先声明，这篇文章是写给已经取得了一定成功（�
 
 让智能体去干活之后，动手的时间几乎变成了免费。剩下的是决定"让它干什么"的时间。这个博客的初稿也是让 Claude Code 写的，但选哪个题材，至今仍是人来定。选错了，智能体只会又快又多地做出错误的东西。Altman 的 Focus，如今比 AI 之前更是字面意义上的成立。
 
-![](/images/altman-how-to-be-successful-sorted/zh/03-tiller-on-the-machine.webp)
+![人来确定方向，多臂机器快速批量生产，同时也留下大量错误的图](/images/altman-how-to-be-successful-sorted/zh/03-tiller-on-the-machine.webp)
 
 第二个是"4. Get good at 'sales'"里关于写作能力的那一段。
 
@@ -93,7 +101,7 @@ Altman 写这段，是把它当作说服客户、投资人和候选人的能力�
 
 所以按我的读法，Work hard 的意思从"长时间"挪到了"长周期"。
 
-![](/images/altman-how-to-be-successful-sorted/zh/04-long-road-not-long-hours.webp)
+![划掉长时间工作的秒表，沿着每日复盘铺成的长期道路前进的图](/images/altman-how-to-be-successful-sorted/zh/04-long-road-not-long-hours.webp)
 
 ## 原样不变：第 10 条和第 12 条
 

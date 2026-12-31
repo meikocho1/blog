@@ -19,6 +19,14 @@ published_at: "2026-11-24"
 
 ---
 
+## 用大白话说
+
+公司使用人工智能（AI）时，有时不希望内部文字留在 AI 提供方那里。另一方面，拆成许多次请求的滥用行为，要放在一起看才能发现。Anthropic 的 Enterprise Frontier Safeguards（简称 EFS，面向企业的滥用监控机制）把为此所需的记录，放在客户自己云上的存储空间里。目的是在提供方不保留数据的条件下使用最高档模型。
+
+根据文档，副本分为两种：客户读不了的封存副本（最长 28 天），和客户团队能读的副本（最长 30 天）。后者在 Anthropic 面向开发者的服务上（AWS 版等除外），可以设置为不保存。监控发现可疑案例时，负责调查的不是 Anthropic 的工作人员，而是客户的团队。预计这类案例很少，但回复期限是 7 天，也不会自动发来通知。
+
+我的理解是，副本并没有消失，只是持有者和调查的人换成了客户。我没有试用过，但在引入之前，需要定好谁能看可读副本，以及每个工作日由谁确认有没有新案例。
+
 ## 关于这篇文章
 
 我读的是发布文章（英文版。日文版 URL 的正文也是英文），以及开发者文档中的 EFS 概述、客户自有存储、Safety Case 的审核、Safety Case 的文件格式、FAQ，还有数据保留的页面。安全白皮书、9 月的威胁情报报告、Safety Cases API 的页面，我没有读。
@@ -33,11 +41,11 @@ published_at: "2026-11-24"
 
 数据保留的页面里写了一个更直接的理由。
 
-> These models require 30-day data retention and are not available under ZDR unless expressly authorized by Anthropic.
+> Covered Models require 30-day data retention unless your organization qualifies to use them with zero data retention.
 >
-> （这些模型需要 30 天的数据保留，除非 Anthropic 明确许可，否则无法在 ZDR 下使用。）
+> （适用模型需要 30 天的数据保留，除非你的组织符合以零数据保留方式使用它们的资格。）
 
-“这些模型”是 Claude Fable 和 Mythos 的 5、5.1、5.2 这 6 个。签了 ZDR 合同的企业，没有 Anthropic 的个别许可，就不能直接使用最高档模型。此前的路径，是只对特定的 workspace 设置 30 天保留，或者使用 Anthropic 管理的存储。EFS 是把数据留在客户一侧使用的第三条路。
+引文是 2026 年 12 月 25 日复查时的措辞。发布时的写法是“除非 Anthropic 明确许可，否则无法在 ZDR 下使用”。“适用模型”是 Claude Fable 和 Mythos 的 5、5.1、5.2，再加上 Claude Opus 5.6，共 7 个（发布时是不含 Opus 5.6 的 6 个）。签了 ZDR 合同的企业，不符合这个资格，就不能直接使用最高档模型。此前的路径，是只对特定的 workspace 设置 30 天保留，或者使用 Anthropic 管理的存储。EFS 是把数据留在客户一侧使用的第三条路。
 
 ## 数据留在客户的 bucket 里
 

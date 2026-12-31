@@ -7,7 +7,15 @@ published_at: "2026-09-11"
 
 Here's the conclusion first.
 
-> Trace the figure "production tool calls fail 3-15% of the time" back to its source and you arrive at **one blog post by an individual who wrote "I know this because I've been tracking it."** It gives no method and no sample size. Over ten months, it turned into "studies across production show." I'm not saying the number is wrong. I'm saying **no measurement exists.**
+> Trace the figure "production tool calls fail 3-15% of the time" back toward its source and, as far as search could take me, you arrive at **one blog post by an individual who wrote "I know this because I've been tracking it."** It gives no method and no sample size. Over about nine months, it turned into "studies across production show." I'm not saying the number is wrong. I'm saying **I can't find a measurement behind it.**
+
+## In plain words
+
+There is a figure that says "when artificial intelligence (AI) uses external tools, it fails 3–15% of the time in real use". I traced where it came from, and the oldest I could find within my search was a blog post in which one person wrote that they knew it because they had been tracking it. What counted as a failure, and how many calls were checked, is not written.
+
+About nine months later, a company's blog was presenting it as something shown by research across many systems in operation. I found no sign of any new measurement in between. I am not saying the number is wrong; I am saying I see no measurement behind it. Other, different "industry numbers", such as 12–18%, were also going around at the same time.
+
+Since 3% and 15% are five times apart, I think it is hard to use as it stands for designing a system. Still, the design recommended by the guide article that set me tracing the figure, where only one place carries out actions that cannot be undone, holds whatever the failure rate is.
 
 ## About this article
 
@@ -40,7 +48,7 @@ So I traced it.
 
 The oldest one I found is Hannecke's article. It's **one engineer writing "I know this because I've been tracking it."** It doesn't say the sample size, the period, or what was counted as a failure. I think that's an honest way to write it. Read as one person's observation, there's nothing wrong with it.
 
-Over ten months, it became "Research across production deployments shows." The subject changed from an individual to research. There's no sign that any new measurement was made in between. **The same number gets promoted in rank each time it's cited.**
+Over about nine months, it became "Research across production deployments shows." The subject changed from an individual to research. There's no sign that any new measurement was made in between. **The same number gets promoted in rank each time it's cited.**
 
 ![A single sheet of paper copied three times, with the signature rewritten each time from "I measured this" to "studies show"](/images/three-to-fifteen-came-from-one-blog/en/01-the-signature-keeps-upgrading.webp)
 
@@ -54,9 +62,9 @@ If 3-15% were truly an industry consensus, no other numbers should be showing up
 | cheesecat / JK Labs (2026-05-17) | **5-15%** | As a protocol problem |
 | Presenc AI (2026-05-07) | 85-91% with 5 tools, 65-78% with more than 20 (that is, 9-35% failure) | **Cites BFCL v3** |
 
-All three call theirs "the industry number." 3-15%, 5-15%, 12-18%. **They can't all be the industry number.**
+AgentMarketCap goes as far as calling its figure the industry's number. Next to 3-15% sit 12-18%, 5-15% and 9-35%. **They can't all be the industry number.**
 
-The interesting one is Presenc AI, the only one with a different framing. It doesn't give a single range but gives the figure as **a function of the number of tools.** 85-91% with 5, 65-78% with more than 20. And it cites a named measurement, the UC Berkeley BFCL v3 leaderboard. It even gives a breakdown of the failures: about 38% parameter mismatch, about 24% type conversion errors, about 18% wrong tool selection.
+The interesting one is Presenc AI, the only one with a different framing. It doesn't give a single range but gives the figure as **a function of the number of tools.** 85-91% with 5, 65-78% with more than 20. And it cites a named measurement, the UC Berkeley BFCL v3 leaderboard. It even gives a breakdown of the failures (for frontier models with 20 or more tools): about 38% parameter mismatch, about 24% type conversion errors, about 18% wrong tool selection.
 
 Round the number into one and you get "3-15%." Stop rounding and you get "it depends on how many tools you have." **The latter is the one usable by the person designing the system.**
 
@@ -101,7 +109,7 @@ That one sentence applies, as is, to the 3-15% at the start of the article.
 
 I don't want to bash this article. **I want to talk about structure.**
 
-All three regrets have the shape "did it, measured it, and was wrong." There's a line saying they checked 100 cases. The 3-15% at the opening, on the other hand, has nobody who measured it. **Within the same article, the density of verification is the exact opposite at the two ends.**
+All three regrets have the shape "did it, measured it, and was wrong." There's a line saying they checked 100 cases. The 3-15% at the opening, on the other hand, has nobody I could find who measured it. **Within the same article, the density of verification is the exact opposite at the two ends.**
 
 This isn't the author's negligence. It's probably a problem with how articles get written. An intro needs "a shocking number the reader doesn't know." Your own measurements are plain, and don't make a range. So the borrowed number comes to the front and your own measurement goes to the back. **The more borrowed, the more it's put up front; the more homemade, the more it's put at the back.**
 

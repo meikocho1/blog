@@ -1,9 +1,17 @@
 ---
-title: "Specs Written by AI Don't Get Thrown Away at Release: Writing an \"Exit Strategy\" as Policy Is Already a Loss"
+title: "On Markus Eisele's Exit Strategy for Specs"
 emoji: "🚪"
 topics: ["ai", "claudecode", "設計", "ドキュメント", "llm"]
 published_at: "2026-08-25"
 ---
+
+## In plain words
+
+According to Markus Eisele, in projects where development is left to artificial intelligence (AI), documents saying what to build and how can pile up beside the program and stay out of date. Eisele therefore proposes using prose to describe the change you are about to make, moving facts that must survive the release to the places that already suit them, such as tests or database limits, and throwing the temporary reasoning away.
+
+I read the summaries (abstracts) of the three research papers Eisele cites. For example, "about 31% better" at writing correct programs is not wrong, but it was measured only on the problems whose descriptions a tool in that study, SpecFix, had rewritten. Across all the test problems the gain was 4.09 points.
+
+In my view, just deciding to "throw it away at release" will hardly make a document disappear, because nobody gains from doing the deleting. So I suggest not making the short description of a change into a file, but writing it in the body of the change request (pull request). Once the request is merged it becomes a past record, and nobody has to decide to delete it. This is still an idea, not the result of long use.
 
 ## About This Article
 
@@ -16,7 +24,7 @@ This article has three parts. Part 1 is Eisele's argument, Part 2 is **my accoun
 
 First, what I checked and what I didn't.
 
-What I checked. I went through the O'Reilly body section by section (I haven't seen the figures themselves, only the captions). And I retrieved the abstracts of the three arXiv papers Eisele gives as evidence and compared them with his summaries. On the third one, as I'll describe later, one number is off.
+What I checked. I went through the O'Reilly body section by section (I haven't seen the figures themselves, only the captions). And I retrieved the abstracts of the three arXiv papers Eisele gives as evidence and compared them with his summaries. On the third one, as I'll describe later, the numbers are quoted rounded.
 
 What I didn't check. The Main Thread version of the original. The IBM Research empirical study listed in the references, the HumanLayer context engineering article, and Dexter Horthy's talk. Also the full text of the three arXiv papers (abstracts only). And above all, I have no experience operating a repository that has six months of spec-driven agent work piled up in it. Where I write about that state below, it's my inference.
 
@@ -52,6 +60,7 @@ This is the concrete part I like. When he says "promote permanent constraints," 
 
 - API shape and compatibility → OpenAPI, AsyncAPI, protocol schemas, types, compatibility tests
 - Data invariants → types, DB constraints, validation, migration checks
+- Security rules → access policy, static analysis, dependency policy, runtime enforcement
 - Architecture boundaries → module structure, dependency rules, architecture tests
 - Reliability requirements → load tests, SLOs, telemetry, alerts
 - Release rules → CI/CD policy
@@ -68,21 +77,15 @@ Natural language still has a role. Business policy, trade-offs, architectural ra
 
 This is the entire operating model he proposes.
 
-> 1. リポジトリの証拠から始める（既存の挙動を読む）
-> 2. 意図したデルタ、重要な境界、既知の未知を記した小さな change brief を書く
-> 3. リスクが要求する場合にのみ、調査・プロトタイプ・設計合意・強い検証を足す
-> 4. 計画ではなく実装を読んでレビューする
-> 5. リリース時に、一時的な推論を破棄し、生き残った事実をそれぞれのネイティブな正典成果物に保存する
->
-> (1. Start from the repository's evidence (read the existing behavior)
-> 2. Write a small change brief stating the intended delta, key boundaries, and known unknowns
-> 3. Add research, prototypes, design agreement, and strong verification only when the risk demands it
-> 4. Review the implementation, not the plan
-> 5. At release, discard temporary reasoning and save the surviving facts in their respective native canonical artifacts)
+> 1. Start from the code and operational evidence that describe the current system.
+> 2. Define the intended delta, important boundaries, and known unknowns.
+> 3. Add research, prototypes, design alignment, or stronger verification where risk requires them.
+> 4. Read and review the implementation, not just the plan.
+> 5. At release, discard temporary reasoning and preserve each surviving fact in its native authoritative artifact.
 
 He also draws on the lessons from Research-Plan-Implement. When human review was moved ahead of implementation, teams ended up holding plans that reached 1,000 lines, and engineers, while reviewing those plans, treated the generated code almost like compiler output. The implementation can drift from the plan.
 
-The "let the agent decide" part draws on Simon Willison's July 3, 2026 article. It's a hint from the Claude Code team that it's better to delegate the judgment itself than to specify in a branching table whether tests should be written.
+The "let the agent decide" part draws on Simon Willison's July 3, 2026 article. It's a hint from the Claude Code team that with Fable (and to a certain extent Opus) it's better to delegate the judgment itself than to specify in a branching table whether tests should be written.
 
 ![Sumi is stacking code blocks with the left hand. Right beside it stands a tower of paper stacks built up to the same height; the tower is drawn with dust and cobwebs, and an orange dashed line reconnects only the code blocks every day](/images/spec-exit-strategy-needs-a-mechanism/en/01-second-system.webp)
 
@@ -118,15 +121,15 @@ It's written as is in the abstract of Mündler et al.'s SWT-Bench (arXiv:2406.12
 
 > we find that generated tests are an effective filter for proposed code fixes, doubling the precision of SWE-Agent
 
-This is the basis for Eisele writing that "the agent that proposes the implementation must not be the only source of its requirements and tests." His summary was accurate.
+For changes that involve security or money, or that touch regulated data, Eisele writes that "the agent proposing the implementation should not also be the only source of its requirements and tests." This is the basis for that. His summary was accurate.
 
-### The TLA+ Numbers Are 26.6/8.6, Not 27/9
+### The TLA+ Numbers Before Rounding: 26.6/8.6
 
-The third one. "Can LLMs Write Correct TLA+ Specifications?" (arXiv:2606.05792). Eisele writes "27% syntactic correctness, 9% semantic correctness." The actual numbers in the abstract are these.
+The third one. "Can LLMs Write Correct TLA+ Specifications?" (arXiv:2606.05792). Eisele writes "about 27% syntactic correctness" and 9% semantic correctness. The original numbers in the abstract are these.
 
 > LLMs achieve up to 26.6% syntactic correctness but only 8.6% semantic correctness, with successes exclusive to progressive prompting.
 
-26.6% and 8.6%. The rounding goes upward, but it isn't a big difference. The substance matters more. 30 models across 8 families, a dataset of 205 TLA+ specifications, 2,600 runs of 25 open-weight models x 4 prompting strategies, and 130 runs of 5 proprietary models with few-shot. Verified with the SANY parser and the TLC model checker.
+26.6% and 8.6%. Rounded to whole numbers they are 27 and 9, so Eisele's wording, with its "about," is right. The substance matters more. 30 models across 8 families, a dataset of 205 TLA+ specifications, 2,600 runs of 25 open-weight models x 4 prompting strategies, and 130 runs of 5 proprietary models with few-shot. Verified with the SANY parser and the TLC model checker.
 
 And there are two findings that I weigh more heavily than Eisele does.
 
@@ -206,7 +209,7 @@ The value of Eisele's article isn't "make your specs thinner." That's been said 
 
 On top of that, there's one line I'd like to add. What an exit strategy needs isn't the resolve to throw things away but **a place where things don't remain even if you don't throw them away**. The pull request body is that place, already provided by Git.
 
-One word on the primary sources too. I think the strongest number in this article is the TLA+ 8.6%, which Eisele placed modestly third. If the probability that translation from natural language to a formal spec preserves meaning is under 10%, the return on investment of writing a thick spec is already bad before it rots.
+One word on the primary sources too. I think the strongest number in this article is the TLA+ 8.6%, which Eisele placed modestly third. When LLMs were asked to write TLA+ specifications, the meaning was right in 8.6% at best. That number doesn't measure the return on investment of prose specs. Still, the expectation that writing thicker prose carries your intent straight into machine-readable form fails before the document even starts to rot.
 
 ---
 

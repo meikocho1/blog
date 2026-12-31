@@ -1,5 +1,5 @@
 ---
-title: "Commits Went Up When I Cut Subagents: What 2GB of Session Logs Measured as the Price of Isolation"
+title: "momo5502's Measurements of Duplicate Subagent Reads"
 emoji: "🧾"
 topics: ["ai", "llm", "claudecode", "エージェント", "コンテキストエンジニアリング"]
 published_at: "2026-08-24"
@@ -8,6 +8,14 @@ published_at: "2026-08-24"
 Here's the conclusion up front.
 
 > A subagent's "context isolation" and "duplicate loading" aren't implementation flaws. They're two sides of the same coin. Buy isolation and you buy duplication. In the measurements, **54.7% of the data that 47 subagent runs read from large files was pure duplication**. On top of that, the median gap between duplicate reads was **35 minutes**. Had the parent agent done the reading itself, most of that would still have been sitting in its own context.
+
+## In plain words
+
+When you give artificial intelligence (AI) a big job, the research is sometimes split off to helper AIs. A helper works with a separate memory, so the lead AI's memory stays uncluttered. The price is that knowledge is not shared, and the same material gets read again and again.
+
+Maurice Heumann examined the records of their own project, in which AI agents rebuild the original form of a game's program. Across 47 helper runs, 54.7% of what was read from large files was duplicate, and the median gap before a duplicate read was 35 minutes. Heumann's view is that the lead AI would still have remembered most of it had it done the reading itself. After the helpers were turned off, saved changes (commits) per day rose from 243.9 to 311.1, though Heumann too notes that the count does not necessarily reflect productivity. The helpers' effect itself could not be measured; the reason for cutting them was that they could drive up usage uncontrollably.
+
+I have not reproduced this study. What I take from it is that a rule you want the AI to keep belongs not in a written request but in a setting where the machine blocks it. Heumann, too, restricted by mechanism the test runs that the AI kept doing despite being told not to.
 
 ## About This Article
 
@@ -56,10 +64,6 @@ And here the author stalls.
 > Measuring the effect is hard. The fact that they can't do real decompilation work already cuts their usefulness in half. The remaining question is how efficient they are at investigation.
 >
 > That's hard to measure too. But what we can measure instead is how much redundant data got pulled in because they don't share context.
->
-> (効果を測るのは難しい。実作業のデコンパイルができないという事実だけで、すでに有用性は半分になっている。残る問いは、調査においてどれだけ効率的か、だ。
->
-> これもまた測るのが難しい。だが代わりに測れるのは、コンテキストを共有しないせいでどれだけ冗長なデータを取り込んだか、である。)
 
 **"Efficiency can't be measured, so measure duplication."** I think how he takes this step is the most honest part of the article. For 47 subagent runs, he cross-checked every file read of 5kB or more, and the results:
 
@@ -71,8 +75,6 @@ And here the author stalls.
 That last line is the real discovery. The author says so too.
 
 > What matters is that the median time until a file is redundantly read by another subagent is 35 minutes. If the parent agent had done that investigation itself, the file would have stayed in its own context, and most of the redundant reads wouldn't have happened.
->
-> (重要なのは、あるファイルが別のサブエージェントに重複して読まれるまでの中位時間が35分だということだ。もし親エージェントが自分でその調査をしていたら、そのファイルは自分のコンテキストに残っていて、冗長な読み込みの大半は起きなかった。)
 
 And he cut them. Productivity after cutting:
 
@@ -84,8 +86,6 @@ And he cut them. Productivity after cutting:
 About 28% more. But the author himself notes that "using commit count as a productivity metric isn't necessarily accurate," and he closes his conclusion like this.
 
 > Whether subagents are useful, in this project or in general, is still hard for me to quantify. But I do have a feeling that (when lots of agents are launched in parallel) they can push token consumption up out of control, and that's reason enough to disable them.
->
-> (サブエージェントが有用かどうか、この項目の外側でも一般に、定量化するのは私にはまだ難しい。ただ、（大量のエージェントが並列で起動された場合に）制御不能にトークン消費を押し上げうるという感覚はあって、無効化する理由としてはそれで十分だ。)
 
 In other words, the original's claim isn't "subagents are inefficient." It's **"I couldn't measure efficiency. What I could measure was unpredictability, and that became the reason to cut them."** Summarize this as "54.7% duplication, so they're wasteful," and you've made a stronger claim than the original.
 
@@ -138,8 +138,6 @@ Opus breaks the build more. It breaks it, so it fixes it. It fixes it, so commit
 So he also swapped the model of the overseer (a separate agent that reviews every commit) and counted "flagged bugs" for each worker x overseer combination. Per hour, the Opus worker has fewer bugs. But Opus makes fewer commits to begin with. So converted **per commit**, the error rates of the two come out about the same. The difference showed up on the overseer side, and the conclusion is this.
 
 > What matters is the reviewer's model, not the worker's model.
->
-> (効くのはレビュアーのモデルであって、ワーカーのモデルではない。)
 
 (The numbers for this section are in the original's charts. They didn't make it into the body text, so see the original for the exact values.)
 
@@ -154,8 +152,6 @@ Even so, I take this result seriously because **it gives a reason to doubt desig
 The original's conclusion has this line.
 
 > Soft instructions don't work very well. Mechanical blockers are more effective for enforcing rules.
->
-> (ソフトな指示はあまり効かない。ルールを強制するには機械的なブロッカーのほうが効果的だ。)
 
 This is the payoff of a setup from Part 1. In Part 1 the author **said repeatedly**, "don't run tests locally, we have CI," and the agents didn't listen. Part 2's fixes are these.
 

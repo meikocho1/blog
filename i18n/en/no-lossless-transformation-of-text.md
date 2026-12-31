@@ -1,5 +1,5 @@
 ---
-title: "What AI-Written Documents Break Isn't Quality, It's a Function: \"Proof of Thought\""
+title: "On Sophie Alpert's Policy for AI-Written Documents"
 emoji: "📄"
 topics: ["ai", "llm", "ドキュメント", "設計", "チーム開発"]
 published_at: "2026-08-22"
@@ -16,13 +16,21 @@ The source is an internal policy that Sophie Alpert (formerly of the React core 
 
 The original is truly short. It follows its own policy.
 
+## In plain words
+
+What gets lost when you have AI write design documents or reviews written after an outage? In an in-house policy, Sophie Alpert says that in many cases such documents also serve as proof that the writer thought things through. AI, however, can produce a polished document even when the writer hasn't thought at all.
+
+I think that before the quality of the writing suffers, what breaks is the ability to confirm from a document that "this person understands it." You can tell thin writing by reading it, but you can't spot a flawlessly finished write-up produced without understanding.
+
+My proposal is that when others check what you wrote (a review), the reader always picks one spot and asks aloud, "What did you mean by this line?" Whether the writer can answer is plain to see.
+
 ## What the original says
 
 This is the sentence that gives it its title.
 
 > There are no lossless transformations of natural-language text — every rewrite and rephrase changes the meaning of your writing, and if this is done by an entity that doesn't have the most detailed mental representation of what you personally were trying to communicate, information will be lost.
 
-What does the work here is the second half, not the first. It doesn't say "AI's writing isn't good enough." What it says is the conditional clause: that you are the only one who holds the most detailed representation in your head. That's why better prose ability doesn't bring the loss to zero. It shrinks only when theory of mind improves, and the original says so too.
+What does the work here is the second half, not the first. The original does also say that unedited AI output isn't there yet. But the reason it gives for the loss not disappearing is the conditional clause: that you are the only one who holds the most detailed representation in your head. That's why better prose ability doesn't bring the loss to zero. The original says that as AI gets better at both theory of mind and writing, it may make sense to lean on it more, but that the principles will remain important.
 
 The policy proper is four principles. Using AI for brainstorming, drafts and proofreading is allowed, and these are listed as what you must observe on top of that.
 
@@ -42,7 +50,7 @@ This is where it gets long. You can get an introduction to the principles by rea
 
 ### "Proof of thought" is a measuring instrument, and AI burns it out
 
-I see this as the same shape I wrote about in another article ("Review isn't clogged, the instruments are broken"). That one was about how the "messiness" of code had worked as a warning light for the implementer's level of understanding, but once AI could produce code that isn't messy without any understanding, the warning light burned out.
+I see this as the same shape I wrote about in another article ("Four Sets of 2026 Code Review Statistics, Side by Side"). That one was about how the "messiness" of code had worked as a warning light for the implementer's level of understanding, but once AI could produce code that isn't messy without any understanding, the warning light burned out.
 
 What's happening with documents is the same failure in a different domain.
 
@@ -56,7 +64,7 @@ What makes this nastier than "AI-written text is thin" is that **thinness was a 
 
 ### Let's run the multiplied-cost numbers
 
-Let me put numbers on the original's third principle. This is where the original stops at "respect the reader's time," and I think it's better not to stop there.
+Let me put numbers on the original's third principle. The original also says that extra time spent by readers "incurs a multiplicative cost on the team's time."
 
 One person writes a tech spec, and N people read it. Let `a` be the time the author saves by writing it with AI, and `r` the extra time each reader spends deciphering ambiguous intent. Then the team-wide balance is `a - N × r`.
 
@@ -66,7 +74,7 @@ And `r`? You snag on an ambiguous sentence, guess at the writer's intent, check 
 
 ![A balance made of rough planks and stones. Only one hourglass hangs from the short left arm, and Sumi is about to slip another hourglass into a hoodie pocket. Four hourglasses hang in a row from the long right arm, and that side tilts down heavily](/images/no-lossless-transformation-of-text/en/02-multiplied-reader-cost.webp)
 
-So the balance flips at `N = 4`. If four people read the spec, the saving from the AI draft disappears. On a team of ten readers, you burn 2 hours 20 minutes to save 2 hours.
+So the balance flips at `N = 4`. If four people read the spec, the saving from the AI draft disappears. On a team of ten readers, you burn 3 hours 20 minutes to save a little over an hour, a net loss of about 2 hours.
 
 Of course `a` and `r` are my gut feel; I haven't measured them. So don't believe the numbers themselves. What I want you to believe is **the structure of the signs**. The saving accrues once on the author's side, and the cost accrues N times on the readers' side. This asymmetry doesn't go away if you change the assumptions, so the more readers a document has, the less AI authorship works. Conversely, a work memo whose only reader is yourself can be written by AI as much as you like. That's what I actually do.
 
@@ -74,7 +82,7 @@ Of course `a` and `r` are my gut feel; I haven't measured them. So don't believe
 
 This is where I push back on the original.
 
-"Take responsibility for every sentence" can't be verified. A rule with no way to judge from outside whether it was followed has the same problem as what I wrote about Claude Code's permission settings ("The approval button wasn't governance"). An intent written down in prose is not governance. It's just a statement.
+"Take responsibility for every sentence" can't be verified. A rule with no way to judge from outside whether it was followed has the same problem as what I wrote about Claude Code's permission settings ("On Auto Mode Becoming the Default in Claude Code"). An intent written down in prose is not governance. It's just a statement.
 
 So what does work? In fact, something that looks like an answer is tucked into the original.
 

@@ -1,5 +1,5 @@
 ---
-title: "\"Self-Improving\" Meant Auto-Drafting: What Grows in Warp's Skill-Improvement Loop"
+title: "Inside Warp's Self-Improving Skill Loop"
 emoji: "🔁"
 topics: ["ai", "claudecode", "エージェント", "スキル", "開発プロセス"]
 published_at: "2026-08-28"
@@ -8,6 +8,14 @@ published_at: "2026-08-28"
 Here is the conclusion first.
 
 > What Warp's "self-improving agent" automates is **everything up to bundling feedback into a proposed diff to a skill**. After that it's an ordinary PR: review, approve, merge. That's not a weakness. It's the right design. But once you understand it that way, one line item gets added to the cost. **What you review grows beyond code to include "skill PRs."** And the heaviest sentence in the original wasn't in the body. It was in the FAQ table at the end: "assume the feedback is wrong." The hard part isn't the loop. It's the entrance.
+
+## In plain words
+
+Give an AI a written procedure for its work, then revise that procedure based on what people point out. A case study on Anthropic's blog about Warp, a company that makes software for developers, calls this a self-improving AI. I read the article to find out how much of it is actually automatic (I have not used Warp).
+
+The automatic part goes as far as reading the collected comments and writing a proposed revision to the procedure. Whether to adopt it is decided by a person who reads and approves it. I think keeping a person at the end is the right design, but it adds a job: on top of reviewing program changes, someone now reviews changes to the procedure. It is hard to tell whether a rule drawn from one comment will also be right for other cases later. My worry is that a small team may not keep up with these reviews.
+
+The Q&A at the end of the article also says to assume feedback will be wrong and to limit whose voice gets through. You can copy the plumbing that collects comments and passes them along, but you have to build this filter yourself.
 
 ## About This Article
 
@@ -31,7 +39,7 @@ A skill is just a file, so the edits arrive as a PR. You review, approve, and me
 
 In Zach Lloyd's words:
 
-> "The framework is really simple: there's a domain-specific base skill, and there's an improver skill that refines it. That simplicity is the beauty of this approach."
+> “The framework is really simple actually: there's the base domain-specific skill and then there's the improver skill that refines that domain-specific skill. This simplicity is the beauty of this approach.”
 
 It really is simple. And because it's simple, you can copy it. I honestly thought this was a good article.
 
@@ -69,7 +77,7 @@ At the end of the original there is a Q&A table called "Best practices from the 
 
 "Assume the feedback is wrong." And "**filter whose input counts**."
 
-And another row:
+And another row, answering the question "And if it isn't domain verifiable?":
 
 > Where you must use human feedback, restrict it to domain experts — don't open the floodgates.
 
@@ -79,7 +87,7 @@ I think the tension between these two is the hardest part of this mechanism. And
 
 What's more, these two differ in reusability. Zach himself says:
 
-> "Apart from the domain-specific knowledge, this is a pretty reusable mechanism. The improver skill for a code-review agent isn't all that different from the improver skill for any other agent."
+> “Outside of the domain specific knowledge component, this is a fairly reusable mechanism—the improver skill for a code review agent is not that different from the improver skill for any other agent.”
 
 In other words, **the pipe is reusable**. The filter is not. "Whose feedback qualifies to go into a skill" is a per-organization judgment, or rather a per-person one, and it can't be copied. **The simple part is the plumbing; the hard part is the entrance.** When the original says "this simplicity is the beauty," it means the plumbing, and that's right. But whoever borrows the plumbing has to build their own filter.
 
@@ -114,7 +122,7 @@ By chance I read three pieces on nearby topics over the last few days. Putting t
 
 **1. Warp (this article): "Write principles, not rules"**
 
-> "Structure your skill like instructions to a smart person, not like programming a computer. An instruction like 'look for duplicated code' steers better than an exhaustive list of variable-naming rules."
+> "Construct the skill as though you're instructing a smart person, not like you're programming a computer,” Zach says. “Including direction in the skill like ’Look for repeated code’ provides better direction than exhaustive variable naming rules.”
 
 It goes on to say to explain the why. With a reason, an agent can reason; with rules alone, it goes rigid.
 

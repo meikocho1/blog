@@ -1,5 +1,5 @@
 ---
-title: "The Nine Pieces of Harness Engineering, and My Automatic Morning Drafts"
+title: "Checking My Automatic Drafts Against santi's Nine Pieces"
 emoji: "🪢"
 topics: ["ai", "llm", "claudecode", "エージェント", "harness"]
 published_at: "2026-10-06"
@@ -18,6 +18,14 @@ The source is santi's X Article "[Harness Engineering: explicado desde cero](htt
 A caveat up front. I retrieved the full text through the fxtwitter API, and I also looked at the two figures and six code blocks. Of the three primary sources the article cites, I opened OpenAI's and LangChain's myself and checked them. I did not open Anthropic's. Everything I say about my own script comes from the actual repository and from the output of one `claude -p` run on my machine.
 
 ---
+
+## In plain words
+
+On my blog, an AI writes a draft article at 9 every morning with nobody watching. I held this setup up, piece by piece, against the nine parts that santi's introductory article says should surround a working AI. The six that let the AI act were mostly there, some of them borrowed. What was missing were the three that report back to the human: limits on what is allowed, a record of what happened, and tests of whether things got better.
+
+The worst gap was in the limits. Of the four bans in the instruction file, only one was fully enforced by the system. The AI was able to rewrite the very program that would run the next morning. Permissions I had granted in past chat sessions were also mixed in, so the limit on which commands it could run did not work.
+
+I closed these gaps before publishing, but not overwriting drafts that are not yet saved in version history still rests on a single line of instruction. Try writing, next to every "do not" in your instruction file, the setting that actually stops it, and gaps like these start to show.
 
 ## What the article says
 

@@ -17,6 +17,14 @@ Here's the conclusion up front.
 
 ---
 
+## In plain words
+
+In November 2026, Levent Alpöge, a mathematician at Anthropic, announced that they had proved a famous hard problem, the Riemann hypothesis, together with Claude, an artificial intelligence (AI). According to news reports, the next day people behind the tool that checks proofs by machine (Lean) confirmed that it had passed, while at that point people did not understand why it is true.
+
+Alexandr Wang of Meta cited this in an article about the arrival of intelligence far beyond human (superintelligence), arguing that what AI still lacks to greatly surpass humans in every field is no longer intelligence but things like know-how in each field and experiments. Wang also warned that most fields could move faster than people can understand or oversee.
+
+I am not a mathematician, but my reading is that correctness could be settled the next day because there was a machine checker. In fields such as biology or economics, where checking can take months or years, I do not expect the same speed. Wang also names experiments and the like as challenges, so where I differ is in how much weight they carry.
+
 ## About this post
 
 What I read is the body of Wang's article on X. For the course of the proof, I checked articles from Al Jazeera and techno-science.net. I have not read the four-page explanation that Alpöge himself posted on his site, nor the joint statement of Lean and Mathlib itself. I have not looked at the Lean code of the proof either.
@@ -65,9 +73,9 @@ Wang also lists this as a challenge, so the difference between us is in the weig
 
 ![In the top lane (blue "Has a checker"), a small box with legs runs through a checkered gate and reaches the finish flag almost instantly (orange "Next day"). In the bottom lane (blue "No checker"), a similar box trudges along a long winding road that stretches to the horizon, with calendar pages scattered behind it (red "Months"). sumi walks alongside holding a stopwatch](/images/wang-superintelligence-riemann-lean/en/02-two-speeds.webp)
 
-Something that intelligence alone cannot explain also appears in the Al Jazeera article. Buzzard says that Alpöge himself should be credited first, and that others who had access to the same frontier models and compute did not arrive at the proof. There was a person who decided which direction to search.
+Something that intelligence alone cannot explain also appears in the Al Jazeera article. Abhishek Saha of Queen Mary University of London says that Alpöge himself should be credited first, and that others who had access to the same frontier models and compute did not arrive at the proof. There was a person who decided which direction to search.
 
-Wang feared that most fields could accelerate at a speed "humans can neither understand nor oversee." Wang's "oversee" is about controlling AI's self-improvement, which is a different matter from Lean's verification. Still, the proof of the Riemann hypothesis shows that, even before understanding catches up, a verifier lets you at least pin down "is it correct." Conversely, if you try to get the same speed in a field without a verifier, results pile up with neither understanding nor verification. This is the part that scares me.
+Wang feared that most fields could accelerate at a speed "humans can neither understand nor oversee." Wang's "oversee" is about whether humans can keep up as fields accelerate, which is a different matter from Lean's verification. (Whether AI's self-improvement can be controlled is something Wang writes about elsewhere in the piece.) Still, the proof of the Riemann hypothesis shows that, even before understanding catches up, a verifier lets you at least pin down "is it correct." Conversely, if you try to get the same speed in a field without a verifier, results pile up with neither understanding nor verification. This is the part that scares me.
 
 Lastly, many of the comparisons in the article are Wang's own assessment. The basis for the sentence saying that many physicists would agree the discovery of the atomic bomb was homework-level compared with the Riemann hypothesis is his own experience of growing up in Los Alamos. The claims that AI research is much easier than the Riemann hypothesis and that coding is almost solved also have no sources shown.
 

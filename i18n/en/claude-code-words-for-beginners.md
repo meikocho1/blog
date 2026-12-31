@@ -1,9 +1,17 @@
 ---
-title: "When the AI Asks \"Do You Want to Proceed?\", Can You Press Yes? 10 Terms Non-Engineers Get Stuck On First"
+title: "10 Terms You'll See on the Claude Code Screen"
 emoji: "🔰"
 topics: ["claude", "claudecode", "ai", "cli", "初心者"]
 published_at: "2026-07-25"
 ---
+
+## In plain words
+
+Artificial intelligence (AI) that helps with work on your computer sometimes shows a command in English and asks, "Do you want to proceed?" If you don't know programming, you can't tell whether saying yes is safe. Refuse every time and the AI is useless; agree without understanding and an important file may disappear one day.
+
+The first thing to learn is not a word but a distinction: does the command only look, or does it change something? Listing and searching normally change nothing. The delete command, though, removes things without passing through the trash, and a command that sends data outside is hard to undo once it has run. Looking is not always harmless, though: a file holding passwords stays in the conversation record even if the AI merely opens it.
+
+When you can't decide, don't let it run. Ask the AI to explain in your own language what the command does and what would be lost. Asking back is the right way to use it.
 
 ## Sound familiar?
 
@@ -38,7 +46,7 @@ You don't need any programming knowledge. Just remember ten things.
 
 ![Sorting commands into a basket for "look only" and a locked box for "change"](/images/claude-code-words-for-beginners/en/06-look-or-change.webp)
 
-This alone settles 80% of the judgment. The terms that follow are tools for telling the two apart.
+Being able to tell these two apart makes the judgment much easier. The terms that follow are tools for telling the two apart.
 
 ---
 
@@ -84,7 +92,7 @@ grep -rn "請求書" ./documents
 
 It means "look inside the documents folder for lines containing '請求書' (invoice)." **It's the same as Excel's search**, and nothing changes. 🟢
 
-You may also see `rg`, but it's **the same kind of "search"** (a faster version). `find` searches by file name rather than by contents. All of them are safe.
+You may also see `rg`, but it's **the same kind of "search"** (a faster version). `find` searches by file name rather than by contents. All of them are safe (the one exception is `find` with `-delete` or `-exec`, which deletes the files it finds or runs another command on them).
 
 ---
 
@@ -111,7 +119,7 @@ Always stop when you see `rm -rf`. But **`-rf` itself isn't the bad part. Everyt
 
 ## 7: `git commit` = a save point
 
-It's the same as saving in a game. **If you've committed, you can return to that point exactly as it was.**
+It's the same as saving in a game. **If you've committed, you can return the files in that commit to that point.** New files you haven't added to Git yet aren't covered.
 
 The flip side: **changes you haven't committed can't be restored.**
 
@@ -119,7 +127,7 @@ The flip side: **changes you haven't committed can't be restored.**
 **Commit before you ask for work.** This is the most effective insurance. One sentence is all it takes.
 
 ```
-作業を始める前に、今の状態をコミットして
+Before you start, commit the current state
 ```
 :::
 
@@ -130,8 +138,8 @@ The flip side: **changes you haven't committed can't be restored.**
 It's the same as Word's "Show Markup" for tracked changes.
 
 ```diff
-- 請求書の締め日は月末です
-+ 請求書の締め日は毎月25日です
+- Invoices close at the end of the month
++ Invoices close on the 25th of each month
 ```
 
 `-` (red) is a deletion and `+` (green) is an addition. It's **the fastest way to check what the AI changed.**
@@ -160,9 +168,9 @@ Set this up once at the start, and from then on you're protected automatically.
 In Cowork, put it in Global instructions under "Settings > Cowork"; in Claude Code, in the project's `CLAUDE.md`:
 
 ```
-- .env や鍵ファイルは開かない・中身を出力しない
-- ファイルを削除・上書きする前に必ず確認する
-- 元のファイルは書き換えず、新しいファイルとして作る
+- Don't open .env or key files, and don't print their contents
+- Always check with me before deleting or overwriting a file
+- Don't modify the original file; create a new one
 ```
 :::
 
@@ -172,17 +180,18 @@ In Cowork, put it in Global instructions under "Settings > Cowork"; in Claude Co
 
 | When you see | Decision |
 | --- | --- |
-| `ls` `pwd` `cat` `grep` `rg` `find` `git status` `git diff` | 🟢 **Yes** |
-| `mkdir` `cp` `git add` `git commit` `npm install` | 🟢 Yes (things only get added) |
-| `mv` `>` `chmod` | 🟡 Check the target |
+| `ls` `pwd` `cat` `grep` `rg` `find` (without `-delete` or `-exec`) `git status` `git diff` | 🟢 **Yes** |
+| `mkdir` `git add` `git commit` | 🟢 Yes (things only get added) |
+| `cp` `mv` `>` `chmod` | 🟡 Check the target (`cp` and `mv` overwrite a file with the same name) |
+| `npm install` | 🟡 Check what is being installed (it can change the versions of existing packages and the files that record them, and scripts bundled with packages may run) |
 | `rm -rf` `git reset --hard` `git push` `sudo` `deploy` `DROP` | 🔴 **Stop** |
 
 And **when you don't know, the right answer is always the same.**
 
 :::message
 ```
-それは実行しないで。まず何をするコマンドか、
-何が消えるかを日本語で説明して
+Don't run that. First explain in plain English
+what the command does and what it would delete
 ```
 :::
 
@@ -207,7 +216,7 @@ This article is the minimum set. The follow-up depends on **which one you use.**
 - Signs that mean you should stop, and recovery when something goes wrong
 
 :::message
-In fact, Anthropic's official guidance says "**Monitor tasks, not just commands**" and that you "shouldn't try to verify every single command."
+In fact, Anthropic's official guidance says "**Monitor tasks, not just commands**" and that "you shouldn't expect to validate every individual command"; watch for unexpected patterns instead.
 
 In other words, if you're only doing office work in Cowork, **you don't even need to learn the commands in this article.** I covered the details in that book.
 :::

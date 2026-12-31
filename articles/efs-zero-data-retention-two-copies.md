@@ -1,5 +1,5 @@
 ---
-title: "Enterprise Frontier Safeguards のドキュメントを読む"
+title: "EFS のゼロデータ保持を文書で確かめる"
 emoji: "🪣"
 type: "idea"
 topics: ["ai", "claude", "セキュリティ", "考察"]
@@ -23,6 +23,14 @@ Anthropic が2026年11月23日、Enterprise Frontier Safeguards（EFS）の公�
 
 ---
 
+## ざっくり言うと
+
+会社で人工知能（AI）を使うとき、社内の文章を AI の提供元に残したくないことがあります。一方、何度もの依頼に分けた悪用は、まとめて見ないと見つかりません。Anthropic の Enterprise Frontier Safeguards（略称 EFS、企業向けの悪用監視の仕組み）は、そのための記録を、顧客自身のクラウド上の保管場所に置きます。提供元にデータを残さない契約のまま、最上位のモデルを使うためです。
+
+説明書によると、写しには、顧客が読めないように封をしたもの（最長28日）と、顧客のチームが読めるもの（最長30日）があります。後者は、AWS 版などを除く Anthropic の開発者向けサービスでは、保存しない設定も選べます。監視が疑わしい件を見つけると、調べるのは Anthropic の担当者ではなく顧客のチームです。こうした件はまれと見込まれていますが、返答の期限は7日で、通知は自動では来ません。
+
+写しが消えるのではなく、持ち主と調べる人が顧客に移る、と私は読みました。試してはいませんが、導入前に、読める写しを誰が見られるのか、調べる案件が新しく来ていないかを毎営業日だれが確認するのかを決めておく必要があります。
+
 ## この記事について
 
 読んだのは発表記事（英語版。日本語版の URL も本文は英語でした）と、開発者ドキュメントの EFS の概要、顧客所有ストレージ、Safety Case のレビュー、Safety Case のファイル形式、FAQ、それにデータ保持のページです。セキュリティのホワイトペーパー、9月の脅威インテリジェンスレポート、Safety Cases API のページは読んでいません。
@@ -37,11 +45,11 @@ EFS は試していません。以下はドキュメントを読んだ範囲の�
 
 データ保持のページには、もっと直接的な理由が書いてありました。
 
-> These models require 30-day data retention and are not available under ZDR unless expressly authorized by Anthropic.
+> Covered Models require 30-day data retention unless your organization qualifies to use them with zero data retention.
 >
-> （これらのモデルは30日間のデータ保持を必要とし、Anthropic が明示的に認めない限り ZDR では使えない。）
+> （対象モデルは、組織がゼロデータ保持で使う資格を満たさない限り、30日間のデータ保持を必要とする。）
 
-「これらのモデル」は Claude Fable と Mythos の 5、5.1、5.2 の6つです。ZDR の契約の企業は、Anthropic の個別の許可がなければ、そのままでは最上位のモデルを使えない。これまでの道は、特定の workspace だけ30日保持にするか、Anthropic 管理のストレージで使うかでした。EFS は、データを顧客の側に置いたまま使う3つ目の道です。
+引用は2026年12月25日に見直した時点の文言です。公開時は「Anthropic が明示的に認めない限り ZDR では使えない」という書き方でした。「対象モデル」は Claude Fable と Mythos の 5、5.1、5.2 に、Claude Opus 5.6 を加えた7つです（公開時は Opus 5.6 を除く6つ）。ZDR の契約の企業は、この資格がなければ、そのままでは最上位のモデルを使えない。これまでの道は、特定の workspace だけ30日保持にするか、Anthropic 管理のストレージで使うかでした。EFS は、データを顧客の側に置いたまま使う3つ目の道です。
 
 ## データは顧客の bucket に残る
 

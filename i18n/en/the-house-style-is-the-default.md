@@ -9,6 +9,14 @@ Here's the conclusion first.
 
 > There's a section telling you to name, specifically, the looks you want to avoid when you make a design request. **Two of the five listed are the look of the very site that hosts the article.** The cream background `#faf9f5` (in light mode) and monospace labels. Both are **house style** that anthropic.com uses as well. So of course "avoid a generic look" doesn't work: **to the model, that isn't generic, it's the default.**
 
+## In plain words
+
+According to the official guide to Anthropic's artificial intelligence (AI) "Opus 5.5", telling it to "avoid a generic look" when it designs a screen mostly swaps one generic look for another. The guide recommends listing the specific features you want to avoid. It names five, such as a cream-colored background.
+
+I checked the look settings (CSS) of the site carrying the guide, and two of the five were in use on that very site: a cream background in light mode, and small labels in a typeface where every letter has the same width. Anthropic's main site uses the same color too. My reading is that to the AI these are not "generic" but simply "how things normally look". That is my inference, not the guide's explanation.
+
+So if you use a different AI, I think writing down the looks that AI produces by default will help more than memorizing the five. I have not used Opus 5.5. In its fifth section, the guide also says something you would not want to miss: in the Claude apps and Claude Code, when a message trips the safety system for biology or cyber topics, in most cases you are switched to an older model and the work carries on there.
+
 ## About this article
 
 What I read is the [claude.dev Playbook "Getting the most out of Opus 5.5 in Claude and Claude Code"](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/) (September 22, 2026, 9 minutes). The author is listed as Addy Osmani, with Molly Vorwerck as reviewer.
@@ -115,7 +123,7 @@ When a flag is raised, **you're moved to an older model and the work simply cont
 
 It also says the check covers the whole conversation: "The check covers everything in the conversation, including files and search results." The switch can be triggered not by your latest message but by a file you had it read earlier.
 
-You can't notice this if you don't know about it. You think you chose Opus 5.5 while an older model is answering, and you can't tell why output quality dropped. **The information in the guide that costs you most if you don't know it is placed after the prompt-writing advice.**
+You do get a notice when it switches. According to the guide, Claude apps show a notice that starts with "Switched to" and the name of an older model, and Claude Code shows one that names the older model. You can also change a setting so that it asks you before switching. But if you skim past the notice, you go on receiving an older model's answers while thinking you chose Opus 5.5. **The information in the guide I would have wanted first is placed after the prompt-writing advice.**
 
 ![Flip over the bottom half of the checklist and what's lined up there is not usage but detours](/images/the-house-style-is-the-default/en/03-the-lower-half-is-detours.webp)
 

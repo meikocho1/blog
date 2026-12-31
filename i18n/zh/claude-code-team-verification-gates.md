@@ -13,6 +13,14 @@ Addy Osmani 在 claude.dev 上写了"How the Claude Code team thinks about verif
 
 ---
 
+## 用大白话说
+
+既然让人工智能（AI）写程序，问题就变成：怎么确认写出来的东西是对的。Addy Osmani 写文章介绍了 Anthropic 的编程 AI"Claude Code"的开发团队如何让 AI 拿着证据检查自己的工作。我只读了这篇文章的正文，没读它链接的资料。
+
+其中我认为分量最重的想法是：改动不能改写判定它是否合格的检查。这个团队在审查时，读取的是放在改动够不到的地方的规则。可是同一篇文章推荐的试运行步骤说明，要和程序放在同一个存放处，改动的一方可以改写它。文章里的其他机制有可能弥补了这一点。
+
+如果你有想让 AI 遵守的规定，不妨逐条问一问："AI 把它改写了，它是不是就失效了？"会失效的那些，只是在口头叮嘱而已。
+
 ## 关于这篇文章
 
 我读的只有文章正文。文章里链接的"Solving code review at Anthropic"，以及 Code Review 和 hooks 的文档，我都没有读。
@@ -93,7 +101,7 @@ verify 技能就是文章所说的"冒烟测试的 harness"（测试装置），
 
 在我的 Claude Code 里，允许哪些命令，是由 `~/.claude/settings.json` 里的 allow/deny 决定的。这是 Claude Code 本体强制执行的机制，不是靠叮嘱。另外，在我所在组织的管理员设置的指示里，有这样一句话："Claude 自身が権限設定（.claude/settings.json 等の allow/deny）を緩める変更をしない"（Claude 自身不得做放宽权限设置〔.claude/settings.json 等中的 allow/deny〕的改动）。
 
-问题出在这两者的关系上。allow/deny 是强制执行的，但写着它的文件本身，就在 Claude 能通过编辑文件改写的位置。拦着不让改写的，是管理员指示里的那一句话。放置的位置在管理员那一侧，守的方式却是叮嘱。
+问题出在这两者的关系上。allow/deny 是强制执行的，但写着它的文件本身，就在 Claude 能通过编辑文件改写的位置。拦着不让改写的有两样东西。一样是 Claude Code 自身的保护。根据[权限模式的文档](https://code.claude.com/docs/en/permission-modes)，对 `.claude` 这类受保护位置的写入，每种模式都有各自的规则，就连会自动批准编辑的 acceptEdits 也不会自动批准。另一样，是管理员指示里的那一句话。前者怎么起作用取决于选了哪种模式；后者虽然放在管理员那一侧，守的方式却是叮嘱。
 
 实际上，就在这一周里，我让 Claude 改写了 `~/.claude/settings.json` 里的模型设置。我拜托的只是改默认模型和 effort，没有碰权限。即便如此，allow/deny 就在同一个文件里，Claude 处在够得着它的位置。
 
